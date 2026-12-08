@@ -75,6 +75,8 @@ section.day.today{border:2.5px solid var(--red);border-radius:24px;padding:22px 
 .route svg{width:16px;height:16px}
 .place{display:grid;grid-template-columns:32px minmax(0,1fr) 46px;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 9px 12px 10px;margin:0 0 8px;transition:background .2s}
 .place.alt{background:transparent;border-style:dashed}
+.place.big{border:2.5px solid #2E7D5B;background:#EAF5EE}
+.tag.big{background:#2E7D5B;color:#fff}
 .pin{width:30px;height:30px;border-radius:50%;color:#fff;font:700 14px 'Mali';display:flex;align-items:center;justify-content:center;margin-top:2px}
 .alt .pin{background:#fff!important;color:var(--muted);border:2px dashed var(--slate)}
 .ptop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
@@ -162,7 +164,7 @@ const DAYS = [
  {d:"16", dow:"พ.", title:"Tokyo Disneyland", g:0, mode:"ไม่ใช้รถ", places:[
   {n:"Tokyo Disneyland", time:"07:45", desc:"นั่ง Disney Resort Line จาก Bayside 10 นาที · ดูพลุ 20:30", pid:"ChIJzaLT0Bl9GGARX3OJ1IrbKdo", lat:35.6306579, lng:139.8828695, m:"transit"}]},
  {d:"17", dow:"พฤ.", title:"ขับไปฟูจิ", g:1, mode:"ขับรถ", route:true, from:"hilton", places:[
-  {n:"จุดพัก Dangozaka (ขาออก)", time:"11:00", desc:"จุดพักบนทางด่วน Chuo ขาไปฟูจิ", pid:"ChIJ21NeqsM_GWARv5q6E2WEzK4", lat:35.6324165, lng:139.0638238, m:"drive"},
+  {big:1, n:"จุดพัก Dangozaka (ขาออก)", time:"11:00", desc:"จุดพักบนทางด่วน Chuo ขาไปฟูจิ", pid:"ChIJ21NeqsM_GWARv5q6E2WEzK4", lat:35.6324165, lng:139.0638238, m:"drive"},
   {n:"Oishi Park", time:"12:15", desc:"ลานจอดฟรีที่ Kawaguchiko Natural Living Center · กินโฮโต เดินริมทะเลสาบ", pid:"ChIJP18sOKFfGWAR35DV7dUr-Pk", lat:35.522874, lng:138.7454788, m:"drive", t:"park"},
   {n:"Kawaguchiko Music Forest", time:"14:30", desc:"ลานจอดฟรีฝั่งตรงข้ามถนน", pid:"ChIJv5BWRU9eGWARdUrfJXihWsw", lat:35.5224188, lng:138.768715, m:"drive", t:"park"},
   {n:"Oshino Hakkai", time:"14:30", desc:"ถ้า Music Forest ปิด · ลานจอดเอกชนราว 300 เยน", pid:"ChIJK4SZn4VmGWARcZ-vsGukOhY", lat:35.4600674, lng:138.8324749, m:"drive", k:"a"},
@@ -191,7 +193,7 @@ const DAYS = [
   {n:"Nakano Broadway", time:"บ่าย", desc:"ทางเลือกช่วงบ่าย · ของสะสม ไอศกรีม 8 ชั้น", pid:"ChIJg-7dspDyGGARvvDv4E5-tuE", lat:35.7092475, lng:139.6656524, m:"walk", k:"a"}]},
  {d:"22", dow:"อ.", title:"Mitsui Outlet · TAKEYA", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
   {n:"Matsuya Iriya", time:"08:30", desc:"อาหารเช้าชุดญี่ปุ่น เดินจากโรงแรม 5 นาที", pid:"ChIJf0h_RJCOGGAR_FVFhFgHfhg", lat:35.7194014, lng:139.7847188, m:"walk", noroute:true},
-  {n:"Umihotaru (จุดพักกลางทะเล)", time:"10:10", desc:"จุดพักบน Aqua-Line จอดฟรี", pid:"ChIJC1xKH8hxGGARziJHXAbFqFw", lat:35.4637979, lng:139.8753237, m:"drive"},
+  {big:1, n:"Umihotaru (จุดพักกลางทะเล)", time:"10:10", desc:"จุดพักบน Aqua-Line จอดฟรี", pid:"ChIJC1xKH8hxGGARziJHXAbFqFw", lat:35.4637979, lng:139.8753237, m:"drive"},
   {n:"Mitsui Outlet Park Kisarazu", time:"10:45", desc:"จอดฟรี · ทำ tax-free ด้วยพาสปอร์ต", pid:"ChIJL6_Sv4lzGGARwjaD7LL2agk", lat:35.4355861, lng:139.9346386, m:"drive", t:"park"},
   {n:"TAKEYA (ตึกม่วง)", time:"16:00", desc:"นั่งแท็กซี่จากโรงแรม 5–10 นาที · โชว์ที่อยู่ให้คนขับ", addr:"東京都台東区台東4-12-1", pid:"ChIJrdKWej2PGGARePk-9rp1pos", lat:35.7068257, lng:139.7768298, m:"drive", noroute:true}]},
  {d:"23", dow:"พ.", title:"วันกลับ", g:3, mode:"ขับรถ", route:true, from:"monday", places:[
@@ -280,8 +282,8 @@ DAYS.forEach(day => {
   day.places.forEach(p => { p.key = keyOf(day, p); if (p.k !== "a") p.no = ++n; });
   day.places.forEach(p => {
     const isAlt = p.k === "a";
-    const tags = `<span class="tag next">ถัดไป</span>` + (isAlt ? `<span class="tag alt">ทางเลือกสำรอง</span>` : "") + (p.t ? `<span class="tag ${TAG[p.t][0]}">${TAG[p.t][1]}</span>` : "");
-    cards += `<div class="place ${isAlt ? "alt" : ""}" data-k="${p.key}"><span class="pin" style="background:${GC[day.g]}" data-l="${isAlt ? "↺" : p.no}">${isAlt ? "↺" : p.no}</span><div>
+    const tags = `<span class="tag next">ถัดไป</span>` + (p.big ? `<span class="tag big">จุดพักใหญ่ ควรแวะ</span>` : "") + (isAlt ? `<span class="tag alt">ทางเลือกสำรอง</span>` : "") + (p.t ? `<span class="tag ${TAG[p.t][0]}">${TAG[p.t][1]}</span>` : "");
+    cards += `<div class="place ${isAlt ? "alt" : ""}${p.big ? " big" : ""}" data-k="${p.key}"><span class="pin" style="background:${GC[day.g]}" data-l="${isAlt ? "↺" : p.no}">${isAlt ? "↺" : p.no}</span><div>
       <div class="ptop">${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}<span class="pname">${esc(p.n)}</span>${tags}</div>
       <p class="pdesc">${esc(p.desc)}</p>${p.addr ? `<span class="addr">ที่อยู่ให้แท็กซี่ ${esc(p.addr)}</span>` : ""}
       <div class="btns"><a class="btn go" href="${navUrl(p)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a><a class="btn see" href="${seeUrl(p)}" target="_blank" rel="noopener">${ICON.see}ดูแผนที่</a></div></div>

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 <style>
 :root{--cream:#FBF6EC;--sand:#F3EADA;--line:#E7DDCC;--navy:#1B3A5C;--navy2:#24496F;--ink:#172B3F;--muted:#5D6C7B;
---red:#C8401A;--redsoft:#F8E4DC;--peach:#F2B49F;--slate:#7C93AD;--beige:#B9A88C}
+--red:#C8401A;--redsoft:#F8E4DC;--green:#2E7D5B;--greensoft:#EAF5EE;--peach:#F2B49F;--slate:#7C93AD;--beige:#B9A88C}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans Thai Looped',system-ui,sans-serif;font-size:15px;line-height:1.5}
@@ -66,6 +66,15 @@ section.day.today{border:2.5px solid var(--red);border-radius:24px;padding:22px 
 .grp:after{content:"";flex:1;height:1.5px;background:var(--line)}
 .card{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 12px 10px;margin:0 0 8px}
 .card.alt{background:transparent;border-style:dashed}
+.card.big{border:2.5px solid var(--green);background:var(--greensoft);box-shadow:0 0 0 3px rgba(46,125,91,.12)}
+.card.big .ic{background:var(--green)!important}
+.tag.sz{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.tag.big{background:var(--green);color:#fff;border:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 2px 0;font-size:12.5px;color:var(--muted)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:18px;height:14px;border-radius:5px;display:inline-block;background:#fff;border:1.5px solid var(--line)}
+.leg i.g{border:2.5px solid var(--green);background:var(--greensoft)}
+.leg i.d{border-style:dashed;background:transparent}
 .card.note{background:transparent;border:1.5px dashed var(--line);padding:9px 12px 9px 10px}
 .ic{width:34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .ic svg{width:18px;height:18px}
@@ -92,6 +101,7 @@ section.day.today{border:2.5px solid var(--red);border-radius:24px;padding:22px 
 .mk{width:28px;height:28px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);font:700 12px 'IBM Plex Sans Thai Looped'}
 .mk svg{width:15px;height:15px}
 .mk.alt{opacity:.75}
+.mk.big{background:var(--green)!important;width:32px;height:32px;box-shadow:0 0 0 4px rgba(46,125,91,.35),0 1px 4px rgba(0,0,0,.35)}
 .pop b{display:block;color:var(--navy);font-size:14px}
 .pop span{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}
 .pop a{color:#fff;background:var(--red);border-radius:8px;padding:4px 10px;text-decoration:none;font-weight:700;font-size:12.5px;display:inline-block}
@@ -107,10 +117,11 @@ footer{margin:28px 0 0;font-size:12px;color:var(--muted);text-align:center}
   <a class="hlink" href="../map/">← แผนที่โปรแกรมหลัก · ติ๊กที่ไปแล้ว</a>
 </header>
 <div id="todaybox"></div>
-<div class="tip"><b>จุดพักทางด่วน</b> ต้องเลือกให้ตรงทิศ ป้าย <b>ขาออก</b> = ออกจากโตเกียว ป้าย <b>ขาเข้า</b> = กลับเข้าโตเกียว ฝั่งตรงข้ามข้ามไปไม่ได้ · กรอบเส้นประคือ<b>ทางเลือก</b></div>
+<div class="tip"><b style="color:var(--green)">กรอบเขียว = จุดพักใหญ่ ควรแวะ</b> มีฟู้ดคอร์ท ร้านค้า ห้องน้ำกว้าง · <b>จุดพักทางด่วน</b> ต้องเลือกให้ตรงทิศ ป้าย <b>ขาออก</b> = ออกจากโตเกียว ป้าย <b>ขาเข้า</b> = กลับเข้าโตเกียว ฝั่งตรงข้ามข้ามไปไม่ได้ · กรอบเส้นประคือ<b>ทางเลือก</b></div>
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ค้นหา เช่น ราเมน ซูชิ ไอศกรีม ห้องน้ำ" autocomplete="off"><button type="button" id="qx" hidden>ล้าง</button></label>
 <div id="map" role="img" aria-label="แผนที่ร้านกินและจุดพักรถ"></div>
 <div class="types" id="types"></div>
+<div class="leg"><span><i class="g"></i>จุดพักใหญ่ ควรแวะ</span><span><i></i>จุดพักกลาง มีของกิน</span><span><i class="d"></i>ทางเลือก</span></div>
 <nav class="chips" id="chips"></nav>
 <main id="days"></main>
 <p class="empty" id="empty">ไม่พบที่ตรงกับคำค้นหา</p>
@@ -165,13 +176,13 @@ const ITEMS = [
   hi:"อาหารสไตล์โฮมเมดในร้านแบบโพรงใต้ดิน ข้าวห่อไข่ แฮมเบิร์ก ราคาย่อมเยา", kid:"มีเมนูเด็ก"},
  // 17
  {d:"17", k:"b", time:"08:15", n:"อาหารเช้าที่ Forest Garden", pin:false, hi:"รวมกับห้องแล้ว กินก่อนเช็กเอาต์ 09:30"},
- {d:"17", k:"rest", dir:"down", time:"~10:15", n:"Ishikawa PA (ขาออก)", pid:"ChIJy64KUPnhGGARYCq59ENfEo0", lat:35.6775533, lng:139.3713978, m:"drive",
+ {d:"17", k:"rest", dir:"down", time:"~10:15", size:"mid", n:"Ishikawa PA (ขาออก)", pid:"ChIJy64KUPnhGGARYCq59ENfEo0", lat:35.6775533, lng:139.3713978, m:"drive",
   hi:"แวะเข้าห้องน้ำก่อนเข้าเขตภูเขา ลองราเมนฮาจิโอจิ น้ำโชยุโรยหอมใหญ่สับ"},
- {d:"17", k:"rest", dir:"down", time:"~10:40", n:"Fujino PA (ขาออก)", pid:"ChIJz2VWmvsWGWARjWiP3wbVF1Q", lat:35.615787, lng:139.1571695, m:"drive",
+ {d:"17", k:"rest", dir:"down", time:"~10:40", size:"small", n:"Fujino PA (ขาออก)", pid:"ChIJz2VWmvsWGWARjWiP3wbVF1Q", lat:35.615787, lng:139.1571695, m:"drive",
   hi:"จุดเล็ก มี FamilyMart เปิด 24 ชม. แวะเร็ว ๆ ได้"},
- {d:"17", k:"rest", dir:"down", time:"11:00", n:"Dangozaka SA (ขาออก)", pid:"ChIJ21NeqsM_GWARv5q6E2WEzK4", lat:35.6324165, lng:139.0638238, m:"drive",
+ {d:"17", k:"rest", dir:"down", time:"11:00", size:"big", n:"Dangozaka SA (ขาออก)", pid:"ChIJ21NeqsM_GWARv5q6E2WEzK4", lat:35.6324165, lng:139.0638238, m:"drive",
   hi:"SA ใหญ่สุดของสายชูโอ เหมือนฟู้ดคอร์ทในห้าง มี Starbucks โฮโต อันปังดังโงะซากะ ซาลาเปาหมูทำมือ", kid:"มีมุมเปลี่ยนผ้าอ้อม ห้องน้ำกว้าง"},
- {d:"17", k:"rest", dir:"down", time:"~11:40", n:"Hatsukari PA (ขาออก)", pid:"ChIJ4zEZYDZDGWAR27WX3v0htmQ", lat:35.5998674, lng:138.8853379, m:"drive",
+ {d:"17", k:"rest", dir:"down", time:"~11:40", size:"mid", n:"Hatsukari PA (ขาออก)", pid:"ChIJ4zEZYDZDGWAR27WX3v0htmQ", lat:35.5998674, lng:138.8853379, m:"drive",
   hi:"จุดพักวิวฟูจิ อุด้งโยชิดะเส้นเหนียวหนึบ ของขึ้นชื่อแถบนี้"},
  {d:"17", k:"l", time:"12:15", n:"Hoto Fudou สาขาหลักฝั่งเหนือ", pid:"ChIJb4uizkZeGWAR2UzE7ksdwc0", lat:35.5226775, lng:138.7738021, m:"drive", tags:["เงินสดเท่านั้น"],
   hi:"ร้านโฮโตดังของคาวากุจิโกะ เส้นแบนตุ๋นมิโซะกับฟักทองในหม้อเหล็กร้อน ๆ อุ่นท้องวันหนาว อยู่ใกล้ Music Forest", kid:"ชามใหญ่มาก สั่ง 3 ชามแบ่งกิน 4 คนได้"},
@@ -185,13 +196,13 @@ const ITEMS = [
  {d:"18", k:"b", time:"07:30", n:"บุฟเฟต์เช้าที่ Hotel Regina", pin:false, hi:"รวมกับห้องแล้ว กินให้อิ่มก่อนขึ้นบันได Chureito 398 ขั้น"},
  {d:"18", k:"l", time:"11:00", n:"ร้านราเมนในลาน Fujiten", pid:"ChIJTwUaYwDfG2AR0k9Gx0lq8gk", lat:35.4420194, lng:138.6881708, m:"walk",
   hi:"ร้านอาหารในลานสกี กินก่อนเช่าชุดเล่นหิมะ ไม่ต้องขับออกไปไหน", kid:"เผื่อขนม น้ำอุ่น ไว้ให้น้องระหว่างเล่นหิมะ"},
- {d:"18", k:"rest", dir:"up", time:"~15:45", n:"Hatsukari PA (ขาเข้า)", pid:"ChIJ_2NpwzVDGWARd_N2TUIR7Q8", lat:35.6000348, lng:138.8844279, m:"drive",
+ {d:"18", k:"rest", dir:"up", time:"~15:45", size:"mid", n:"Hatsukari PA (ขาเข้า)", pid:"ChIJ_2NpwzVDGWARd_N2TUIR7Q8", lat:35.6000348, lng:138.8844279, m:"drive",
   hi:"จุดพักธีมโรงน้ำชาภูเขา ข้าวปั้นปั้นมือร้อน ๆ จากข้าวพันธุ์หายาก"},
- {d:"18", k:"rest", dir:"up", time:"~16:00", n:"Dangozaka SA (ขาเข้า)", pid:"ChIJ21NeqsM_GWARKp719uWSi2k", lat:35.6283022, lng:139.047036, m:"drive",
+ {d:"18", k:"rest", dir:"up", time:"~16:00", size:"big", n:"Dangozaka SA (ขาเข้า)", pid:"ChIJ21NeqsM_GWARKp719uWSi2k", lat:35.6283022, lng:139.047036, m:"drive",
   hi:"SA ใหญ่ขาเข้า ซอฟต์ครีมชินเง็นโมจิราดน้ำผึ้งดำโรยผงถั่ว ดังโงะหลายรส ตลาดผักของคนพื้นที่", kid:"ไอศกรีมคือรางวัลหลังเล่นหิมะ"},
  {d:"18", k:"n", time:"18:00", n:"Wild Dinning ใน Sagamiko", pid:"ChIJAf0102IXGWARdl9EQB8-cfc", lat:35.6048791, lng:139.2017799, m:"walk",
   hi:"ร้านธีม Sumikko Gurashi ในสวน Sagamiko ข้าวห่อไข่หน้าหมีขาว กินก่อนขับกลับ", kid:"ตัวการ์ตูนน่ารัก น้องชอบ"},
- {d:"18", k:"rest", dir:"up", time:"~19:15", n:"Ishikawa PA (ขาเข้า)", pid:"ChIJTbvgFPrhGGARfJYDbAhn0DU", lat:35.6798578, lng:139.3745988, m:"drive",
+ {d:"18", k:"rest", dir:"up", time:"~19:15", size:"mid", n:"Ishikawa PA (ขาเข้า)", pid:"ChIJTbvgFPrhGGARfJYDbAhn0DU", lat:35.6798578, lng:139.3745988, m:"drive",
   hi:"จุดพักสุดท้ายก่อนเข้าโตเกียว มีร้านสะดวกซื้อ ราเมนฮาจิโอจิ และราเมนน้ำดำ Ishikawa Black"},
  {d:"18", k:"cvs", time:"24 ชม.", n:"7-Eleven ติดโรงแรม MONday", pid:"ChIJpaY_ZpqOGGAR98haV2RDvlg", lat:35.7171463, lng:139.7820061, m:"walk",
   hi:"อยู่ติดโรงแรม (ที่อยู่ 1-8-3) ซื้ออาหารเช้าวันที่ 19 และ 21 ตั้งแต่คืนนี้"},
@@ -225,7 +236,7 @@ const ITEMS = [
  // 22
  {d:"22", k:"b", time:"08:30", n:"Matsuya Iriya (ชุดอาหารเช้าญี่ปุ่น)", pid:"ChIJf0h_RJCOGGAR_FVFhFgHfhg", lat:35.7194014, lng:139.7847188, m:"walk",
   hi:"ชุดอาหารเช้าญี่ปุ่นราคาประหยัด สั่งที่ตู้หน้าร้าน เดินจากโรงแรม 5 นาที"},
- {d:"22", k:"rest", dir:"both", time:"10:10", n:"Umihotaru PA (กลางอ่าว)", pid:"ChIJC1xKH8hxGGARziJHXAbFqFw", lat:35.4637979, lng:139.8753237, m:"drive",
+ {d:"22", k:"rest", dir:"both", time:"10:10", size:"big", n:"Umihotaru PA (กลางอ่าว)", pid:"ChIJC1xKH8hxGGARziJHXAbFqFw", lat:35.4637979, lng:139.8753237, m:"drive",
   hi:"เกาะพักรถกลางอ่าวโตเกียว ดาดฟ้าเห็นทะเลรอบด้าน มีฟู้ดคอร์ท ร้านค้า และอ่างแช่เท้า แวะได้ทั้งขาไปและขากลับ", kid:"บนดาดฟ้าลมแรงและหนาว ใส่เสื้อหนา"},
  {d:"22", k:"l", time:"12:00", n:"ฟู้ดคอร์ท Mitsui Outlet Kisarazu", pid:"ChIJQ5OLM4hzGGARIUGusRXGY4Q", lat:35.4355857, lng:139.9354862, m:"walk",
   hi:"ฟู้ดคอร์ทใหญ่ ราคาถูกกว่าในโตเกียว มีสึเกะเมน แกงกะหรี่กับแนน โรสต์บีฟ", kid:"เลือกคนละร้านได้"},
@@ -235,7 +246,7 @@ const ITEMS = [
   hi:"ราเมนทงคตสึอีกร้านแถว Okachimachi ปรับเส้นและน้ำซุปได้แบบ Ichiran พนักงานช่วยลูกค้าต่างชาติ"},
  // 23
  {d:"23", k:"b", time:"07:45", n:"อาหารเช้าในห้อง", pin:false, hi:"กินของที่เหลือให้หมดก่อนเช็กเอาต์"},
- {d:"23", k:"rest", dir:"down", time:"~10:20", n:"Shisui PA (ขาไปนาริตะ)", pid:"ChIJnXklXY2NImARdTi-dIZTWPw", lat:35.7127299, lng:140.2839027, m:"drive",
+ {d:"23", k:"rest", dir:"down", time:"~10:20", size:"small", n:"Shisui PA (ขาไปนาริตะ)", pid:"ChIJnXklXY2NImARdTi-dIZTWPw", lat:35.7127299, lng:140.2839027, m:"drive",
   hi:"จุดเข้าห้องน้ำก่อนถึง AEON เปิด 24 ชม. ถ้ารถติดข้ามได้"},
  {d:"23", k:"l", time:"10:45", n:"ฟู้ดคอร์ท AEON Mall Narita", pid:"ChIJ1ZCzxLaLImAR5cuUnQGvBI8", lat:35.7955745, lng:140.3187065, m:"drive",
   hi:"มื้อสุดท้ายในญี่ปุ่น ซื้อของฝากรอบสุดท้ายในห้างเดียวกัน แต่ห้ามเลยเวลาคืนรถ 13:15"},
@@ -248,6 +259,7 @@ const TYPES = {
  b:{t:"มื้อเช้า", c:"#E08A5E", g:"ช"}, l:{t:"มื้อกลางวัน", c:"#C8401A", g:"ก"}, n:{t:"มื้อเย็น", c:"#8E2C12", g:"ย"},
  rest:{t:"จุดพักทางด่วน", c:"#1B3A5C", g:"P"}, cvs:{t:"ร้านสะดวกซื้อ", c:"#B9A88C", g:"24"}
 };
+const SIZE = {big:"จุดใหญ่ ควรแวะ", mid:"จุดกลาง มีของกิน", small:"จุดเล็ก แวะเข้าห้องน้ำ"};
 const DIR = {down:"ขาออกจากโตเกียว", up:"ขาเข้าโตเกียว", both:"ไป–กลับ"};
 const ICON = {
  fork:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>',
@@ -262,7 +274,7 @@ const enc = encodeURIComponent;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const navUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${enc(p.n)}&destination_place_id=${p.pid}&travelmode=${TM[p.m]||"driving"}`;
 const seeUrl = p => `https://www.google.com/maps/search/?api=1&query=${enc(p.n)}&query_place_id=${p.pid}`;
-ITEMS.forEach((p, i) => { p.id = "i" + i; p.txt = [p.n, p.hi, p.kid, (p.tags || []).join(" "), TYPES[p.k].t, p.cvs ? "ร้านสะดวกซื้อ" : "", p.k === "rest" ? "ห้องน้ำ จุดพัก ทางด่วน" : ""].join(" ").toLowerCase(); });
+ITEMS.forEach((p, i) => { p.id = "i" + i; p.txt = [p.n, p.hi, p.kid, (p.tags || []).join(" "), TYPES[p.k].t, p.cvs ? "ร้านสะดวกซื้อ" : "", p.k === "rest" ? "ห้องน้ำ จุดพัก ทางด่วน " + (p.size === "big" ? "จุดใหญ่ ควรแวะ" : "") : ""].join(" ").toLowerCase(); });
 
 // ---- วันนี้ (เวลาญี่ปุ่น) ----
 function tokyoDate(){
@@ -283,11 +295,11 @@ const chips = document.getElementById("chips"), main = document.getElementById("
 chips.innerHTML = `<button class="chip${state.day === "all" ? " on" : ""}" data-d="all">ทุกวัน</button>` + DAYS.map(x => `<button class="chip${x.d === todayD ? " tday on" : ""}" data-d="${x.d}">${x.d} ${x.dow}</button>`).join("");
 function card(p){
   const T = TYPES[p.k];
-  const tags = (p.a ? `<span class="tag alt">ทางเลือก</span>` : "") + (p.dir ? `<span class="tag dir">${DIR[p.dir]}</span>` : "") +
+  const tags = (p.size ? `<span class="tag sz ${p.size === "big" ? "big" : ""}">${SIZE[p.size]}</span>` : "") + (p.a ? `<span class="tag alt">ทางเลือก</span>` : "") + (p.dir ? `<span class="tag dir">${DIR[p.dir]}</span>` : "") +
     (p.cvs ? `<span class="tag">ร้านสะดวกซื้อ</span>` : "") + (p.tags || []).map(t => `<span class="tag warn">${esc(t)}</span>`).join("");
   if (p.pin === false) return `<div class="card note" data-id="${p.id}" data-k="${p.k}"><span class="ic" style="background:${T.c}">${glyph(p.k)}</span><div>
     <div class="ctop"><span class="ml" style="color:${T.c}">${T.t}</span>${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}</div><div class="cname">${esc(p.n)}</div><p class="hi">${esc(p.hi)}</p></div></div>`;
-  return `<div class="card${p.a ? " alt" : ""}" data-id="${p.id}" data-k="${p.k}"><span class="ic" style="background:${T.c}">${glyph(p.k)}</span><div>
+  return `<div class="card${p.a ? " alt" : ""}${p.size === "big" ? " big" : ""}" data-id="${p.id}" data-k="${p.k}"><span class="ic" style="background:${T.c}">${glyph(p.k)}</span><div>
     <div class="ctop"><span class="ml" style="color:${T.c}">${T.t}</span>${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}${tags}</div><div class="cname">${esc(p.n)}</div>
     <p class="hi">${esc(p.hi)}</p>${p.kid ? `<span class="kid"><b>สำหรับน้อง</b> ${esc(p.kid)}</span>` : ""}
     <div class="btns"><a class="btn go" href="${navUrl(p)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a><a class="btn see" href="${seeUrl(p)}" target="_blank" rel="noopener">${ICON.see}ดูแผนที่</a></div></div></div>`;
@@ -334,8 +346,8 @@ function initMap(){
   ITEMS.forEach(p => {
     if (p.pin === false || !p.pid) return;
     const T = TYPES[p.k];
-    const icon = L.divIcon({className:"", html:`<div class="mk${p.a ? " alt" : ""}" style="background:${T.c}">${glyph(p.k)}</div>`, iconSize:[28,28], iconAnchor:[14,14]});
-    markers[p.id] = L.marker([p.lat, p.lng], {icon}).bindPopup(`<div class="pop"><b>${esc(p.n)}</b><span>${p.d} ธ.ค. · ${esc(T.t)}${p.time ? " · " + esc(p.time) : ""}${p.dir ? " · " + DIR[p.dir] : ""}</span><a href="${navUrl(p)}" target="_blank" rel="noopener">นำทาง</a></div>`);
+    const icon = L.divIcon({className:"", html:`<div class="mk${p.a ? " alt" : ""}${p.size === "big" ? " big" : ""}" style="background:${T.c}">${glyph(p.k)}</div>`, iconSize:p.size === "big" ? [32,32] : [28,28], iconAnchor:p.size === "big" ? [16,16] : [14,14], zIndexOffset:p.size === "big" ? 500 : 0});
+    markers[p.id] = L.marker([p.lat, p.lng], {icon}).bindPopup(`<div class="pop"><b>${esc(p.n)}</b><span>${p.d} ธ.ค. · ${esc(T.t)}${p.time ? " · " + esc(p.time) : ""}${p.dir ? " · " + DIR[p.dir] : ""}${p.size === "big" ? " · จุดใหญ่ ควรแวะ" : ""}</span><a href="${navUrl(p)}" target="_blank" rel="noopener">นำทาง</a></div>`);
   });
   if ("ResizeObserver" in window) new ResizeObserver(() => { const w = el.clientWidth; if (w > 60 && Math.abs(w - lastW) > 2) { lastW = w; apply(true); } }).observe(el);
   window.addEventListener("load", () => apply(true));
