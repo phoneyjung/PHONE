@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กินที่ไหน · จุดพักรถ</title>
+<meta name="description" content="ร้านกินแนะนำวันละ 3 มื้อ จุดแวะพักบนทางด่วน และร้านสะดวกซื้อ ของทริปโตเกียว 13–23 ธ.ค. กดนำทางได้เลย">
+<meta property="og:title" content="กินที่ไหน · จุดพักรถ · ทริปโตเกียว">
+<meta property="og:description" content="วันละ 3 มื้อ เหมาะกับทั้ง 4 คน + จุดพักทางด่วน กดนำทาง Google Maps ได้เลย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
+<style>
+:root{--cream:#FBF6EC;--sand:#F3EADA;--line:#E7DDCC;--navy:#1B3A5C;--navy2:#24496F;--ink:#172B3F;--muted:#5D6C7B;
+--red:#C8401A;--redsoft:#F8E4DC;--peach:#F2B49F;--slate:#7C93AD;--beige:#B9A88C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans Thai Looped',system-ui,sans-serif;font-size:15px;line-height:1.5}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+h1,h2,.mali{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif}
+header.top{background:var(--navy);color:var(--cream);border-radius:0 0 28px 28px;padding:22px 20px 18px;margin:0 -16px;position:relative;overflow:hidden}
+header.top:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;border:22px solid rgba(251,246,236,.06)}
+header.top small{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;color:var(--peach)}
+header.top h1{margin:4px 0 2px;font-size:28px;line-height:1.2}
+header.top p{margin:0;color:#DCE6F0;font-size:14px}
+.hlink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:rgba(251,246,236,.12);border:1px solid rgba(251,246,236,.3);color:var(--cream);border-radius:999px;padding:5px 12px;font-weight:600;font-size:13px;text-decoration:none;position:relative;z-index:1}
+.todaybox{margin:16px 0 0;background:#fff;border:2.5px solid var(--red);border-radius:22px;padding:13px 14px}
+.todaybox .lbl{display:inline-block;background:var(--red);color:#fff;font:700 12.5px 'Mali';border-radius:999px;padding:2px 11px}
+.todaybox.pre{border:1.5px dashed var(--line)}
+.todaybox.pre .lbl{background:var(--navy)}
+.todaybox h3{margin:6px 0 4px;font:700 17px 'Mali';color:var(--navy)}
+.nextbox{display:flex;align-items:center;gap:10px;margin:8px 0 0;background:var(--redsoft);border-radius:14px;padding:9px 10px}
+.nextbox div{flex:1;min-width:0}
+.nextbox small{display:block;font-size:11.5px;font-weight:700;color:var(--red)}
+.nextbox b{display:block;color:var(--navy);font-size:14.5px;line-height:1.3}
+.tip{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:11px 14px;margin:14px 0 0;font-size:13.5px}
+.tip b{color:var(--red)}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;margin:14px 0 0}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search input{flex:1;border:0;outline:0;background:transparent;padding:11px 0;font-size:15px;min-width:0}
+.search button{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:6px 0}
+#map{height:300px;border-radius:22px;margin:12px 0 0;border:1.5px solid var(--line);background:var(--sand);z-index:0}
+.types{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.types::-webkit-scrollbar{display:none}
+.ty{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:6px 11px;font-weight:600;font-size:13px;cursor:pointer}
+.ty i{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:700 11px/1 'IBM Plex Sans Thai Looped';font-style:normal}
+.ty.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 6px;margin:4px -16px 0;scrollbar-width:none;position:sticky;top:0;background:var(--cream);z-index:5}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 13px;font:600 13.5px 'IBM Plex Sans Thai Looped';cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.chip.tday{border-color:var(--red)}
+.chip.tday:after{content:"วันนี้";margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:0 6px}
+section.day{margin:20px 0 0;scroll-margin-top:60px}
+section.day.today{border:2.5px solid var(--red);border-radius:24px;padding:22px 10px 4px;background:#FFF9F4;margin-top:32px;position:relative}
+.todaytag{position:absolute;top:-14px;left:14px;background:var(--red);color:#fff;font:700 13.5px 'Mali';border-radius:999px;padding:3px 13px}
+.dhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dnum{flex:none;width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dnum b{font:700 21px 'Mali'}
+.dnum small{font-size:10px;font-weight:600;margin-top:2px;opacity:.9}
+.dhead h2{margin:0;font-size:18px;line-height:1.25;color:var(--navy)}
+.dhead p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.grp{font:700 13px 'IBM Plex Sans Thai Looped';color:var(--muted);margin:12px 2px 6px;display:flex;align-items:center;gap:8px}
+.grp:after{content:"";flex:1;height:1.5px;background:var(--line)}
+.card{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 12px 10px;margin:0 0 8px}
+.card.alt{background:transparent;border-style:dashed}
+.card.note{background:transparent;border:1.5px dashed var(--line);padding:9px 12px 9px 10px}
+.ic{width:34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ic svg{width:18px;height:18px}
+.note .ic{width:30px;height:30px;opacity:.7}
+.ctop{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px}
+.ml{font-size:12px;font-weight:700;color:var(--red)}
+.time{font-weight:700;font-size:14px;color:var(--red);font-variant-numeric:tabular-nums}
+.cname{font-weight:700;font-size:15.5px;color:var(--navy)}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap;background:var(--sand);color:var(--navy2)}
+.tag.alt{border:1px dashed var(--slate)}
+.tag.warn{background:var(--redsoft);color:var(--red)}
+.tag.dir{background:var(--navy);color:#fff}
+.hi{font-size:13.5px;color:var(--ink);margin:3px 0 0}
+.kid{font-size:12.5px;color:var(--navy2);background:var(--sand);border-radius:10px;padding:4px 9px;margin:6px 0 0;display:inline-block}
+.kid b{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 13.5px 'IBM Plex Sans Thai Looped';border-radius:12px;padding:7px 12px;min-height:38px;border:0;cursor:pointer}
+.btn svg{width:17px;height:17px}
+.btn.go{background:var(--red);color:#fff}
+.btn.see{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.alt .btn.go{background:var(--navy2)}
+.empty{display:none;text-align:center;color:var(--muted);margin:30px 0}
+.leaflet-container{font-family:'IBM Plex Sans Thai Looped',sans-serif}
+.mk{width:28px;height:28px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);font:700 12px 'IBM Plex Sans Thai Looped'}
+.mk svg{width:15px;height:15px}
+.mk.alt{opacity:.75}
+.pop b{display:block;color:var(--navy);font-size:14px}
+.pop span{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}
+.pop a{color:#fff;background:var(--red);border-radius:8px;padding:4px 10px;text-decoration:none;font-weight:700;font-size:12.5px;display:inline-block}
+footer{margin:28px 0 0;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <small>FAMILY TRIP · TOKYO · FUJI</small>
+  <h1>กินที่ไหน · จุดพักรถ</h1>
+  <p>วันละ 3 มื้อ เลือกให้เหมาะกับทั้ง 4 คน + จุดแวะพักบนทางด่วน กด <b>นำทาง</b> ได้เลย</p>
+  <a class="hlink" href="../map/">← แผนที่โปรแกรมหลัก · ติ๊กที่ไปแล้ว</a>
+</header>
+<div id="todaybox"></div>
+<div class="tip"><b>จุดพักทางด่วน</b> ต้องเลือกให้ตรงทิศ ป้าย <b>ขาออก</b> = ออกจากโตเกียว ป้าย <b>ขาเข้า</b> = กลับเข้าโตเกียว ฝั่งตรงข้ามข้ามไปไม่ได้ · กรอบเส้นประคือ<b>ทางเลือก</b></div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ค้นหา เช่น ราเมน ซูชิ ไอศกรีม ห้องน้ำ" autocomplete="off"><button type="button" id="qx" hidden>ล้าง</button></label>
+<div id="map" role="img" aria-label="แผนที่ร้านกินและจุดพักรถ"></div>
+<div class="types" id="types"></div>
+<nav class="chips" id="chips"></nav>
+<main id="days"></main>
+<p class="empty" id="empty">ไม่พบที่ตรงกับคำค้นหา</p>
+<footer>อัปเดต 8 ธ.ค. 2026 · ข้อมูลสถานที่จาก Google Maps · เวลาเปิดอาจเปลี่ยนช่วงสิ้นปี เช็กก่อนไป</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// k: b เช้า · l กลางวัน · n เย็น · rest จุดพักทางด่วน · cvs ร้านสะดวกซื้อ
+// a: 1 = ทางเลือก · pin: false = ไม่ปักหมุด (ซ้ำกับจุดอื่น) · dir: ทิศของจุดพักทางด่วน
+const DAYS = [
+ {d:"13", dow:"อา.", title:"ถึงนาริตะ รับรถ เข้า Hilton"},
+ {d:"14", dow:"จ.", title:"Tokyo DisneySea"},
+ {d:"15", dow:"อ.", title:"วันพักโซน Disney"},
+ {d:"16", dow:"พ.", title:"Tokyo Disneyland"},
+ {d:"17", dow:"พฤ.", title:"ขับไปฟูจิ"},
+ {d:"18", dow:"ศ.", title:"Chureito · เล่นหิมะ · ไฟ Sagamiko"},
+ {d:"19", dow:"ส.", title:"KidZania Tokyo"},
+ {d:"20", dow:"อา.", title:"Akihabara · Skytree"},
+ {d:"21", dow:"จ.", title:"สตูดิโอทัวร์แฮร์รี่ พอตเตอร์"},
+ {d:"22", dow:"อ.", title:"Mitsui Outlet · TAKEYA"},
+ {d:"23", dow:"พ.", title:"วันกลับ"}
+];
+const ITEMS = [
+ // 13
+ {d:"13", k:"b", time:"07:30", n:"Lawson อาคาร 1 ชั้น B1", pid:"ChIJ4zC7nQzzImAR5QHr93c_LMo", lat:35.7643584, lng:140.3848121, m:"walk", cvs:1,
+  hi:"เปิด 24 ชม. ซื้อข้าวปั้น แซนด์วิช นม กินรองท้องระหว่างรอรับรถ", kid:"ข้าวปั้นไส้แซลมอน แซนด์วิชไข่ ไม่เผ็ด"},
+ {d:"13", k:"l", time:"10:00", n:"ฟู้ดคอร์ท AEON Mall Narita", pid:"ChIJ1ZCzxLaLImAR5cuUnQGvBI8", lat:35.7955745, lng:140.3187065, m:"drive",
+  hi:"ฟู้ดคอร์ทใหญ่ หลายร้านให้เลือกคนละอย่าง ราคาไม่แพง จอดรถฟรี", kid:"ที่นั่งกว้าง ให้น้องเลือกเมนูเองได้"},
+ {d:"13", k:"n", time:"17:30", n:"Forest Garden (บุฟเฟต์ใน Hilton)", pid:"ChIJMxOojhh9GGAR_iKtnU1HHUI", lat:35.6265221, lng:139.8743427, m:"walk", tags:["ควรจอง"],
+  hi:"บุฟเฟต์ในโรงแรม ไม่ต้องออกไปไหนหลังบินคืน มีสเต็ก ซูชิ สลัด ของหวาน", kid:"มีเก้าอี้เด็ก เมนูเด็ก ที่เปลี่ยนผ้าอ้อม"},
+ {d:"13", k:"cvs", time:"17:00–23:00", n:"Lawson ในโรงแรม Hilton", pid:"ChIJUTiizSJ9GGARZk5LrZiRbDE", lat:35.6276433, lng:139.8733736, m:"walk",
+  hi:"ซื้ออาหารเช้าวันดิสนีย์ไว้กินในห้อง (14 และ 16 ออก 07:15) เปิดเฉพาะ 17:00–23:00", kid:"นม โยเกิร์ต ขนมปังไส้ครีม"},
+ // 14
+ {d:"14", k:"b", time:"06:00", n:"อาหารเช้าในห้อง", pin:false, hi:"ของที่ซื้อจาก Lawson ในโรงแรมเมื่อคืน กินให้อิ่มก่อนต่อคิวหน้าประตู"},
+ {d:"14", k:"l", time:"11:30", n:"Royal Banquet of Arendelle", pid:"ChIJV8KoZwB9GGARj5GcPhcoBGM", lat:35.629399, lng:139.8781201, m:"walk", tags:["ควรจองในแอป"],
+  hi:"ร้านในโซน Frozen ของ Fantasy Springs แต่งเหมือนงานเลี้ยงในปราสาท อุ่นสบายวันหนาว มีเค้กโอลาฟ", kid:"แฟน Frozen ตื่นเต้นแน่นอน"},
+ {d:"14", k:"n", time:"17:30", n:"Zambini Brothers' Ristorante", pid:"ChIJVRC-NwN9GGARXarPudM-wA4", lat:35.6271235, lng:139.8860316, m:"walk",
+  hi:"อิตาเลียนบริการตัวเองริมท่าเรือ สปาเก็ตตี้มีตบอล พิซซ่า ราคาย่อมเยา อยู่ใกล้จุดดูพลุ", kid:"มีเมนูเด็กและเก้าอี้เด็ก"},
+ // 15
+ {d:"15", k:"b", time:"09:00", n:"อาหารเช้าที่ Forest Garden", pin:false, hi:"รวมกับห้องแล้ว นอนเต็มอิ่มแล้วค่อยลงมากิน"},
+ {d:"15", k:"l", time:"12:00", n:"Chef Mickey", pid:"ChIJW_W1wxF9GGARPiYquGJUmC0", lat:35.6339918, lng:139.8874099, m:"walk", tags:["ต้องจอง"],
+  hi:"บุฟเฟต์ที่ตัวการ์ตูนเดินมาทักทุกโต๊ะ ไฮไลต์ของวันพัก", kid:"ถ่ายรูปกับตัวการ์ตูนได้ใกล้ ๆ"},
+ {d:"15", k:"n", time:"18:00", n:"Rainforest Cafe (IKSPIARI ชั้น 2)", pid:"ChIJyyO31hF9GGARyQTJU6OkWeo", lat:35.633368, lng:139.8863455, m:"walk", tags:["ควรจอง"],
+  hi:"ร้านธีมป่าดิบชื้น มีสัตว์หุ่นยนต์ขยับได้ ตู้ปลาใหญ่ เบอร์เกอร์ ไก่ย่าง จานใหญ่", kid:"เด็กชอบมาก มีเมนูเด็ก เก้าอี้เด็ก"},
+ {d:"15", k:"n", a:1, time:"18:00", n:"Saizeriya (IKSPIARI ชั้น 2)", pid:"ChIJxSo3W519GGARKPq9M0BU6W8", lat:35.6344417, lng:139.8860628, m:"walk",
+  hi:"อิตาเลียนราคาประหยัดมาก พิซซ่า พาสต้า โดเรียอบชีส", kid:"มีเมนูเด็ก เก้าอี้เด็ก"},
+ // 16
+ {d:"16", k:"b", time:"06:00", n:"อาหารเช้าในห้อง", pin:false, hi:"ซื้อจาก Lawson ในโรงแรมคืนก่อนหน้า"},
+ {d:"16", k:"l", time:"11:30", n:"Queen of Hearts Banquet Hall", pid:"ChIJW_W1wxF9GGARviku0bVJdWw", lat:35.6310489, lng:139.8812591, m:"walk",
+  hi:"ห้องอาหารธีมอลิซในแดนมหัศจรรย์ ทหารไพ่ยืนเฝ้า มีเค้กรูปหัวใจ", kid:"มีเมนูเด็ก คิวยาวช่วงเที่ยง ไปก่อน 11:30"},
+ {d:"16", k:"n", time:"17:30", n:"Grandma Sara's Kitchen", pid:"ChIJp7mIexp9GGARVeP8hxCaRN8", lat:35.6310799, lng:139.8825518, m:"walk",
+  hi:"อาหารสไตล์โฮมเมดในร้านแบบโพรงใต้ดิน ข้าวห่อไข่ แฮมเบิร์ก ราคาย่อมเยา", kid:"มีเมนูเด็ก"},
+ // 17
+ {d:"17", k:"b", time:"08:15", n:"อาหารเช้าที่ Forest Garden", pin:false, hi:"รวมกับห้องแล้ว กินก่อนเช็กเอาต์ 09:30"},
+ {d:"17", k:"rest", dir:"down", time:"~10:15", n:"Ishikawa PA (ขาออก)", pid:"ChIJy64KUPnhGGARYCq59ENfEo0", lat:35.6775533, lng:139.3713978, m:"drive",
+  hi:"แวะเข้าห้องน้ำก่อนเข้าเขตภูเขา ลองราเมนฮาจิโอจิ น้ำโชยุโรยหอมใหญ่สับ"},
+ {d:"17", k:"rest", dir:"down", time:"~10:40", n:"Fujino PA (ขาออก)", pid:"ChIJz2VWmvsWGWARjWiP3wbVF1Q", lat:35.615787, lng:139.1571695, m:"drive",
+  hi:"จุดเล็ก มี FamilyMart เปิด 24 ชม. แวะเร็ว ๆ ได้"},
+ {d:"17", k:"rest", dir:"down", time:"11:00", n:"Dangozaka SA (ขาออก)", pid:"ChIJ21NeqsM_GWARv5q6E2WEzK4", lat:35.6324165, lng:139.0638238, m:"drive",
+  hi:"SA ใหญ่สุดของสายชูโอ เหมือนฟู้ดคอร์ทในห้าง มี Starbucks โฮโต อันปังดังโงะซากะ ซาลาเปาหมูทำมือ", kid:"มีมุมเปลี่ยนผ้าอ้อม ห้องน้ำกว้าง"},
+ {d:"17", k:"rest", dir:"down", time:"~11:40", n:"Hatsukari PA (ขาออก)", pid:"ChIJ4zEZYDZDGWAR27WX3v0htmQ", lat:35.5998674, lng:138.8853379, m:"drive",
+  hi:"จุดพักวิวฟูจิ อุด้งโยชิดะเส้นเหนียวหนึบ ของขึ้นชื่อแถบนี้"},
+ {d:"17", k:"l", time:"12:15", n:"Hoto Fudou สาขาหลักฝั่งเหนือ", pid:"ChIJb4uizkZeGWAR2UzE7ksdwc0", lat:35.5226775, lng:138.7738021, m:"drive", tags:["เงินสดเท่านั้น"],
+  hi:"ร้านโฮโตดังของคาวากุจิโกะ เส้นแบนตุ๋นมิโซะกับฟักทองในหม้อเหล็กร้อน ๆ อุ่นท้องวันหนาว อยู่ใกล้ Music Forest", kid:"ชามใหญ่มาก สั่ง 3 ชามแบ่งกิน 4 คนได้"},
+ {d:"17", k:"l", a:1, time:"12:15", n:"Sanrokuen ย่างรอบเตาถ่าน", pid:"ChIJ28eRkIRgGWAR97rxIolVHVM", lat:35.4934587, lng:138.7677082, m:"drive",
+  hi:"บ้านไร่อายุ 150 ปี นั่งรอบเตาถ่านย่างไม้เสียบเอง ใกล้ Hotel Regina ราคาสูงกว่า ปิด 17:30", kid:"สนุกได้ย่างเอง แต่ควันเยอะ"},
+ {d:"17", k:"n", time:"18:15", n:"มื้อเย็นที่ Hotel Regina", pid:"ChIJNQPyaI9gGWARwxl0RlvVQFs", lat:35.4883595, lng:138.7659615, m:"drive", tags:["ต้องขอกับโรงแรมก่อน"],
+  hi:"ห้องที่จองรวมแค่อาหารเช้า ส่งข้อความขอเพิ่มมื้อเย็นไคเซกิก่อนวันเข้าพัก", kid:"ขอเมนูเด็กตอนขอเพิ่มมื้อเย็น"},
+ {d:"17", k:"cvs", time:"24 ชม.", n:"Lawson ริมทะเลสาบ (Ohashi)", pid:"ChIJ6fDgwjJeGWARqTOxMdPk2i0", lat:35.506432, lng:138.7604767, m:"drive",
+  hi:"ห่างโรงแรมไม่ถึง 5 นาที ใช้เป็นมื้อเย็นสำรองได้ คนมาถ่ายรูปร้านคู่ฟูจิ ไปช่วงเช้าคนน้อย"},
+ // 18
+ {d:"18", k:"b", time:"07:30", n:"บุฟเฟต์เช้าที่ Hotel Regina", pin:false, hi:"รวมกับห้องแล้ว กินให้อิ่มก่อนขึ้นบันได Chureito 398 ขั้น"},
+ {d:"18", k:"l", time:"11:00", n:"ร้านราเมนในลาน Fujiten", pid:"ChIJTwUaYwDfG2AR0k9Gx0lq8gk", lat:35.4420194, lng:138.6881708, m:"walk",
+  hi:"ร้านอาหารในลานสกี กินก่อนเช่าชุดเล่นหิมะ ไม่ต้องขับออกไปไหน", kid:"เผื่อขนม น้ำอุ่น ไว้ให้น้องระหว่างเล่นหิมะ"},
+ {d:"18", k:"rest", dir:"up", time:"~15:45", n:"Hatsukari PA (ขาเข้า)", pid:"ChIJ_2NpwzVDGWARd_N2TUIR7Q8", lat:35.6000348, lng:138.8844279, m:"drive",
+  hi:"จุดพักธีมโรงน้ำชาภูเขา ข้าวปั้นปั้นมือร้อน ๆ จากข้าวพันธุ์หายาก"},
+ {d:"18", k:"rest", dir:"up", time:"~16:00", n:"Dangozaka SA (ขาเข้า)", pid:"ChIJ21NeqsM_GWARKp719uWSi2k", lat:35.6283022, lng:139.047036, m:"drive",
+  hi:"SA ใหญ่ขาเข้า ซอฟต์ครีมชินเง็นโมจิราดน้ำผึ้งดำโรยผงถั่ว ดังโงะหลายรส ตลาดผักของคนพื้นที่", kid:"ไอศกรีมคือรางวัลหลังเล่นหิมะ"},
+ {d:"18", k:"n", time:"18:00", n:"Wild Dinning ใน Sagamiko", pid:"ChIJAf0102IXGWARdl9EQB8-cfc", lat:35.6048791, lng:139.2017799, m:"walk",
+  hi:"ร้านธีม Sumikko Gurashi ในสวน Sagamiko ข้าวห่อไข่หน้าหมีขาว กินก่อนขับกลับ", kid:"ตัวการ์ตูนน่ารัก น้องชอบ"},
+ {d:"18", k:"rest", dir:"up", time:"~19:15", n:"Ishikawa PA (ขาเข้า)", pid:"ChIJTbvgFPrhGGARfJYDbAhn0DU", lat:35.6798578, lng:139.3745988, m:"drive",
+  hi:"จุดพักสุดท้ายก่อนเข้าโตเกียว มีร้านสะดวกซื้อ ราเมนฮาจิโอจิ และราเมนน้ำดำ Ishikawa Black"},
+ {d:"18", k:"cvs", time:"24 ชม.", n:"7-Eleven ติดโรงแรม MONday", pid:"ChIJpaY_ZpqOGGAR98haV2RDvlg", lat:35.7171463, lng:139.7820061, m:"walk",
+  hi:"อยู่ติดโรงแรม (ที่อยู่ 1-8-3) ซื้ออาหารเช้าวันที่ 19 และ 21 ตั้งแต่คืนนี้"},
+ // 19
+ {d:"19", k:"b", time:"07:30", n:"อาหารเช้าในห้อง", pin:false, hi:"ของจาก 7-Eleven ติดโรงแรม"},
+ {d:"19", k:"l", time:"12:00", n:"Schau Essen ใน KidZania", pid:"ChIJ5fNF-uuJGGARC6tUuLL5EtE", lat:35.6563881, lng:139.7912079, m:"walk",
+  hi:"ร้านไส้กรอกในเมือง KidZania กินระหว่างรอบ ไม่ต้องออกจากงาน", kid:"ฮอตด็อก กินง่าย เด็กชอบ"},
+ {d:"19", k:"l", a:1, time:"15:00", n:"ฟู้ดคอร์ท Urban Dock LaLaport Toyosu", pid:"ChIJRZuDqpiJGGARCb20R0epFcI", lat:35.6551508, lng:139.7930083, m:"walk",
+  hi:"ฟู้ดคอร์ทใหญ่มีโซนครอบครัว ข้าวหน้าเทมปุระขึ้นชื่อ ของว่างหลังออกจาก KidZania", kid:"มีสนามเด็กเล่นในห้าง"},
+ {d:"19", k:"n", time:"17:30", n:"Sushiro Ueno (ซูชิสายพาน)", pid:"ChIJ-xpGqZ-OGGAREIc2DwZpaic", lat:35.7100577, lng:139.7751464, m:"drive", tags:["จองคิวได้"],
+  hi:"ซูชิสายพาน สั่งผ่านแท็บเล็ต จานวิ่งมาถึงโต๊ะ ราคาสบายกระเป๋า มีราเมน เฟรนช์ฟรายส์ พาร์เฟต์", kid:"เด็กสนุกกับจานที่วิ่งมาส่ง เลือกไข่หวาน ทูน่าได้"},
+ // 20
+ {d:"20", k:"b", time:"09:00", n:"Gouter Le Blé (ร้านขนมปัง)", pid:"ChIJfxhTKpCOGGARQr03PCLWgUY", lat:35.7210016, lng:139.7854625, m:"walk",
+  hi:"ร้านขนมปังเดินจากโรงแรม ซื้อกลับมากินในห้อง", kid:"ขนมปังหวานนุ่ม"},
+ {d:"20", k:"l", time:"12:15", n:"Tokyo Juicy Grill (Yodobashi ชั้น 8)", pid:"ChIJy--cEgCPGGAR0P6TCECzWWM", lat:35.6989753, lng:139.7746922, m:"walk",
+  hi:"ชั้นร้านอาหารในตึกเดียวกับที่ช้อป แฮมเบิร์กสเต็ก ข้าวห่อไข่ สเต็กวากิว", kid:"แฮมเบิร์ก ข้าวห่อไข่ ถูกใจเด็ก"},
+ {d:"20", k:"l", a:1, time:"12:15", n:"Sushi Wasabi (Yodobashi ชั้น 8)", pid:"ChIJxzg9PwCPGGARklR1tLfG2ZU", lat:35.6987699, lng:139.774814, m:"walk",
+  hi:"ร้านซูชิชั้นเดียวกัน ข้าวหน้าซาชิมิชิ้นโต ของทอดกรอบ ๆ"},
+ {d:"20", k:"n", time:"17:00", n:"Ginza Grill Cardinal (Solamachi ชั้น 7)", pid:"ChIJuYnlQtaOGGAR8E4t3focUVM", lat:35.7101161, lng:139.8124882, m:"walk",
+  hi:"อาหารญี่ปุ่นสไตล์ตะวันตก ข้าวห่อไข่ซอสมะเขือเทศ พุดดิ้งคัสตาร์ดโฮมเมด ได้อาหารเร็ว ไม่รับจอง", kid:"มีเมนูเด็ก เก้าอี้เด็ก"},
+ {d:"20", k:"n", a:1, time:"17:00", n:"Kirby Café (Solamachi ชั้น 4)", pid:"ChIJfTtIRNaOGGARNQmoAIgI-cQ", lat:35.7103764, lng:139.8119021, m:"walk", tags:["ต้องจองล่วงหน้า"],
+  hi:"คาเฟ่ธีมเกม Kirby จานหน้าตาน่ารักเหมือนในเกม", kid:"เด็กชอบการตกแต่ง"},
+ // 21
+ {d:"21", k:"b", time:"07:45", n:"อาหารเช้าในห้อง", pin:false, hi:"ของจาก 7-Eleven ติดโรงแรม ซื้อไว้คืนก่อน"},
+ {d:"21", k:"l", time:"12:00", n:"Backlot Café (ในสตูดิโอทัวร์)", pid:"ChIJg8rXFkztGGAR0ZjktAsF_ag", lat:35.7461566, lng:139.645984, m:"walk",
+  hi:"ร้านกลางทางในสตูดิโอทัวร์ เบอร์เกอร์ ไก่ทอด เค้กรูปนกฮูก และบัตเตอร์เบียร์", kid:"บัตเตอร์เบียร์ไม่มีแอลกอฮอล์"},
+ {d:"21", k:"n", time:"17:00", n:"Tonkatsu Wako (Sunshine City ชั้น 3)", pid:"ChIJr95REG-NGGAReL44N0FnVEM", lat:35.7294907, lng:139.7189961, m:"walk",
+  hi:"ทงคัตสึทอดกรอบ ข้าว กะหล่ำ ซุปมิโซะเติมได้ไม่อั้น ราคาสมเหตุผล อยู่ในตึกเดียวกับที่จอดรถ", kid:"มีเมนูเด็ก"},
+ {d:"21", k:"n", a:1, time:"17:00", n:"Ginger's Beach (Sunshine 60 ชั้น 59)", pid:"ChIJ01AAF2-NGGARVb-_b8rikQE", lat:35.7293081, lng:139.7183374, m:"walk", tags:["ควรจอง","ราคาสูง"],
+  hi:"ร้านสไตล์ฮาวายชั้น 59 วิวกลางคืนเห็น Skytree กับโตเกียวทาวเวอร์ เหมาะเป็นมื้อพิเศษ", kid:"มีเมนูเด็ก เก้าอี้เด็ก"},
+ // 22
+ {d:"22", k:"b", time:"08:30", n:"Matsuya Iriya (ชุดอาหารเช้าญี่ปุ่น)", pid:"ChIJf0h_RJCOGGAR_FVFhFgHfhg", lat:35.7194014, lng:139.7847188, m:"walk",
+  hi:"ชุดอาหารเช้าญี่ปุ่นราคาประหยัด สั่งที่ตู้หน้าร้าน เดินจากโรงแรม 5 นาที"},
+ {d:"22", k:"rest", dir:"both", time:"10:10", n:"Umihotaru PA (กลางอ่าว)", pid:"ChIJC1xKH8hxGGARziJHXAbFqFw", lat:35.4637979, lng:139.8753237, m:"drive",
+  hi:"เกาะพักรถกลางอ่าวโตเกียว ดาดฟ้าเห็นทะเลรอบด้าน มีฟู้ดคอร์ท ร้านค้า และอ่างแช่เท้า แวะได้ทั้งขาไปและขากลับ", kid:"บนดาดฟ้าลมแรงและหนาว ใส่เสื้อหนา"},
+ {d:"22", k:"l", time:"12:00", n:"ฟู้ดคอร์ท Mitsui Outlet Kisarazu", pid:"ChIJQ5OLM4hzGGARIUGusRXGY4Q", lat:35.4355857, lng:139.9354862, m:"walk",
+  hi:"ฟู้ดคอร์ทใหญ่ ราคาถูกกว่าในโตเกียว มีสึเกะเมน แกงกะหรี่กับแนน โรสต์บีฟ", kid:"เลือกคนละร้านได้"},
+ {d:"22", k:"n", time:"17:45", n:"ICHIRAN Ueno (Atre)", pid:"ChIJr5bUGpyOGGARbl2s7lK6YOs", lat:35.7124029, lng:139.7752299, m:"walk", tags:["คิวราว 30 นาที"],
+  hi:"ราเมนทงคตสึ Ichiran ที่อยากกิน เปิด 24 ชม. เลือกความเข้มข้นและความเผ็ดเองในกระดาษสั่ง ไม่ไกลจาก TAKEYA", kid:"ตั้งความเผ็ด 0 ให้น้อง ถอดฉากกั้นนั่งข้างกันได้"},
+ {d:"22", k:"n", a:1, time:"17:45", n:"Hakata Tonkotsu Ramen Ichiban", pid:"ChIJg9-dwtaPGGARATZrumJcivI", lat:35.7080387, lng:139.7751343, m:"walk", tags:["เงินสดเท่านั้น"],
+  hi:"ราเมนทงคตสึอีกร้านแถว Okachimachi ปรับเส้นและน้ำซุปได้แบบ Ichiran พนักงานช่วยลูกค้าต่างชาติ"},
+ // 23
+ {d:"23", k:"b", time:"07:45", n:"อาหารเช้าในห้อง", pin:false, hi:"กินของที่เหลือให้หมดก่อนเช็กเอาต์"},
+ {d:"23", k:"rest", dir:"down", time:"~10:20", n:"Shisui PA (ขาไปนาริตะ)", pid:"ChIJnXklXY2NImARdTi-dIZTWPw", lat:35.7127299, lng:140.2839027, m:"drive",
+  hi:"จุดเข้าห้องน้ำก่อนถึง AEON เปิด 24 ชม. ถ้ารถติดข้ามได้"},
+ {d:"23", k:"l", time:"10:45", n:"ฟู้ดคอร์ท AEON Mall Narita", pid:"ChIJ1ZCzxLaLImAR5cuUnQGvBI8", lat:35.7955745, lng:140.3187065, m:"drive",
+  hi:"มื้อสุดท้ายในญี่ปุ่น ซื้อของฝากรอบสุดท้ายในห้างเดียวกัน แต่ห้ามเลยเวลาคืนรถ 13:15"},
+ {d:"23", k:"n", time:"17:00", n:"มื้อเย็นบนเครื่อง", pin:false, hi:"เครื่องออก 17:00 มีอาหารบนเครื่อง ซื้อขนมติดกระเป๋าให้น้องที่ Lawson อาคาร 1 ได้"},
+ {d:"23", k:"cvs", time:"06:00–24:00", n:"Lawson อาคาร 1 ชั้น 5", pid:"ChIJm8jwnAzzImARfQ9vU4qhnIM", lat:35.764144, lng:140.3836458, m:"walk",
+  hi:"ซื้อน้ำ ขนม ก่อนเข้าตรวจคนเข้าเมือง"}
+];
+
+const TYPES = {
+ b:{t:"มื้อเช้า", c:"#E08A5E", g:"ช"}, l:{t:"มื้อกลางวัน", c:"#C8401A", g:"ก"}, n:{t:"มื้อเย็น", c:"#8E2C12", g:"ย"},
+ rest:{t:"จุดพักทางด่วน", c:"#1B3A5C", g:"P"}, cvs:{t:"ร้านสะดวกซื้อ", c:"#B9A88C", g:"24"}
+};
+const DIR = {down:"ขาออกจากโตเกียว", up:"ขาเข้าโตเกียว", both:"ไป–กลับ"};
+const ICON = {
+ fork:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>',
+ car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M6 16l1.5-5h9L18 16M6 16v3M18 16v3"/><circle cx="8" cy="16" r=".6"/><circle cx="16" cy="16" r=".6"/></svg>',
+ shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1 11H5zM8 9V7a4 4 0 0 1 8 0v2"/></svg>',
+ go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+ see:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>'
+};
+const glyph = k => k === "rest" ? ICON.car : k === "cvs" ? ICON.shop : ICON.fork;
+const TM = {drive:"driving", walk:"walking", transit:"transit"};
+const enc = encodeURIComponent;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const navUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${enc(p.n)}&destination_place_id=${p.pid}&travelmode=${TM[p.m]||"driving"}`;
+const seeUrl = p => `https://www.google.com/maps/search/?api=1&query=${enc(p.n)}&query_place_id=${p.pid}`;
+ITEMS.forEach((p, i) => { p.id = "i" + i; p.txt = [p.n, p.hi, p.kid, (p.tags || []).join(" "), TYPES[p.k].t, p.cvs ? "ร้านสะดวกซื้อ" : "", p.k === "rest" ? "ห้องน้ำ จุดพัก ทางด่วน" : ""].join(" ").toLowerCase(); });
+
+// ---- วันนี้ (เวลาญี่ปุ่น) ----
+function tokyoDate(){
+  const q = new URLSearchParams(location.search).get("today");
+  if (q && /^\d{1,2}$/.test(q)) return "2026-12-" + q.padStart(2, "0");
+  try { return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); }
+  catch (e) { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+}
+const TODAY = tokyoDate();
+const todayD = DAYS.some(x => "2026-12-" + x.d === TODAY) ? TODAY.slice(8) : null;
+const daysLeft = Math.round((Date.parse("2026-12-13") - Date.parse(TODAY)) / 864e5);
+
+// ---- วาด ----
+const state = {type:"all", day:todayD || "all", q:""};
+document.getElementById("types").innerHTML = `<button class="ty on" data-t="all">ทั้งหมด</button>` +
+  Object.entries(TYPES).map(([k, v]) => `<button class="ty" data-t="${k}"><i style="background:${v.c}">${k === "rest" ? "P" : k === "cvs" ? "24" : v.g}</i>${v.t}</button>`).join("");
+const chips = document.getElementById("chips"), main = document.getElementById("days");
+chips.innerHTML = `<button class="chip${state.day === "all" ? " on" : ""}" data-d="all">ทุกวัน</button>` + DAYS.map(x => `<button class="chip${x.d === todayD ? " tday on" : ""}" data-d="${x.d}">${x.d} ${x.dow}</button>`).join("");
+function card(p){
+  const T = TYPES[p.k];
+  const tags = (p.a ? `<span class="tag alt">ทางเลือก</span>` : "") + (p.dir ? `<span class="tag dir">${DIR[p.dir]}</span>` : "") +
+    (p.cvs ? `<span class="tag">ร้านสะดวกซื้อ</span>` : "") + (p.tags || []).map(t => `<span class="tag warn">${esc(t)}</span>`).join("");
+  if (p.pin === false) return `<div class="card note" data-id="${p.id}" data-k="${p.k}"><span class="ic" style="background:${T.c}">${glyph(p.k)}</span><div>
+    <div class="ctop"><span class="ml" style="color:${T.c}">${T.t}</span>${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}</div><div class="cname">${esc(p.n)}</div><p class="hi">${esc(p.hi)}</p></div></div>`;
+  return `<div class="card${p.a ? " alt" : ""}" data-id="${p.id}" data-k="${p.k}"><span class="ic" style="background:${T.c}">${glyph(p.k)}</span><div>
+    <div class="ctop"><span class="ml" style="color:${T.c}">${T.t}</span>${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}${tags}</div><div class="cname">${esc(p.n)}</div>
+    <p class="hi">${esc(p.hi)}</p>${p.kid ? `<span class="kid"><b>สำหรับน้อง</b> ${esc(p.kid)}</span>` : ""}
+    <div class="btns"><a class="btn go" href="${navUrl(p)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a><a class="btn see" href="${seeUrl(p)}" target="_blank" rel="noopener">${ICON.see}ดูแผนที่</a></div></div></div>`;
+}
+const tkey = p => { const m = (p.time || "").match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : 9999; };
+main.innerHTML = DAYS.map(x => {
+  const its = ITEMS.filter(p => p.d === x.d);
+  const flow = its.filter(p => p.k !== "cvs").map((p, i) => [p, i]).sort((a, b) => tkey(a[0]) - tkey(b[0]) || a[1] - b[1]).map(v => v[0]);
+  const cv = its.filter(p => p.k === "cvs");
+  const body = flow.map(card).join("") + (cv.length ? `<div class="grp">ร้านสะดวกซื้อ</div>` + cv.map(card).join("") : "");
+  const isT = x.d === todayD;
+  return `<section class="day${isT ? " today" : ""}" id="d${x.d}">${isT ? `<span class="todaytag">วันนี้กินอะไร</span>` : ""}<div class="dhead"><span class="dnum"><b>${x.d}</b><small>${x.dow}</small></span><div><h2>${esc(x.title)}</h2><p>ธ.ค. 2026</p></div></div>${body}</section>`;
+}).join("");
+
+// ---- กล่องวันนี้ ----
+(function(){
+  const box = document.getElementById("todaybox");
+  if (!todayD) {
+    if (daysLeft > 0) box.innerHTML = `<div class="todaybox pre"><span class="lbl">อีก ${daysLeft} วันถึงญี่ปุ่น</span><h3>ถึงวันจริงหน้านี้จะขึ้นมื้อถัดไปของวันนั้นให้เอง</h3></div>`;
+    return;
+  }
+  const x = DAYS.find(v => v.d === todayD);
+  const now = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Tokyo", hour:"2-digit", minute:"2-digit", hour12:false}).format(new Date());
+  const meals = ITEMS.filter(p => p.d === todayD && ["b","l","n"].includes(p.k) && !p.a);
+  const nx = meals.find(p => (p.time || "").replace("~", "") >= now) || null;
+  box.innerHTML = `<div class="todaybox"><span class="lbl">วันนี้ ${x.d} ธ.ค. (${x.dow})</span><h3>${esc(x.title)}</h3>` +
+    (nx ? `<div class="nextbox"><div><small>มื้อถัดไป · ${esc(TYPES[nx.k].t)} ${esc(nx.time)}</small><b>${esc(nx.n)}</b></div>${nx.pid ? `<a class="btn go" href="${navUrl(nx)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a>` : ""}</div>` : `<div class="nextbox"><div><small>วันนี้</small><b>ครบ 3 มื้อแล้ว พักผ่อนให้เต็มที่</b></div></div>`) + `</div>`;
+})();
+
+// ---- แผนที่ ----
+let map = null, markers = {}, lastW = 0;
+function initMap(){
+  if (map || !window.L) return;
+  const el = document.getElementById("map");
+  map = L.map(el, {scrollWheelZoom:false, tap:true, center:[35.62, 139.55], zoom:8});
+  let loaded = 0, errs = 0, osm = false;
+  const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {maxZoom:19, subdomains:"abcd",
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  carto.on("tileload", () => loaded++);
+  carto.on("tileerror", () => { if (++errs >= 3 && !loaded && !osm) { osm = true; map.removeLayer(carto);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map); } });
+  ITEMS.forEach(p => {
+    if (p.pin === false || !p.pid) return;
+    const T = TYPES[p.k];
+    const icon = L.divIcon({className:"", html:`<div class="mk${p.a ? " alt" : ""}" style="background:${T.c}">${glyph(p.k)}</div>`, iconSize:[28,28], iconAnchor:[14,14]});
+    markers[p.id] = L.marker([p.lat, p.lng], {icon}).bindPopup(`<div class="pop"><b>${esc(p.n)}</b><span>${p.d} ธ.ค. · ${esc(T.t)}${p.time ? " · " + esc(p.time) : ""}${p.dir ? " · " + DIR[p.dir] : ""}</span><a href="${navUrl(p)}" target="_blank" rel="noopener">นำทาง</a></div>`);
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(() => { const w = el.clientWidth; if (w > 60 && Math.abs(w - lastW) > 2) { lastW = w; apply(true); } }).observe(el);
+  window.addEventListener("load", () => apply(true));
+  apply(true);
+}
+
+// ---- กรอง ----
+function match(p){
+  if (state.day !== "all" && p.d !== state.day) return false;
+  if (state.type !== "all" && !(p.k === state.type || (state.type === "cvs" && p.cvs))) return false;
+  if (state.q && !state.q.split(/\s+/).every(w => p.txt.includes(w))) return false;
+  return true;
+}
+function apply(fit){
+  let shown = 0;
+  document.querySelectorAll(".card").forEach(c => { const p = ITEMS[+c.dataset.id.slice(1)]; const ok = match(p); c.hidden = !ok; if (ok) shown++; });
+  document.querySelectorAll(".grp").forEach(g => { let n = g.nextElementSibling, any = false; while (n && n.classList.contains("card")) { if (!n.hidden) any = true; n = n.nextElementSibling; } g.hidden = !any; });
+  document.querySelectorAll("section.day").forEach(s => s.hidden = !s.querySelector(".card:not([hidden])"));
+  document.getElementById("empty").style.display = shown ? "none" : "block";
+  if (!map) return;
+  const pts = [];
+  Object.entries(markers).forEach(([id, m]) => { const p = ITEMS[+id.slice(1)]; if (match(p)) { m.addTo(map); pts.push(m.getLatLng()); } else map.removeLayer(m); });
+  map.invalidateSize();
+  if (fit && pts.length && document.getElementById("map").clientWidth > 60) map.fitBounds(pts, {padding:[28,28], maxZoom:15});
+}
+if (window.L) initMap();
+else { const s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload = initMap; document.head.appendChild(s); }
+apply(false);
+document.getElementById("types").addEventListener("click", e => {
+  const b = e.target.closest(".ty"); if (!b) return;
+  state.type = b.dataset.t; document.querySelectorAll(".ty").forEach(x => x.classList.toggle("on", x === b)); apply(true);
+});
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  state.day = b.dataset.d; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); apply(true);
+  const s = document.getElementById("d" + state.day);
+  if (s && !s.hidden) s.scrollIntoView({behavior:"smooth"}); else if (state.day === "all") window.scrollTo({top:0, behavior:"smooth"});
+});
+const q = document.getElementById("q"), qx = document.getElementById("qx");
+let qt = null;
+q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => {
+  state.q = q.value.trim().toLowerCase(); qx.hidden = !state.q;
+  if (state.q && state.day !== "all") { state.day = "all"; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.d === "all")); }
+  apply(true); }, 200); });
+qx.addEventListener("click", () => { q.value = ""; state.q = ""; qx.hidden = true; apply(true); q.focus(); });
+if (todayD) { const c = chips.querySelector(".chip.tday"); if (c) chips.scrollLeft = Math.max(0, c.offsetLeft - 80); }
+</script>
+</body>
+</html>
