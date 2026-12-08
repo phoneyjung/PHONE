@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>พิกัดทริปโตเกียว</title>
-<meta name="description" content="พิกัดทุกที่ของทริปโตเกียว 12–23 ธ.ค. 2026 กดนำทางด้วย Google Maps ได้เลย">
+<meta name="description" content="พิกัดทุกที่ของทริปโตเกียว 12–23 ธ.ค. 2026 กดนำทางด้วย Google Maps ได้เลย ติ๊กที่ไปแล้วเห็นพร้อมกันทุกเครื่อง">
 <meta property="og:title" content="พิกัดทริปโตเกียว 12–23 ธ.ค.">
-<meta property="og:description" content="กดปุ่มนำทาง เปิด Google Maps ได้เลย ไม่ต้องค้นหา">
+<meta property="og:description" content="กดปุ่มนำทาง เปิด Google Maps ได้เลย · ติ๊กที่ไปแล้ว ทุกคนเห็นพร้อมกัน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 <style>
 :root{--cream:#FBF6EC;--sand:#F3EADA;--line:#E7DDCC;--navy:#1B3A5C;--navy2:#24496F;--ink:#172B3F;--muted:#5D6C7B;
---red:#C8401A;--redsoft:#F8E4DC;--peach:#F2B49F;--slate:#7C93AD;--g0:#1B3A5C;--g1:#C8401A;--g2:#7C93AD;--g3:#B9A88C}
+--red:#C8401A;--redsoft:#F8E4DC;--peach:#F2B49F;--slate:#7C93AD;--g0:#1B3A5C;--g1:#C8401A;--g2:#7C93AD;--g3:#B9A88C;--done:#97A3AF}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans Thai Looped',system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
 h1,h2,h3,.mali{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif}
 header.top{background:var(--navy);color:var(--cream);border-radius:0 0 28px 28px;padding:22px 20px 20px;margin:0 -16px;position:relative;overflow:hidden}
@@ -27,23 +28,51 @@ header.top p{margin:0;color:#DCE6F0;font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:rgba(251,246,236,.12);border:1px solid rgba(251,246,236,.28);border-radius:999px;padding:3px 10px}
 .legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
-.tip{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:12px 14px;margin:16px 0 0;font-size:13.5px}
+
+/* วันนี้ */
+.todaybox{margin:16px 0 0;background:#fff;border:2.5px solid var(--red);border-radius:22px;padding:14px 14px 13px;position:relative}
+.todaybox .lbl{display:inline-block;background:var(--red);color:#fff;font:700 12.5px 'Mali';border-radius:999px;padding:2px 11px}
+.todaybox h3{margin:6px 0 2px;font-size:19px;line-height:1.3;color:var(--navy)}
+.todaybox .sub{margin:0;font-size:12.5px;color:var(--muted)}
+.bar{height:8px;background:var(--sand);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:99px;transition:width .3s}
+.barlbl{font-size:12px;color:var(--muted);font-weight:600}
+.nextbox{display:flex;align-items:center;gap:10px;margin:10px 0 0;background:var(--redsoft);border-radius:14px;padding:9px 10px}
+.nextbox div{flex:1;min-width:0}
+.nextbox small{display:block;font-size:11.5px;font-weight:700;color:var(--red)}
+.nextbox b{display:block;color:var(--navy);font-size:14.5px;line-height:1.3}
+.todaybox .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.todaybox.pre{border:1.5px dashed var(--line);background:#fff}
+.todaybox.pre .lbl{background:var(--navy)}
+
+.tip{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:12px 14px;margin:14px 0 0;font-size:13.5px}
 .tip b{color:var(--red)}
 #map{height:330px;border-radius:22px;margin:14px 0 0;border:1.5px solid var(--line);background:var(--sand);z-index:0}
+.sync{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin:8px 2px 0}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--g3);flex:none}
+.sync.on i{background:var(--navy);box-shadow:0 0 0 3px rgba(27,58,92,.15)}
+.sync.off i{background:var(--red)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;position:sticky;top:0;background:var(--cream);z-index:5}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 13px;font:600 13.5px 'IBM Plex Sans Thai Looped';cursor:pointer}
 .chip.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.chip.tday{border-color:var(--red)}
+.chip.tday:after{content:"วันนี้";margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:0 6px}
 section.day{margin:22px 0 0;scroll-margin-top:64px}
+section.day.today{border:2.5px solid var(--red);border-radius:24px;padding:22px 10px 4px;background:#FFF9F4;margin-top:34px;position:relative}
+.todaytag{position:absolute;top:-14px;left:14px;background:var(--red);color:#fff;font:700 13.5px 'Mali';border-radius:999px;padding:3px 13px}
 .dhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .dnum{flex:none;width:54px;height:54px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .dnum b{font:700 22px 'Mali'}
 .dnum small{font-size:10.5px;font-weight:600;margin-top:2px;opacity:.9}
 .dhead h2{margin:0;font-size:19px;line-height:1.25;color:var(--navy)}
 .dhead p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.dhead .dt{flex:1;min-width:0}
+.prog{flex:none;font-size:12px;font-weight:700;color:var(--navy);background:var(--sand);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.prog.full{background:var(--navy);color:#fff}
 .route{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font:600 13px 'IBM Plex Sans Thai Looped';color:var(--navy);background:var(--sand);border-radius:999px;padding:6px 12px;text-decoration:none}
 .route svg{width:16px;height:16px}
-.place{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 12px 10px;margin:0 0 8px}
+.place{display:grid;grid-template-columns:32px minmax(0,1fr) 46px;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 9px 12px 10px;margin:0 0 8px;transition:background .2s}
 .place.alt{background:transparent;border-style:dashed}
 .pin{width:30px;height:30px;border-radius:50%;color:#fff;font:700 14px 'Mali';display:flex;align-items:center;justify-content:center;margin-top:2px}
 .alt .pin{background:#fff!important;color:var(--muted);border:2px dashed var(--slate)}
@@ -55,17 +84,32 @@ section.day{margin:22px 0 0;scroll-margin-top:64px}
 .tag.park{background:#E7F1FB;color:var(--navy)}
 .tag.fuel{background:#FDF1D8;color:#7A5300}
 .tag.hotel{background:var(--redsoft);color:var(--red)}
+.tag.next{background:var(--red);color:#fff;display:none}
 .pdesc{font-size:13px;color:var(--muted);margin:2px 0 0}
 .addr{font-size:12.5px;color:var(--ink);background:var(--sand);border-radius:10px;padding:4px 8px;margin:6px 0 0;display:inline-block}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 13.5px 'IBM Plex Sans Thai Looped';border-radius:12px;padding:7px 13px;min-height:38px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 13.5px 'IBM Plex Sans Thai Looped';border-radius:12px;padding:7px 12px;min-height:38px;border:0;cursor:pointer}
 .btn svg{width:17px;height:17px}
 .btn.go{background:var(--red);color:#fff}
 .btn.see{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
 .alt .btn.go{background:var(--navy2)}
+.chkw{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2;text-align:center}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:#CFC4B2;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.chk svg{width:22px;height:22px}
+.chk:active{transform:scale(.92)}
+.place.done{background:var(--sand);border-color:var(--sand);border-style:solid}
+.place.done .pname{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.place.done .time,.place.done .tag,.place.done .pdesc,.place.done .addr,.place.done .btns{opacity:.5}
+.place.done .pin{background:var(--done)!important;border:0;color:#fff}
+.place.done .chk{background:var(--navy);border-color:var(--navy);color:#fff}
+.place.done .chkw{color:var(--navy)}
+.place.next{border:2px solid var(--red)}
+.place.next .tag.next{display:inline-block}
 .leaflet-container{font-family:'IBM Plex Sans Thai Looped',sans-serif}
 .mk{width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px/22px 'Mali';text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .mk.alt{background:#fff!important;color:var(--navy);border:2px dashed var(--navy2)}
+.mk.done{background:var(--done)!important;color:#fff;border:2px solid #fff;opacity:.8}
+.mk.next{box-shadow:0 0 0 4px rgba(200,64,26,.35),0 1px 4px rgba(0,0,0,.35)}
 .pop b{display:block;color:var(--navy);font-size:14px}
 .pop span{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}
 .pop a{color:#fff;background:var(--red);border-radius:8px;padding:4px 10px;text-decoration:none;font-weight:700;font-size:12.5px;display:inline-block}
@@ -83,10 +127,13 @@ footer{margin:28px 0 0;font-size:12px;color:var(--muted);text-align:center}
     <span><i style="background:var(--g1)"></i>พักฟูจิ</span>
     <span><i style="background:var(--g2)"></i>พัก Ueno</span>
     <span><i style="background:#fff;border:2px dashed #7C93AD"></i>ทางเลือกสำรอง</span>
+    <span><i style="background:var(--done)"></i>ไปแล้ว</span>
   </div>
 </header>
-<div class="tip">วันที่ขับรถ ปลายทางเป็น<b>ลานจอดรถ</b>ของแต่ละที่อยู่แล้ว · ปุ่ม <b>เส้นทางทั้งวัน</b> เปิดเส้นทางทุกจุดของวันนั้นในครั้งเดียว · กรอบเส้นประคือ<b>ทางเลือกสำรอง</b> ไปเฉพาะเมื่อเปลี่ยนแผน</div>
+<div id="todaybox"></div>
+<div class="tip">ถึงที่ไหนแล้วกดวง <b>✓ ไปแล้ว</b> ทางขวา ทุกเครื่องที่เปิดหน้านี้จะเห็นพร้อมกัน กดซ้ำเพื่อยกเลิก · วันที่ขับรถ ปลายทางเป็น<b>ลานจอดรถ</b>อยู่แล้ว · กรอบเส้นประคือ<b>ทางเลือกสำรอง</b></div>
 <div id="map" role="img" aria-label="แผนที่ทุกจุดของทริป"></div>
+<div class="sync" id="sync"><i></i><span>กำลังเชื่อมต่อ…</span></div>
 <nav class="chips" id="chips"></nav>
 <main id="days"></main>
 <footer>อัปเดต 8 ธ.ค. 2026 · ข้อมูลสถานที่จาก Google Maps · ก่อนออกเดินทางเช็กเวลาเปิดอีกครั้ง</footer>
@@ -158,17 +205,57 @@ const HOTEL = {
  regina:{n:"Hotel Regina Kawaguchiko", pid:"ChIJNQPyaI9gGWARwxl0RlvVQFs", lat:35.4883595, lng:138.7659615},
  monday:{n:"MONday Apart Premium UENO", pid:"ChIJb5nSLeKPGGARqPRN737GMls", lat:35.7168468, lng:139.7817969}
 };
-const GC = ["var(--g0)","var(--g1)","var(--g2)","var(--g3)"];
-const GHEX = ["#1B3A5C","#C8401A","#7C93AD","#B9A88C"];
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// ================= วันนี้ (เวลาญี่ปุ่น) =================
+const TRIP = {from:"2026-12-12", to:"2026-12-23"};
+function tokyoDate(){
+  const q = new URLSearchParams(location.search).get("today");   // ทดสอบ: ?today=18
+  if (q && /^\d{1,2}$/.test(q)) return "2026-12-" + q.padStart(2, "0");
+  try { return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); }
+  catch (e) { const t = new Date(Date.now() + 9 * 3600e3); return t.toISOString().slice(0, 10); }
+}
+const TODAY = tokyoDate();
+const inTrip = TODAY >= TRIP.from && TODAY <= TRIP.to;
+const todayD = inTrip ? TODAY.slice(8) : null;
+const daysLeft = Math.round((Date.parse(TRIP.from) - Date.parse(TODAY)) / 864e5);
+
+// ================= ไปแล้ว: เก็บในเครื่อง + ซิงก์ทุกเครื่อง =================
+const TOPIC = "https://ntfy.sh/tokyo26-fam-m2o14qbfy7cw";   // ช่องซิงก์ของทริปนี้ (เก็บแค่รหัสจุดที่ติ๊ก)
+const LS = "tokyo26-visited-v1";
+const EPOCH = Date.UTC(2026, 10, 1) / 1000;                 // นับวินาทีจาก 1 พ.ย. 2026 ให้ข้อความสั้น
+const nowT = () => Math.floor(Date.now() / 1000) - EPOCH;
+const keyOf = (day, p) => day.d + "-" + p.pid.slice(-6);
+const KEYS = new Set(); DAYS.forEach(day => day.places.forEach(p => KEYS.add(keyOf(day, p))));
+let state = {};   // key -> [1|0, t]
+let nextKey = null;
+try { const s = JSON.parse(localStorage.getItem(LS) || "{}"); if (s && s.v) state = s.v; } catch (e) {}
+let dirty = false; try { dirty = localStorage.getItem(LS + "-dirty") === "1"; } catch (e) {}
+const isDone = k => !!(state[k] && state[k][0] === 1);
+function saveLocal(){ try { localStorage.setItem(LS, JSON.stringify({v:state})); localStorage.setItem(LS + "-dirty", dirty ? "1" : "0"); } catch (e) {} }
+function merge(inc){
+  if (!inc || typeof inc !== "object") return false;
+  let changed = false; const lim = nowT() + 86400;
+  for (const k in inc) {
+    const v = inc[k];
+    if (!KEYS.has(k) || !Array.isArray(v) || (v[0] !== 0 && v[0] !== 1) || typeof v[1] !== "number" || v[1] > lim) continue;
+    if (!state[k] || v[1] > state[k][1]) { state[k] = [v[0], v[1]]; changed = true; }
+  }
+  return changed;
+}
+
+// ================= วาดรายการ =================
 const ICON = {
  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
  see:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
- route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>'
+ route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>',
+ chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
 };
+const GC = ["var(--g0)","var(--g1)","var(--g2)","var(--g3)"];
+const GHEX = ["#1B3A5C","#C8401A","#7C93AD","#B9A88C"];
 const TAG = {park:["park","ลานจอดรถ"], fuel:["fuel","ปั๊มน้ำมัน"], hotel:["hotel","ที่พัก"]};
 const TM = {drive:"driving", walk:"walking", transit:"transit"};
 const enc = encodeURIComponent;
-const ll = p => p.lat + "," + p.lng;
 const navUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${enc(p.n)}&destination_place_id=${p.pid}&travelmode=${TM[p.m]||"driving"}`;
 const seeUrl = p => `https://www.google.com/maps/search/?api=1&query=${enc(p.n)}&query_place_id=${p.pid}`;
 function routeUrl(day){
@@ -183,61 +270,85 @@ function routeUrl(day){
   if (pts.length) u += `&waypoints=${pts.map(p => enc(p.n)).join("%7C")}&waypoint_place_ids=${pts.map(p => p.pid).join("%7C")}`;
   return u;
 }
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-// ---- render list ----
 const chips = document.getElementById("chips"), main = document.getElementById("days");
 let html = "", chipHtml = `<button class="chip on" data-d="all">ทั้งหมด</button>`;
 DAYS.forEach(day => {
-  chipHtml += `<button class="chip" data-d="${day.d}">${day.d} ${day.dow}</button>`;
+  chipHtml += `<button class="chip${day.d === todayD ? " tday" : ""}" data-d="${day.d}">${day.d} ${day.dow}</button>`;
   let n = 0, cards = "";
-  day.places.forEach(p => {
-    if (p.k !== "a") p.no = ++n;
-  });
+  day.places.forEach(p => { p.key = keyOf(day, p); if (p.k !== "a") p.no = ++n; });
   day.places.forEach(p => {
     const isAlt = p.k === "a";
-    const label = isAlt ? "↺" : p.no;
-    const tags = (isAlt ? `<span class="tag alt">ทางเลือกสำรอง</span>` : "") + (p.t ? `<span class="tag ${TAG[p.t][0]}">${TAG[p.t][1]}</span>` : "");
-    cards += `<div class="place ${isAlt ? "alt" : ""}"><span class="pin" style="background:${GC[day.g]}">${label}</span><div>
+    const tags = `<span class="tag next">ถัดไป</span>` + (isAlt ? `<span class="tag alt">ทางเลือกสำรอง</span>` : "") + (p.t ? `<span class="tag ${TAG[p.t][0]}">${TAG[p.t][1]}</span>` : "");
+    cards += `<div class="place ${isAlt ? "alt" : ""}" data-k="${p.key}"><span class="pin" style="background:${GC[day.g]}" data-l="${isAlt ? "↺" : p.no}">${isAlt ? "↺" : p.no}</span><div>
       <div class="ptop">${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}<span class="pname">${esc(p.n)}</span>${tags}</div>
       <p class="pdesc">${esc(p.desc)}</p>${p.addr ? `<span class="addr">ที่อยู่ให้แท็กซี่ ${esc(p.addr)}</span>` : ""}
-      <div class="btns"><a class="btn go" href="${navUrl(p)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a><a class="btn see" href="${seeUrl(p)}" target="_blank" rel="noopener">${ICON.see}ดูแผนที่</a></div></div></div>`;
+      <div class="btns"><a class="btn go" href="${navUrl(p)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a><a class="btn see" href="${seeUrl(p)}" target="_blank" rel="noopener">${ICON.see}ดูแผนที่</a></div></div>
+      <div class="chkw"><button class="chk" type="button" data-k="${p.key}" aria-pressed="false" aria-label="ไปแล้ว: ${esc(p.n)}">${ICON.chk}</button><span>ไปแล้ว</span></div></div>`;
   });
   const r = day.route ? routeUrl(day) : null;
-  html += `<section class="day" id="d${day.d}"><div class="dhead"><span class="dnum" style="background:${GC[day.g]}"><b>${day.d}</b><small>${day.dow}</small></span><div><h2>${esc(day.title)}</h2><p>ธ.ค. 2026 · ${day.mode}</p></div></div>
+  const isToday = day.d === todayD;
+  html += `<section class="day${isToday ? " today" : ""}" id="d${day.d}">${isToday ? `<span class="todaytag">โปรแกรมวันนี้</span>` : ""}<div class="dhead"><span class="dnum" style="background:${GC[day.g]}"><b>${day.d}</b><small>${day.dow}</small></span><div class="dt"><h2>${esc(day.title)}</h2><p>ธ.ค. 2026 · ${day.mode}</p></div><span class="prog" data-d="${day.d}"></span></div>
     ${r ? `<a class="route" href="${r}" target="_blank" rel="noopener">${ICON.route}เส้นทางทั้งวัน (ขับรถ)</a>` : ""}${cards}</section>`;
 });
 chips.innerHTML = chipHtml; main.innerHTML = html;
-// ---- map ----
-let map = null, groups = {};
-if (window.L) {
-  map = L.map("map", {scrollWheelZoom:false, tap:true});
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19, subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+
+// ================= แผนที่ =================
+let map = null, groups = {}, markers = {}, current = todayD && todayD !== "12" ? todayD : "all", lastW = 0;
+function mkIcon(day, p){
+  const isAlt = p.k === "a", done = isDone(p.key), nxt = p.key === nextKey;
+  return L.divIcon({className:"", html:`<div class="mk${isAlt && !done ? " alt" : ""}${done ? " done" : ""}${nxt ? " next" : ""}" style="background:${GHEX[day.g]}">${done ? "✓" : isAlt ? "↺" : p.no}</div>`, iconSize:[26,26], iconAnchor:[13,13]});
+}
+function fitCurrent(){
+  if (!map) return;
+  map.invalidateSize();
+  const el = document.getElementById("map");
+  if (el.clientWidth < 60) return;               // ยังไม่มีขนาดจริง รอ ResizeObserver
+  const pts = [];
+  Object.entries(groups).forEach(([k, g]) => { if (current === "all" || k === current) g.eachLayer(m => pts.push(m.getLatLng())); });
+  if (pts.length) map.fitBounds(pts, {padding:[28,28], maxZoom:15});
+}
+function initMap(){
+  if (map || !window.L) return;
+  const el = document.getElementById("map");
+  map = L.map(el, {scrollWheelZoom:false, tap:true, center:[35.62, 139.55], zoom:8});
+  let loaded = 0, errs = 0, osm = false;
+  const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom:19, subdomains:"abcd",
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
   }).addTo(map);
-  const all = [];
+  carto.on("tileload", () => loaded++);
+  carto.on("tileerror", () => {                     // ภาพแผนที่โหลดไม่ขึ้น สลับไปใช้ OpenStreetMap
+    if (++errs >= 3 && !loaded && !osm) {
+      osm = true; map.removeLayer(carto);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    }
+  });
   DAYS.forEach(day => {
     if (day.d === "12") return;
     const g = L.layerGroup();
     day.places.forEach(p => {
-      const isAlt = p.k === "a";
-      const icon = L.divIcon({className:"", html:`<div class="mk ${isAlt ? "alt" : ""}" style="background:${GHEX[day.g]}">${isAlt ? "↺" : p.no}</div>`, iconSize:[26,26], iconAnchor:[13,13]});
-      L.marker([p.lat, p.lng], {icon}).bindPopup(`<div class="pop"><b>${day.d} ธ.ค. · ${esc(p.n)}</b><span>${isAlt ? "ทางเลือกสำรอง · " : ""}${esc(p.time || "")}</span><a href="${navUrl(p)}" target="_blank" rel="noopener">นำทาง</a></div>`).addTo(g);
-      all.push([p.lat, p.lng]);
+      const m = L.marker([p.lat, p.lng], {icon:mkIcon(day, p)}).bindPopup(`<div class="pop"><b>${day.d} ธ.ค. · ${esc(p.n)}</b><span>${p.k === "a" ? "ทางเลือกสำรอง · " : ""}${esc(p.time || "")}</span><a href="${navUrl(p)}" target="_blank" rel="noopener">นำทาง</a></div>`).addTo(g);
+      markers[p.key] = [m, day, p];
     });
-    g.addTo(map); groups[day.d] = g;
+    groups[day.d] = g;
   });
-  map.fitBounds(all, {padding:[20,20]});
+  applyLayers();
+  if ("ResizeObserver" in window) new ResizeObserver(() => { const w = el.clientWidth; if (w > 60 && Math.abs(w - lastW) > 2) { lastW = w; fitCurrent(); } }).observe(el);
+  window.addEventListener("load", fitCurrent);
+  setTimeout(fitCurrent, 400);
+}
+function applyLayers(){
+  Object.entries(groups).forEach(([k, g]) => { (current === "all" || k === current) ? g.addTo(map) : map.removeLayer(g); });
+  fitCurrent();
+}
+if (window.L) initMap();
+else {                                               // cdnjs ไม่ตอบ ลองอีกแหล่ง
+  const s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload = () => { initMap(); refresh(); }; document.head.appendChild(s);
 }
 function show(d){
+  current = d;
   document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.d === d));
-  if (!map) return;
-  const pts = [];
-  Object.entries(groups).forEach(([k, g]) => {
-    const on = d === "all" || k === d;
-    if (on) { g.addTo(map); g.eachLayer(m => pts.push(m.getLatLng())); } else map.removeLayer(g);
-  });
-  if (pts.length) map.fitBounds(pts, {padding:[30,30], maxZoom:15});
+  if (map) applyLayers();
 }
 chips.addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
@@ -245,6 +356,107 @@ chips.addEventListener("click", e => {
   if (d !== "all") document.getElementById("d" + d).scrollIntoView({behavior:"smooth"});
   else window.scrollTo({top:0, behavior:"smooth"});
 });
+
+// ================= อัปเดตหน้าจอตามสถานะ =================
+function computeNext(){
+  nextKey = null;
+  const day = DAYS.find(x => x.d === todayD); if (!day) return null;
+  const p = day.places.find(p => p.k !== "a" && !isDone(p.key));
+  if (p) nextKey = p.key;
+  return day;
+}
+function renderToday(){
+  const box = document.getElementById("todaybox");
+  if (!inTrip) {
+    if (daysLeft > 0) box.innerHTML = `<div class="todaybox pre"><span class="lbl">อีก ${daysLeft} วันออกเดินทาง</span><p class="sub" style="margin-top:6px">พอถึงวันจริง หน้านี้จะขึ้นกรอบ <b style="color:var(--red)">โปรแกรมวันนี้</b> พร้อมจุดถัดไปให้เอง ตามเวลาญี่ปุ่น</p></div>`;
+    else box.innerHTML = "";
+    return;
+  }
+  const day = DAYS.find(x => x.d === todayD);
+  const main = day.places.filter(p => p.k !== "a"), done = main.filter(p => isDone(p.key)).length;
+  const nxt = main.find(p => p.key === nextKey);
+  const pct = main.length ? Math.round(done / main.length * 100) : 0;
+  box.innerHTML = `<div class="todaybox"><span class="lbl">โปรแกรมวันนี้ · ${day.d} ธ.ค. (${day.dow})</span>
+    <h3>${esc(day.title)}</h3><p class="sub">${day.mode}${day.route ? " · มีปุ่มเส้นทางทั้งวัน" : ""}</p>
+    <div class="bar"><i style="width:${pct}%"></i></div><span class="barlbl">ไปแล้ว ${done} จาก ${main.length} จุด</span>
+    ${nxt ? `<div class="nextbox"><div><small>ถัดไป${nxt.time ? " · " + esc(nxt.time) : ""}</small><b>${esc(nxt.n)}</b></div><a class="btn go" href="${navUrl(nxt)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a></div>`
+          : `<div class="nextbox"><div><small>เรียบร้อย</small><b>ครบทุกจุดของวันนี้แล้ว</b></div></div>`}
+    <div class="row"><button class="btn see" type="button" id="goToday">${ICON.down}ดูรายการวันนี้</button></div></div>`;
+  document.getElementById("goToday").onclick = () => { show(todayD === "12" ? "all" : todayD); document.getElementById("d" + todayD).scrollIntoView({behavior:"smooth"}); };
+}
+function refresh(){
+  computeNext();
+  document.querySelectorAll(".place").forEach(el => {
+    const k = el.dataset.k, done = isDone(k);
+    el.classList.toggle("done", done);
+    el.classList.toggle("next", k === nextKey);
+    const pin = el.querySelector(".pin"); pin.textContent = done ? "✓" : pin.dataset.l;
+    const b = el.querySelector(".chk"); b.setAttribute("aria-pressed", done ? "true" : "false");
+  });
+  DAYS.forEach(day => {
+    const main = day.places.filter(p => p.k !== "a"), n = main.filter(p => isDone(p.key)).length;
+    const el = document.querySelector(`.prog[data-d="${day.d}"]`);
+    el.textContent = n ? `ไปแล้ว ${n}/${main.length}` : "";
+    el.style.display = n ? "" : "none";
+    el.classList.toggle("full", n === main.length);
+  });
+  if (map) Object.values(markers).forEach(([m, day, p]) => m.setIcon(mkIcon(day, p)));
+  renderToday();
+}
+
+// ================= ซิงก์ =================
+const syncEl = document.getElementById("sync");
+function setSync(cls, text){ syncEl.className = "sync " + cls; syncEl.querySelector("span").textContent = text; }
+let pushTimer = null, newest = 0, es = null;
+function readMsg(m){
+  if (!m || m.event !== "message" || typeof m.message !== "string") return false;
+  newest = Math.max(newest, m.time || 0);
+  try { const o = JSON.parse(m.message); return merge(o && o.s); } catch (e) { return false; }
+}
+function schedulePush(){ clearTimeout(pushTimer); pushTimer = setTimeout(push, 700); }
+async function push(){
+  try {
+    const r = await fetch(TOPIC, {method:"POST", body:JSON.stringify({s:state})});
+    if (!r.ok) throw new Error(r.status);
+    dirty = false; saveLocal(); newest = Math.floor(Date.now() / 1000);
+    setSync("on", "ซิงก์แล้ว · ทุกเครื่องเห็นเหมือนกัน");
+  } catch (e) { setSync("off", "ยังส่งไม่ได้ เก็บไว้ในเครื่องนี้ก่อน จะส่งให้เองเมื่อมีเน็ต"); }
+}
+async function pull(){
+  try {
+    const r = await fetch(TOPIC + "/json?poll=1&since=all");
+    if (!r.ok) throw new Error(r.status);
+    const lines = (await r.text()).split("\n");
+    let changed = false;
+    lines.forEach(l => { if (l.trim()) { try { if (readMsg(JSON.parse(l))) changed = true; } catch (e) {} } });
+    if (changed) { saveLocal(); refresh(); }
+    const stale = Date.now() / 1000 - newest > 6 * 3600;      // ช่องซิงก์จำได้ 12 ชม. ส่งทวนให้ข้อมูลไม่หาย
+    if (dirty || (stale && Object.keys(state).length)) push();
+    else setSync("on", "ซิงก์แล้ว · ทุกเครื่องเห็นเหมือนกัน");
+    return true;
+  } catch (e) { setSync("off", "ออฟไลน์ · ที่ติ๊กเก็บไว้ในเครื่องนี้ก่อน"); return false; }
+}
+function listen(){
+  if (!("EventSource" in window) || es) return;
+  es = new EventSource(TOPIC + "/sse");
+  es.onmessage = e => { try { if (readMsg(JSON.parse(e.data))) { saveLocal(); refresh(); } } catch (x) {} };
+  es.onopen = () => { if (syncEl.classList.contains("off")) pull(); };
+  es.onerror = () => { if (!navigator.onLine) setSync("off", "ออฟไลน์ · ที่ติ๊กเก็บไว้ในเครื่องนี้ก่อน"); };
+}
+main.addEventListener("click", e => {
+  const b = e.target.closest(".chk"); if (!b) return;
+  const k = b.dataset.k;
+  state[k] = [isDone(k) ? 0 : 1, nowT()];
+  dirty = true; saveLocal(); refresh(); schedulePush();
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch (x) {}
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
+window.addEventListener("online", pull);
+
+refresh();
+if (todayD) show(current);
+if (todayD) { const c = chips.querySelector(".chip.tday"); if (c) chips.scrollLeft = Math.max(0, c.offsetLeft - 80); }
+pull().then(listen);
 </script>
 </body>
 </html>
