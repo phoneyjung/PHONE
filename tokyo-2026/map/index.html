@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>พิกัดทริปโตเกียว</title>
+<meta name="description" content="พิกัดทุกที่ของทริปโตเกียว 12–23 ธ.ค. 2026 กดนำทางด้วย Google Maps ได้เลย">
+<meta property="og:title" content="พิกัดทริปโตเกียว 12–23 ธ.ค.">
+<meta property="og:description" content="กดปุ่มนำทาง เปิด Google Maps ได้เลย ไม่ต้องค้นหา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--cream:#FBF6EC;--sand:#F3EADA;--line:#E7DDCC;--navy:#1B3A5C;--navy2:#24496F;--ink:#172B3F;--muted:#5D6C7B;
+--red:#C8401A;--redsoft:#F8E4DC;--peach:#F2B49F;--slate:#7C93AD;--g0:#1B3A5C;--g1:#C8401A;--g2:#7C93AD;--g3:#B9A88C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans Thai Looped',system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+h1,h2,h3,.mali{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif}
+header.top{background:var(--navy);color:var(--cream);border-radius:0 0 28px 28px;padding:22px 20px 20px;margin:0 -16px;position:relative;overflow:hidden}
+header.top:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;border:22px solid rgba(251,246,236,.06)}
+header.top small{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;color:var(--peach)}
+header.top h1{margin:4px 0 2px;font-size:30px;line-height:1.2}
+header.top p{margin:0;color:#DCE6F0;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:rgba(251,246,236,.12);border:1px solid rgba(251,246,236,.28);border-radius:999px;padding:3px 10px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tip{background:#fff;border:1.5px dashed var(--line);border-radius:18px;padding:12px 14px;margin:16px 0 0;font-size:13.5px}
+.tip b{color:var(--red)}
+#map{height:330px;border-radius:22px;margin:14px 0 0;border:1.5px solid var(--line);background:var(--sand);z-index:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;position:sticky;top:0;background:var(--cream);z-index:5}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 13px;font:600 13.5px 'IBM Plex Sans Thai Looped';cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+section.day{margin:22px 0 0;scroll-margin-top:64px}
+.dhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.dnum{flex:none;width:54px;height:54px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dnum b{font:700 22px 'Mali'}
+.dnum small{font-size:10.5px;font-weight:600;margin-top:2px;opacity:.9}
+.dhead h2{margin:0;font-size:19px;line-height:1.25;color:var(--navy)}
+.dhead p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.route{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font:600 13px 'IBM Plex Sans Thai Looped';color:var(--navy);background:var(--sand);border-radius:999px;padding:6px 12px;text-decoration:none}
+.route svg{width:16px;height:16px}
+.place{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 12px 10px;margin:0 0 8px}
+.place.alt{background:transparent;border-style:dashed}
+.pin{width:30px;height:30px;border-radius:50%;color:#fff;font:700 14px 'Mali';display:flex;align-items:center;justify-content:center;margin-top:2px}
+.alt .pin{background:#fff!important;color:var(--muted);border:2px dashed var(--slate)}
+.ptop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.time{font-weight:700;font-size:14px;color:var(--red);font-variant-numeric:tabular-nums}
+.pname{font-weight:700;font-size:15.5px;color:var(--navy)}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.tag.alt{background:var(--sand);color:var(--navy2);border:1px dashed var(--slate)}
+.tag.park{background:#E7F1FB;color:var(--navy)}
+.tag.fuel{background:#FDF1D8;color:#7A5300}
+.tag.hotel{background:var(--redsoft);color:var(--red)}
+.pdesc{font-size:13px;color:var(--muted);margin:2px 0 0}
+.addr{font-size:12.5px;color:var(--ink);background:var(--sand);border-radius:10px;padding:4px 8px;margin:6px 0 0;display:inline-block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 13.5px 'IBM Plex Sans Thai Looped';border-radius:12px;padding:7px 13px;min-height:38px}
+.btn svg{width:17px;height:17px}
+.btn.go{background:var(--red);color:#fff}
+.btn.see{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.alt .btn.go{background:var(--navy2)}
+.leaflet-container{font-family:'IBM Plex Sans Thai Looped',sans-serif}
+.mk{width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px/22px 'Mali';text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.mk.alt{background:#fff!important;color:var(--navy);border:2px dashed var(--navy2)}
+.pop b{display:block;color:var(--navy);font-size:14px}
+.pop span{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}
+.pop a{color:#fff;background:var(--red);border-radius:8px;padding:4px 10px;text-decoration:none;font-weight:700;font-size:12.5px;display:inline-block}
+footer{margin:28px 0 0;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <small>FAMILY TRIP · TOKYO · FUJI</small>
+  <h1>พิกัดทริปโตเกียว</h1>
+  <p>12–23 ธ.ค. 2026 · กดปุ่ม <b>นำทาง</b> เปิด Google Maps ได้เลย ไม่ต้องค้นหา</p>
+  <div class="legend">
+    <span><i style="background:var(--g0)"></i>พัก Hilton</span>
+    <span><i style="background:var(--g1)"></i>พักฟูจิ</span>
+    <span><i style="background:var(--g2)"></i>พัก Ueno</span>
+    <span><i style="background:#fff;border:2px dashed #7C93AD"></i>ทางเลือกสำรอง</span>
+  </div>
+</header>
+<div class="tip">วันที่ขับรถ ปลายทางเป็น<b>ลานจอดรถ</b>ของแต่ละที่อยู่แล้ว · ปุ่ม <b>เส้นทางทั้งวัน</b> เปิดเส้นทางทุกจุดของวันนั้นในครั้งเดียว · กรอบเส้นประคือ<b>ทางเลือกสำรอง</b> ไปเฉพาะเมื่อเปลี่ยนแผน</div>
+<div id="map" role="img" aria-label="แผนที่ทุกจุดของทริป"></div>
+<nav class="chips" id="chips"></nav>
+<main id="days"></main>
+<footer>อัปเดต 8 ธ.ค. 2026 · ข้อมูลสถานที่จาก Google Maps · ก่อนออกเดินทางเช็กเวลาเปิดอีกครั้ง</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// k: m = หลัก, a = ทางเลือกสำรอง · t: park ลานจอด, fuel ปั๊ม, hotel ที่พัก · m: drive / walk / transit
+const DAYS = [
+ {d:"12", dow:"ส.", title:"ออกจากกรุงเทพฯ", g:3, mode:"บิน", places:[
+  {n:"สนามบินสุวรรณภูมิ", time:"20:30", desc:"เช็กอิน โหลดกระเป๋า เครื่องออก 23:45", pid:"ChIJTydCFXdnHTERB3oVT1UZDRI", lat:13.6818969, lng:100.7468694, m:"drive"}]},
+ {d:"13", dow:"อา.", title:"ถึงนาริตะ รับรถ เข้า Hilton", g:0, mode:"ขับรถ", route:true, from:"orix", places:[
+  {n:"สนามบินนาริตะ อาคาร 1", time:"07:30", desc:"ถึงญี่ปุ่น ตรวจคนเข้าเมือง รับกระเป๋า", pid:"ChIJb8n8uwvzImAR-RJHLJTlTdU", lat:35.7636035, lng:140.3859353, m:"walk", noroute:true},
+  {n:"ORIX รับรถ อาคาร 1 ชั้น 1", time:"09:00", desc:"เคาน์เตอร์ในโถงขาเข้า ถ่ายวิดีโอรอบคันก่อนออก", pid:"ChIJFwuhYwvzImAROBNcYxPGVfI", lat:35.7640989, lng:140.3850538, m:"walk"},
+  {n:"AEON Mall Narita", time:"10:00", desc:"กินข้าว ซื้อน้ำ ขนม ของใช้ · จอดฟรี", pid:"ChIJ1ZCzxLaLImAR5cuUnQGvBI8", lat:35.7955745, lng:140.3187065, m:"drive", t:"park"},
+  {n:"Hilton Tokyo Bay", time:"13:15", desc:"ที่พัก 13–16 ธ.ค. · ที่จอดโรงแรม 3,100 เยนต่อคืน", addr:"千葉県浦安市舞浜1-8", pid:"ChIJn9bhTxB9GGAR6XuwFBHgxmA", lat:35.6270749, lng:139.8739812, m:"drive", t:"hotel"}]},
+ {d:"14", dow:"จ.", title:"Tokyo DisneySea", g:0, mode:"ไม่ใช้รถ", places:[
+  {n:"Bayside Station", time:"07:20", desc:"เดินจาก Hilton 4 นาที นั่ง Disney Resort Line", pid:"ChIJd3RBFRh9GGARZe607wjJjJM", lat:35.6279149, lng:139.8767588, m:"walk"},
+  {n:"Tokyo DisneySea", time:"07:45", desc:"ลงที่ DisneySea Station · ดูพลุ 20:30", pid:"ChIJszdHEQN9GGARJS23SnAdR0E", lat:35.6267108, lng:139.8850779, m:"transit"}]},
+ {d:"15", dow:"อ.", title:"วันพักโซน Disney", g:0, mode:"ไม่ใช้รถ", places:[
+  {n:"IKSPIARI", time:"11:00", desc:"ลง Disney Resort Line ที่ Resort Gateway", pid:"ChIJD_d5KxB9GGARF-0vk3_BVTo", lat:35.6339458, lng:139.8862298, m:"transit"},
+  {n:"Chef Mickey", time:"12:00", desc:"Disney Ambassador Hotel · ต้องจองไว้ก่อน", pid:"ChIJW_W1wxF9GGARPiYquGJUmC0", lat:35.6339918, lng:139.8874099, m:"walk"},
+  {n:"Bon Voyage", time:"13:45", desc:"ร้านของ Disney รูปกระเป๋าเดินทาง ไม่ต้องมีตั๋ว", pid:"ChIJMVNH2xN9GGARKzni8GXPgBE", lat:35.6363739, lng:139.8820069, m:"walk"},
+  {n:"Ginza Loft", time:"13:10", desc:"ถ้าไม่ได้ไป Chef Mickey · นั่ง JR จาก Maihama", pid:"ChIJqdKZXOSLGGARTJzuDTGhPjI", lat:35.6741115, lng:139.766261, m:"transit", k:"a"}]},
+ {d:"16", dow:"พ.", title:"Tokyo Disneyland", g:0, mode:"ไม่ใช้รถ", places:[
+  {n:"Tokyo Disneyland", time:"07:45", desc:"นั่ง Disney Resort Line จาก Bayside 10 นาที · ดูพลุ 20:30", pid:"ChIJzaLT0Bl9GGARX3OJ1IrbKdo", lat:35.6306579, lng:139.8828695, m:"transit"}]},
+ {d:"17", dow:"พฤ.", title:"ขับไปฟูจิ", g:1, mode:"ขับรถ", route:true, from:"hilton", places:[
+  {n:"จุดพัก Dangozaka (ขาออก)", time:"11:00", desc:"จุดพักบนทางด่วน Chuo ขาไปฟูจิ", pid:"ChIJ21NeqsM_GWARv5q6E2WEzK4", lat:35.6324165, lng:139.0638238, m:"drive"},
+  {n:"Oishi Park", time:"12:15", desc:"ลานจอดฟรีที่ Kawaguchiko Natural Living Center · กินโฮโต เดินริมทะเลสาบ", pid:"ChIJP18sOKFfGWAR35DV7dUr-Pk", lat:35.522874, lng:138.7454788, m:"drive", t:"park"},
+  {n:"Kawaguchiko Music Forest", time:"14:30", desc:"ลานจอดฟรีฝั่งตรงข้ามถนน", pid:"ChIJv5BWRU9eGWARdUrfJXihWsw", lat:35.5224188, lng:138.768715, m:"drive", t:"park"},
+  {n:"Oshino Hakkai", time:"14:30", desc:"ถ้า Music Forest ปิด · ลานจอดเอกชนราว 300 เยน", pid:"ChIJK4SZn4VmGWARcZ-vsGukOhY", lat:35.4600674, lng:138.8324749, m:"drive", k:"a"},
+  {n:"Hotel Regina Kawaguchiko", time:"16:20", desc:"ที่พักคืนวันที่ 17 · จอดฟรี", addr:"山梨県南都留郡富士河口湖町船津5239-1", pid:"ChIJNQPyaI9gGWARwxl0RlvVQFs", lat:35.4883595, lng:138.7659615, m:"drive", t:"hotel"}]},
+ {d:"18", dow:"ศ.", title:"Chureito · เล่นหิมะ · ไฟ Sagamiko", g:2, mode:"ขับรถ", route:true, from:"regina", places:[
+  {n:"Chureito Pagoda", time:"09:15", desc:"จอดที่ Arakurayama Sengen Park แล้วขึ้นบันได 398 ขั้น", pid:"ChIJu6hYHU1nGWARfaBH0X127o8", lat:35.5013898, lng:138.80163, m:"drive", t:"park"},
+  {n:"Fujiten Snow Resort", time:"11:00", desc:"เล่นหิมะ หัดสกี · เย็นวันที่ 17 เช็กว่าเปิดแล้ว", pid:"ChIJG40YzrbfG2ARODq4RToaU9Y", lat:35.4421219, lng:138.6879071, m:"drive", t:"park"},
+  {n:"Sagamiko MORI MORI", time:"16:30", desc:"ไฟ Illumillion · ลานจอดของสวนสนุก · ถ้า Fujiten ยังไม่เปิด มาที่นี่ตั้งแต่เที่ยง", pid:"ChIJyXPU3aoQGWARXZ9YlTwZ_SQ", lat:35.604876, lng:139.201065, m:"drive", t:"park"},
+  {n:"MONday Apart Premium UENO", time:"20:15", desc:"ที่พัก 18–22 ธ.ค. · ที่จอดในตึก (จองกับโรงแรม)", addr:"東京都台東区北上野1-7-6", pid:"ChIJb5nSLeKPGGARqPRN737GMls", lat:35.7168468, lng:139.7817969, m:"drive", t:"hotel"}]},
+ {d:"19", dow:"ส.", title:"KidZania Tokyo", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
+  {n:"ลานจอด LaLaport Toyosu 1", time:"08:00", desc:"จอดอาคาร 1 ชั้น 4 ใกล้ลิฟต์ P2 (อาคาร 3 ไม่ได้สิทธิ์จอด)", pid:"ChIJ3wS2OwCJGGAR53qYe4T108Y", lat:35.6570048, lng:139.792154, m:"drive", t:"park"},
+  {n:"KidZania Tokyo", time:"08:30", desc:"ชั้น 3 · ยื่นบัตรจอดที่เคาน์เตอร์", pid:"ChIJReWVrZiJGGARpByTvPg66LU", lat:35.6563669, lng:139.791281, m:"walk", noroute:true},
+  {n:"Cup Noodles Museum", time:"10:00", desc:"แผนสำรองถ้าจองรอบภาษาอังกฤษไม่ได้ · นั่ง JR จาก Ueno 35 นาที", pid:"ChIJ3ZNhe1dcGGARvjq5QHdmaHM", lat:35.4554755, lng:139.6388669, m:"transit", k:"a"},
+  {n:"Red Brick Warehouse", time:"", desc:"แผนสำรอง · ตลาดคริสต์มาส เดินจาก Cup Noodles Museum", pid:"ChIJSXGAhfhcGGARcz3MKth9lJQ", lat:35.4526321, lng:139.6428944, m:"walk", k:"a"}]},
+ {d:"20", dow:"อา.", title:"Akihabara · Skytree", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
+  {n:"Gouter Le Blé", time:"เช้า", desc:"ร้านขนมปังมื้อเช้า เดินจากโรงแรม", pid:"ChIJfxhTKpCOGGARQr03PCLWgUY", lat:35.7210016, lng:139.7854625, m:"walk", noroute:true},
+  {n:"ลานจอด Yodobashi Akiba", time:"10:00", desc:"สูงไม่เกิน 2.1 ม. · ซื้อครบ 5,000 เยนจอดฟรี 1 ชม.", pid:"ChIJAWB43KeOGGARZ-9n69p3MoM", lat:35.699117, lng:139.774497, m:"drive", t:"park"},
+  {n:"ลานจอด Tokyo Skytree Town", time:"14:45", desc:"สูงไม่เกิน 2.1 ม. · 450 เยนต่อ 30 นาที", pid:"ChIJvY8C_4qPGGARY43Hn_Bn9sM", lat:35.7096924, lng:139.8100871, m:"drive", t:"park"},
+  {n:"Tokyo Skytree · Solamachi", time:"15:00", desc:"ขึ้น Skytree 15:30 · มื้อเย็นที่ Solamachi", pid:"ChIJD9Pd-daOGGARCYgMMXqki5E", lat:35.7102333, lng:139.8115747, m:"walk", noroute:true}]},
+ {d:"21", dow:"จ.", title:"สตูดิโอทัวร์แฮร์รี่ พอตเตอร์", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
+  {n:"Warner Bros. Studio Tour Tokyo", time:"08:45", desc:"ลานจอดของสตูดิโอ 2,000 เยน ต้องซื้อพร้อมตั๋ว · รอบ 10:00", pid:"ChIJZzjXkvLtGGARm2YFfi26zoU", lat:35.745183, lng:139.6460909, m:"drive", t:"park"},
+  {n:"ลานจอด Sunshine City", time:"14:20", desc:"ชั้น B2–B3 · ซื้อตั๋วพิพิธภัณฑ์สัตว์น้ำจอดฟรี 1 ชม.", pid:"ChIJmZOpD2qNGGAROREIKOtRy8M", lat:35.7293948, lng:139.7175068, m:"drive", t:"park"},
+  {n:"Sunshine Aquarium", time:"15:00", desc:"บนดาดฟ้าตึก World Import Mart · เพนกวินว่ายเหนือหัว", pid:"ChIJhT_wQW-NGGARyeOCR2L-W-I", lat:35.7289254, lng:139.7201573, m:"walk", noroute:true},
+  {n:"ตลาด Ameyoko", time:"บ่าย", desc:"ทางเลือกช่วงบ่าย · ขับกลับจอดโรงแรมแล้วเดิน", pid:"ChIJhSqurZ-OGGARYVpE9_pSXP8", lat:35.7098542, lng:139.7748219, m:"walk", k:"a"},
+  {n:"ลานจอด Nakano Central Park South", time:"บ่าย", desc:"ทางเลือกช่วงบ่าย · จอดที่นี่แล้วเดินไป Nakano Broadway", pid:"ChIJh5f-O5DyGGARlnfHxkMtu3U", lat:35.7066429, lng:139.6608196, m:"drive", t:"park", k:"a"},
+  {n:"Nakano Broadway", time:"บ่าย", desc:"ทางเลือกช่วงบ่าย · ของสะสม ไอศกรีม 8 ชั้น", pid:"ChIJg-7dspDyGGARvvDv4E5-tuE", lat:35.7092475, lng:139.6656524, m:"walk", k:"a"}]},
+ {d:"22", dow:"อ.", title:"Mitsui Outlet · TAKEYA", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
+  {n:"Matsuya Iriya", time:"08:30", desc:"อาหารเช้าชุดญี่ปุ่น เดินจากโรงแรม 5 นาที", pid:"ChIJf0h_RJCOGGAR_FVFhFgHfhg", lat:35.7194014, lng:139.7847188, m:"walk", noroute:true},
+  {n:"Umihotaru (จุดพักกลางทะเล)", time:"10:10", desc:"จุดพักบน Aqua-Line จอดฟรี", pid:"ChIJC1xKH8hxGGARziJHXAbFqFw", lat:35.4637979, lng:139.8753237, m:"drive"},
+  {n:"Mitsui Outlet Park Kisarazu", time:"10:45", desc:"จอดฟรี · ทำ tax-free ด้วยพาสปอร์ต", pid:"ChIJL6_Sv4lzGGARwjaD7LL2agk", lat:35.4355861, lng:139.9346386, m:"drive", t:"park"},
+  {n:"TAKEYA (ตึกม่วง)", time:"16:00", desc:"นั่งแท็กซี่จากโรงแรม 5–10 นาที · โชว์ที่อยู่ให้คนขับ", addr:"東京都台東区台東4-12-1", pid:"ChIJrdKWej2PGGARePk-9rp1pos", lat:35.7068257, lng:139.7768298, m:"drive", noroute:true}]},
+ {d:"23", dow:"พ.", title:"วันกลับ", g:3, mode:"ขับรถ", route:true, from:"monday", places:[
+  {n:"AEON Mall Narita", time:"10:45", desc:"มื้อกลางวัน ของฝากรอบสุดท้าย · จอดฟรี", pid:"ChIJ1ZCzxLaLImAR5cuUnQGvBI8", lat:35.7955745, lng:140.3187065, m:"drive", t:"park"},
+  {n:"ปั๊ม ENEOS ใกล้จุดคืนรถ", time:"12:45", desc:"เติมน้ำมันให้เต็มถัง · เปิด จ.–ศ. 08:00–21:00", pid:"ChIJd48U6HDzImARmZt3rhtxWlk", lat:35.7725342, lng:140.3829915, m:"drive", t:"fuel"},
+  {n:"ปั๊ม ENEOS ข้าง AEON", time:"12:30", desc:"ปั๊มสำรอง เปิดเกือบทั้งวัน (04:00–03:00) อยู่ใกล้ AEON", pid:"ChIJtR_vJRmLImARllI3NUiXvo8", lat:35.7920114, lng:140.3242337, m:"drive", t:"fuel", k:"a"},
+  {n:"ORIX คืนรถ (ร้าน Komaino)", time:"13:15", desc:"ห้ามเลื่อนเวลา · นั่งรถรับส่งเข้าอาคาร 1", pid:"ChIJNX_Lq6D0ImAR3jhrdV_zqBE", lat:35.7741437, lng:140.360417, m:"drive"},
+  {n:"สนามบินนาริตะ อาคาร 1", time:"13:45", desc:"ตู้ศุลกากรคืนภาษีชั้น 4 ก่อนโหลดกระเป๋า · เครื่องออก 17:00", pid:"ChIJb8n8uwvzImAR-RJHLJTlTdU", lat:35.7636035, lng:140.3859353, m:"transit", noroute:true}]}
+];
+const HOTEL = {
+ orix:{n:"ORIX รับรถ อาคาร 1 ชั้น 1", pid:"ChIJFwuhYwvzImAROBNcYxPGVfI", lat:35.7640989, lng:140.3850538},
+ hilton:{n:"Hilton Tokyo Bay", pid:"ChIJn9bhTxB9GGAR6XuwFBHgxmA", lat:35.6270749, lng:139.8739812},
+ regina:{n:"Hotel Regina Kawaguchiko", pid:"ChIJNQPyaI9gGWARwxl0RlvVQFs", lat:35.4883595, lng:138.7659615},
+ monday:{n:"MONday Apart Premium UENO", pid:"ChIJb5nSLeKPGGARqPRN737GMls", lat:35.7168468, lng:139.7817969}
+};
+const GC = ["var(--g0)","var(--g1)","var(--g2)","var(--g3)"];
+const GHEX = ["#1B3A5C","#C8401A","#7C93AD","#B9A88C"];
+const ICON = {
+ go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+ see:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+ route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>'
+};
+const TAG = {park:["park","ลานจอดรถ"], fuel:["fuel","ปั๊มน้ำมัน"], hotel:["hotel","ที่พัก"]};
+const TM = {drive:"driving", walk:"walking", transit:"transit"};
+const enc = encodeURIComponent;
+const ll = p => p.lat + "," + p.lng;
+const navUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${enc(p.n)}&destination_place_id=${p.pid}&travelmode=${TM[p.m]||"driving"}`;
+const seeUrl = p => `https://www.google.com/maps/search/?api=1&query=${enc(p.n)}&query_place_id=${p.pid}`;
+function routeUrl(day){
+  const stops = day.places.filter(p => p.k !== "a" && !p.noroute && p.m === "drive");
+  let o = day.from ? HOTEL[day.from] : null;
+  let pts = stops.slice();
+  if (day.back) pts.push(HOTEL.monday);
+  if (!o) { o = pts.shift(); }
+  const dest = pts.pop();
+  if (!dest) return null;
+  let u = `https://www.google.com/maps/dir/?api=1&origin=${enc(o.n)}&origin_place_id=${o.pid}&destination=${enc(dest.n)}&destination_place_id=${dest.pid}&travelmode=driving`;
+  if (pts.length) u += `&waypoints=${pts.map(p => enc(p.n)).join("%7C")}&waypoint_place_ids=${pts.map(p => p.pid).join("%7C")}`;
+  return u;
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// ---- render list ----
+const chips = document.getElementById("chips"), main = document.getElementById("days");
+let html = "", chipHtml = `<button class="chip on" data-d="all">ทั้งหมด</button>`;
+DAYS.forEach(day => {
+  chipHtml += `<button class="chip" data-d="${day.d}">${day.d} ${day.dow}</button>`;
+  let n = 0, cards = "";
+  day.places.forEach(p => {
+    if (p.k !== "a") p.no = ++n;
+  });
+  day.places.forEach(p => {
+    const isAlt = p.k === "a";
+    const label = isAlt ? "↺" : p.no;
+    const tags = (isAlt ? `<span class="tag alt">ทางเลือกสำรอง</span>` : "") + (p.t ? `<span class="tag ${TAG[p.t][0]}">${TAG[p.t][1]}</span>` : "");
+    cards += `<div class="place ${isAlt ? "alt" : ""}"><span class="pin" style="background:${GC[day.g]}">${label}</span><div>
+      <div class="ptop">${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}<span class="pname">${esc(p.n)}</span>${tags}</div>
+      <p class="pdesc">${esc(p.desc)}</p>${p.addr ? `<span class="addr">ที่อยู่ให้แท็กซี่ ${esc(p.addr)}</span>` : ""}
+      <div class="btns"><a class="btn go" href="${navUrl(p)}" target="_blank" rel="noopener">${ICON.go}นำทาง</a><a class="btn see" href="${seeUrl(p)}" target="_blank" rel="noopener">${ICON.see}ดูแผนที่</a></div></div></div>`;
+  });
+  const r = day.route ? routeUrl(day) : null;
+  html += `<section class="day" id="d${day.d}"><div class="dhead"><span class="dnum" style="background:${GC[day.g]}"><b>${day.d}</b><small>${day.dow}</small></span><div><h2>${esc(day.title)}</h2><p>ธ.ค. 2026 · ${day.mode}</p></div></div>
+    ${r ? `<a class="route" href="${r}" target="_blank" rel="noopener">${ICON.route}เส้นทางทั้งวัน (ขับรถ)</a>` : ""}${cards}</section>`;
+});
+chips.innerHTML = chipHtml; main.innerHTML = html;
+// ---- map ----
+let map = null, groups = {};
+if (window.L) {
+  map = L.map("map", {scrollWheelZoom:false, tap:true});
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19, subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  const all = [];
+  DAYS.forEach(day => {
+    if (day.d === "12") return;
+    const g = L.layerGroup();
+    day.places.forEach(p => {
+      const isAlt = p.k === "a";
+      const icon = L.divIcon({className:"", html:`<div class="mk ${isAlt ? "alt" : ""}" style="background:${GHEX[day.g]}">${isAlt ? "↺" : p.no}</div>`, iconSize:[26,26], iconAnchor:[13,13]});
+      L.marker([p.lat, p.lng], {icon}).bindPopup(`<div class="pop"><b>${day.d} ธ.ค. · ${esc(p.n)}</b><span>${isAlt ? "ทางเลือกสำรอง · " : ""}${esc(p.time || "")}</span><a href="${navUrl(p)}" target="_blank" rel="noopener">นำทาง</a></div>`).addTo(g);
+      all.push([p.lat, p.lng]);
+    });
+    g.addTo(map); groups[day.d] = g;
+  });
+  map.fitBounds(all, {padding:[20,20]});
+}
+function show(d){
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.d === d));
+  if (!map) return;
+  const pts = [];
+  Object.entries(groups).forEach(([k, g]) => {
+    const on = d === "all" || k === d;
+    if (on) { g.addTo(map); g.eachLayer(m => pts.push(m.getLatLng())); } else map.removeLayer(g);
+  });
+  if (pts.length) map.fitBounds(pts, {padding:[30,30], maxZoom:15});
+}
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const d = b.dataset.d; show(d);
+  if (d !== "all") document.getElementById("d" + d).scrollIntoView({behavior:"smooth"});
+  else window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+</body>
+</html>
