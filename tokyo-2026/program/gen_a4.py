@@ -153,10 +153,10 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 /* ---------- ปก ---------- */
 .cv-img{height:436px;position:relative;overflow:hidden;border-radius:0 0 34px 34px;background:var(--navy)}
 .cv-img .ph{font-size:16px}
-.cv-title{position:absolute;left:28px;bottom:24px;background:rgba(251,246,236,.95);border-radius:24px;
-  padding:14px 24px 12px;box-shadow:0 6px 18px rgba(27,58,92,.18)}
+.cv-title{position:absolute;left:20px;bottom:20px;background:rgba(251,246,236,.95);border-radius:24px;
+  padding:12px 20px 11px;box-shadow:0 6px 18px rgba(27,58,92,.18)}
 .cv-title small{display:block;font:700 12px 'Looped';letter-spacing:.08em;color:var(--red)}
-.cv-title h1{font:700 46px/1.1 'Mali';color:var(--navy);margin:2px 0 0}
+.cv-title h1{font:700 42px/1.1 'Mali';color:var(--navy);margin:2px 0 0}
 .cv-title p{margin:4px 0 0;font-size:14px;font-weight:500;color:var(--navy2)}
 .hotels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 36px 0}
 .hotel{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:9px 12px;border-top:6px solid var(--navy)}
@@ -208,7 +208,7 @@ def cover():
                   f"<span class='badge {bc}'>{ICON[ic]}{e(badge)}</span></div>")
     return f"""<section class='page cover'>
 <div class='cv-img'>{img}<div class='cv-title'><small>FAMILY TRIP · TOKYO · FUJI</small>
-<h1>ทริปโตเกียว</h1><p>12–23 ธันวาคม 2026 · ผู้ใหญ่ 3 เด็ก 1 · 10 คืน</p></div></div>
+<h1>ทริปโตเกียว</h1><p>12–23 ธันวาคม 2026<br>ผู้ใหญ่ 3 เด็ก 1 · 10 คืน</p></div></div>
 <div class='hotels'>{hotels}</div>
 <h2 class='sec'>12 วันของเรา<i>สีขอบซ้าย = ที่พักคืนนั้น</i></h2>
 <div class='days'>{cards}</div>

@@ -222,3 +222,17 @@ The cartoon family at a big airport window with a luggage cart stacked with six 
 ## Claude ตรวจอะไรบ้าง
 1. สคริปต์: ไฟล์ครบ 31 ภาพ ขนาดถูก ไม่ใช่ภาพเปล่า มุมภาพสถานที่เป็นสีพื้น #FBF6EC และมีจุดสีชาด
 2. ตาเปล่า: น่ารักเป็นชุดเดียวกัน อ่านออกเมื่อย่อเหลือ 3 ซม. ไม่มีตัวหนังสือหรือโลโก้ ไม่เหมือนการ์ตูนเจ้าอื่น ครอบครัวตรงตามตารางและยืนตามกฎ
+
+## ฉบับ 2 · 2026-12-08 · แก้ 2 ภาพ
+ต่อท้ายด้วยข้อความสไตล์กลางและข้อความรูปแบบวงกลมเหมือนเดิม
+
+### p25-sky-penguins.png · Sunshine Aquarium (แทนฉบับ 1)
+```
+Cute penguins swimming through a clear water tank overhead, seen from below, so they look like they are flying in the sky, framed by a cozy cream rooftop terrace with a small vermilion awning at the bottom. Calm muted colors only: the water in deep navy fading to soft dusty sky blue, never saturated cyan; a pale cream-blue winter sky with two soft clouds; warm cream and beige rooftop. Keep about 60% cream and beige, 30% navy blues, 10% vermilion, matching the calm blues of the night and sea scenes in the set.
+```
+
+### p28-takeya.png · TAKEYA (แทนฉบับ 1)
+```
+A tall muted lavender-purple discount-store building on a quiet Tokyo street corner, with neat stacks of colorful snack boxes and candy under a vermilion-and-cream striped awning in front. Only three or four simple shoppers drawn large and clear. Behind it just a few plain low buildings and a soft sky, with no towers or landmarks. Big simple shapes that stay readable when printed small. No readable text or logos.
+```
+
