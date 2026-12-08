@@ -1,4 +1,6 @@
-# ASSET_SPEC 01: ภาพประกอบโปรแกรมทริป 12 ภาพ · ฉบับ 1
+# ASSET_SPEC 01: ภาพประกอบโปรแกรมทริป 12 ภาพ · ฉบับ 2
+
+ฉบับ 2 (2026-12-08): แก้ลักษณะครอบครัวให้ตรงกับคนจริง ผู้ชาย 1 ผู้หญิง 2 เด็กผู้หญิง 1
 
 ภาพหัวหน้าโปรแกรม 1 ภาพ และภาพประจำวันวันละ 1 ภาพ รวม 12 ภาพ
 Claude จะตัดภาพเป็นสัดส่วนทอง 1.618 แล้ววางไว้บนหัวหน้าโปรแกรมแต่ละวัน
@@ -23,7 +25,7 @@ Photorealistic travel photograph, Japan, mid-December, shot on a full-frame came
 
 ### ครอบครัว (ใส่ในพรอมป์ทุกภาพที่มีครอบครัว)
 ```
-A Thai family of three adults and a 6-year-old girl. The girl has shoulder-length black hair and wears a cream puffer jacket, a vermilion knit beanie, a vermilion scarf and navy trousers. The adults wear navy, cream and camel winter coats with no bright colors.
+A Thai family of four: a man in his late 30s with short neat black hair, a round face and a slightly stocky build, wearing a navy down jacket; a slim, tall woman with a chin-length black bob and straight bangs, wearing a camel coat and a cream crossbody bag; a fair-skinned woman with long dark-brown hair in a low ponytail, wearing a long cream coat; and a 6-year-old girl with long straight black hair past her shoulders and bangs, wearing a cream puffer jacket, a vermilion knit beanie, a vermilion scarf and navy trousers. Recognizable by hairstyle and build only; faces are not visible.
 ```
 
 ## รายการภาพ
@@ -55,12 +57,12 @@ Early winter morning at a car rental lot near a Japanese airport. The family is 
 
 ### 02-14dec.png
 ```
-Blue hour at a theme-park waterfront harbor in Japan: soft fireworks bursting over calm navy water, warm cream lights glowing from generic old harbor-town buildings along the quay. The family stands at the railing seen from behind at the 38% line, the girl on her father's shoulders. No recognizable park landmarks, no volcano, no castle, no characters, no logos.
+Blue hour at a theme-park waterfront harbor in Japan: soft fireworks bursting over calm navy water, warm cream lights glowing from generic old harbor-town buildings along the quay. The family stands at the railing seen from behind at the 38% line, the girl on the man's shoulders. No recognizable park landmarks, no volcano, no castle, no characters, no logos.
 ```
 
 ### 03-15dec.png
 ```
-Calm late morning inside a bright bayside hotel room: a large window shows Tokyo Bay under a pale winter sky. Cream bedding and curtains, a vermilion throw blanket at the foot of the bed. The mother reads a picture book with the girl on the bed, seen from the side and behind so faces are not visible, placed on the 62% line. Soft diffused daylight.
+Calm late morning inside a bright bayside hotel room: a large window shows Tokyo Bay under a pale winter sky. Cream bedding and curtains, a vermilion throw blanket at the foot of the bed. The woman with the long ponytail reads a picture book with the girl on the bed, seen from the side and behind so faces are not visible, placed on the 62% line. Soft diffused daylight.
 ```
 
 ### 04-16dec.png
