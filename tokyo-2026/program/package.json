@@ -1,8 +1,10 @@
 {
   "name": "tokyo-2026-program",
   "private": true,
-  "description": "สร้างรูปโปรแกรมทริปโตเกียว: python3 gen.py && node shot.js",
+  "description": "โปรแกรมทริปโตเกียว A4: python3 gen_a4.py && node shot_a4.js",
   "dependencies": {
-    "@fontsource/ibm-plex-sans-thai": "5.3.0"
+    "@fontsource/ibm-plex-sans-thai": "5.3.0",
+    "@fontsource/ibm-plex-sans-thai-looped": "5.3.1",
+    "@fontsource/mali": "5.3.1"
   }
 }
