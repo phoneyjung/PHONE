@@ -313,18 +313,14 @@ function initMap(){
   if (map || !window.L) return;
   const el = document.getElementById("map");
   map = L.map(el, {scrollWheelZoom:false, tap:true, center:[35.62, 139.55], zoom:8});
-  let loaded = 0, errs = 0, osm = false;
-  const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom:19, subdomains:"abcd",
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(map);
-  carto.on("tileload", () => loaded++);
-  carto.on("tileerror", () => {                     // ภาพแผนที่โหลดไม่ขึ้น สลับไปใช้ OpenStreetMap
-    if (++errs >= 3 && !loaded && !osm) {
-      osm = true; map.removeLayer(carto);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-    }
-  });
+  // ภาพแผนที่: OpenStreetMap (ไม่ต้องใช้คีย์) ถ้าโหลดไม่ขึ้นสลับไป Esri
+  let loaded = 0, errs = 0, alt = false;
+  const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  osm.on("tileload", () => loaded++);
+  osm.on("tileerror", () => { if (++errs >= 3 && !loaded && !alt) { alt = true; map.removeLayer(osm);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:19,
+      attribution:'Tiles &copy; Esri'}).addTo(map); } });
   DAYS.forEach(day => {
     if (day.d === "12") return;
     const g = L.layerGroup();
