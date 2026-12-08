@@ -1,0 +1,8 @@
+{
+  "name": "tokyo-2026-program",
+  "private": true,
+  "description": "สร้างรูปโปรแกรมทริปโตเกียว: python3 gen.py && node shot.js",
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-thai": "5.3.0"
+  }
+}
