@@ -1,5 +1,6 @@
-# ASSET_SPEC 01: ภาพประกอบโปรแกรมทริป 12 ภาพ · ฉบับ 3
+# ASSET_SPEC 01: ภาพประกอบโปรแกรมทริป 12 ภาพ · ฉบับ 4
 
+ฉบับ 4 (2026-12-08): พ่อแม่ลูกอยู่ใกล้ชิดกัน น้าเว้นระยะเล็กน้อย
 ฉบับ 3 (2026-12-08): ใส่บทบาทและส่วนสูงจริง พ่อ 175 น้า 162 แม่ 150 ลูก 115 ซม.
 ฉบับ 2 (2026-12-08): แก้ลักษณะครอบครัวให้ตรงกับคนจริง ผู้ชาย 1 ผู้หญิง 2 เด็กผู้หญิง 1
 
@@ -26,7 +27,7 @@ Photorealistic travel photograph, Japan, mid-December, shot on a full-frame came
 
 ### ครอบครัว (ใส่ในพรอมป์ทุกภาพที่มีครอบครัว)
 ```
-A Thai family of four. The father, about 175 cm tall and clearly the tallest, is in his late 30s with short neat black hair, a round face and a slightly stocky build, wearing a navy down jacket. The aunt, about 162 cm, is slim with a chin-length black bob and straight bangs, wearing a camel coat and a cream crossbody bag. The mother is petite at about 150 cm, fair-skinned, with long dark-brown hair in a low ponytail, wearing a long cream coat. Their 6-year-old daughter, about 115 cm, has long straight black hair past her shoulders with bangs and wears a cream puffer jacket, a vermilion knit beanie, a vermilion scarf and navy trousers. Keep their relative heights: the aunt is about half a head taller than the mother, and the girl's head reaches about the mother's chest. Recognizable by hairstyle, height and build only; faces are not visible.
+A Thai family of four. The father, about 175 cm tall and clearly the tallest, is in his late 30s with short neat black hair, a round face and a slightly stocky build, wearing a navy down jacket. The aunt, about 162 cm, is slim with a chin-length black bob and straight bangs, wearing a camel coat and a cream crossbody bag. The mother is petite at about 150 cm, fair-skinned, with long dark-brown hair in a low ponytail, wearing a long cream coat. Their 6-year-old daughter, about 115 cm, has long straight black hair past her shoulders with bangs and wears a cream puffer jacket, a vermilion knit beanie, a vermilion scarf and navy trousers. Keep their relative heights: the aunt is about half a head taller than the mother, and the girl's head reaches about the mother's chest. Grouping: the father, mother and daughter stay close together as one intimate unit (holding hands, an arm around each other, or carrying the girl), while the aunt stays about an arm's length apart, clearly with the family but not touching; she never stands between the father and mother or closer to the father than the mother is. Recognizable by hairstyle, height and build only; faces are not visible.
 ```
 
 ## รายการภาพ
@@ -58,7 +59,7 @@ Early winter morning at a car rental lot near a Japanese airport. The family is 
 
 ### 02-14dec.png
 ```
-Blue hour at a theme-park waterfront harbor in Japan: soft fireworks bursting over calm navy water, warm cream lights glowing from generic old harbor-town buildings along the quay. The family stands at the railing seen from behind at the 38% line, the girl on her father's shoulders. No recognizable park landmarks, no volcano, no castle, no characters, no logos.
+Blue hour at a theme-park waterfront harbor in Japan: soft fireworks bursting over calm navy water, warm cream lights glowing from generic old harbor-town buildings along the quay. The father, with the girl on his shoulders, and the mother stand close together at the railing seen from behind at the 38% line, the aunt a little apart. No recognizable park landmarks, no volcano, no castle, no characters, no logos.
 ```
 
 ### 03-15dec.png
@@ -68,7 +69,7 @@ Calm late morning inside a bright bayside hotel room: a large window shows Tokyo
 
 ### 04-16dec.png
 ```
-Festive Christmas evening in a theme-park plaza: a tall Christmas tree covered in warm cream lights, garlands along generic Victorian-style shopfronts, a soft glow of a night parade in the far distance. The family walks away from the camera holding hands at the 38% line. No castle, no characters, no character-shaped headbands, no logos.
+Festive Christmas evening in a theme-park plaza: a tall Christmas tree covered in warm cream lights, garlands along generic Victorian-style shopfronts, a soft glow of a night parade in the far distance. The father, mother and girl walk away from the camera holding hands at the 38% line, the aunt a step to the side. No castle, no characters, no character-shaped headbands, no logos.
 ```
 
 ### 05-17dec.png
@@ -103,7 +104,7 @@ Open-air outlet mall beside Tokyo Bay at golden hour: low cream-colored building
 
 ### 11-23dec.png
 ```
-Airport departure hall in the late afternoon: tall glass windows, a parked airliner with plain white livery and no markings outside in soft cream sunset light, navy shadows across the floor. The family stands with a luggage cart stacked with six suitcases, silhouetted at the 38% line, the girl sitting on a suitcase in her vermilion beanie.
+Airport departure hall in the late afternoon: tall glass windows, a parked airliner with plain white livery and no markings outside in soft cream sunset light, navy shadows across the floor. The father and mother stand close together with a luggage cart stacked with six suitcases, silhouetted at the 38% line, the girl sitting on a suitcase in her vermilion beanie between them, the aunt a little apart.
 ```
 
 ## Claude ตรวจอะไรบ้าง
