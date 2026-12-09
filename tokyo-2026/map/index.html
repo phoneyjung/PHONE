@@ -87,6 +87,11 @@ section.day.today{border:2.5px solid var(--red);border-radius:24px;padding:22px 
 .tag.park{background:#E7F1FB;color:var(--navy)}
 .tag.fuel{background:#FDF1D8;color:#7A5300}
 .tag.hotel{background:var(--redsoft);color:var(--red)}
+.tag.wx{background:#E7F1FB;color:var(--navy);border:1px solid #C9DCEE}
+.wxbox{background:#EEF4FA;border:1.5px solid #CFE0EF;border-radius:16px;padding:9px 12px 8px;margin:0 0 10px;font-size:13px;color:var(--ink)}
+.wxbox b{color:var(--navy);font-size:13.5px}
+.wxbox ul{margin:4px 0 0;padding-left:18px}
+.wxbox li{margin:2px 0}
 .tag.next{background:var(--red);color:#fff;display:none}
 .pdesc{font-size:13px;color:var(--muted);margin:2px 0 0}
 .addr{font-size:12.5px;color:var(--ink);background:var(--sand);border-radius:10px;padding:4px 8px;margin:6px 0 0;display:inline-block}
@@ -156,34 +161,43 @@ const DAYS = [
  {d:"14", dow:"จ.", title:"Tokyo DisneySea", g:0, mode:"ไม่ใช้รถ", places:[
   {n:"Bayside Station", time:"07:20", desc:"เดินจาก Hilton 4 นาที นั่ง Disney Resort Line", pid:"ChIJd3RBFRh9GGARZe607wjJjJM", lat:35.6279149, lng:139.8767588, m:"walk"},
   {n:"Tokyo DisneySea", time:"07:45", desc:"ลงที่ DisneySea Station · ดูพลุ 20:30", pid:"ChIJszdHEQN9GGARJS23SnAdR0E", lat:35.6267108, lng:139.8850779, m:"transit"}]},
- {d:"15", dow:"อ.", title:"วันพักโซน Disney", g:0, mode:"ไม่ใช้รถ", places:[
+ {d:"15", dow:"อ.", title:"วันพักโซน Disney", g:0, mode:"ไม่ใช้รถ", wx:["ในร่มเกือบทั้งวัน (IKSPIARI · Chef Mickey · โรงแรม) ฝนตกก็ไปตามแผนได้"], places:[
   {n:"IKSPIARI", time:"11:00", desc:"ลง Disney Resort Line ที่ Resort Gateway", pid:"ChIJD_d5KxB9GGARF-0vk3_BVTo", lat:35.6339458, lng:139.8862298, m:"transit"},
   {n:"Chef Mickey", time:"12:00", desc:"Disney Ambassador Hotel · ต้องจองไว้ก่อน", pid:"ChIJW_W1wxF9GGARPiYquGJUmC0", lat:35.6339918, lng:139.8874099, m:"walk"},
   {n:"Bon Voyage", time:"13:45", desc:"ร้านของ Disney รูปกระเป๋าเดินทาง ไม่ต้องมีตั๋ว", pid:"ChIJMVNH2xN9GGARKzni8GXPgBE", lat:35.6363739, lng:139.8820069, m:"walk"},
   {n:"Ginza Loft", time:"13:10", desc:"ถ้าไม่ได้ไป Chef Mickey · นั่ง JR จาก Maihama", pid:"ChIJqdKZXOSLGGARTJzuDTGhPjI", lat:35.6741115, lng:139.766261, m:"transit", k:"a"}]},
  {d:"16", dow:"พ.", title:"Tokyo Disneyland", g:0, mode:"ไม่ใช้รถ", places:[
   {n:"Tokyo Disneyland", time:"07:45", desc:"นั่ง Disney Resort Line จาก Bayside 10 นาที · ดูพลุ 20:30", pid:"ChIJzaLT0Bl9GGARX3OJ1IrbKdo", lat:35.6306579, lng:139.8828695, m:"transit"}]},
- {d:"17", dow:"พฤ.", title:"ขับไปฟูจิ", g:1, mode:"ขับรถ", route:true, from:"hilton", places:[
+ {d:"17", dow:"พฤ.", title:"ขับไปฟูจิ", g:1, mode:"ขับรถ", route:true, from:"hilton", wx:["หิมะหรือฝนหนัก: เช็กสภาพทางด่วนชูโอก่อนออก รถต้องมียางหิมะ ออกสายได้ไม่ต้องรีบ", "ฝน: ข้ามการเดินริมทะเลสาบที่ Oishi Park กินโฮโตในร้าน แล้วเลือกที่ในร่มที่มีป้าย ☔ ด้านล่าง"], places:[
   {big:1, n:"จุดพัก Dangozaka (ขาออก)", time:"11:00", desc:"จุดพักบนทางด่วน Chuo ขาไปฟูจิ", pid:"ChIJ21NeqsM_GWARv5q6E2WEzK4", lat:35.6324165, lng:139.0638238, m:"drive"},
   {n:"Oishi Park", time:"12:15", desc:"ลานจอดฟรีที่ Kawaguchiko Natural Living Center · กินโฮโต เดินริมทะเลสาบ", pid:"ChIJP18sOKFfGWAR35DV7dUr-Pk", lat:35.522874, lng:138.7454788, m:"drive", t:"park"},
   {n:"Kawaguchiko Music Forest", time:"14:30", desc:"ลานจอดฟรีฝั่งตรงข้ามถนน", pid:"ChIJv5BWRU9eGWARdUrfJXihWsw", lat:35.5224188, lng:138.768715, m:"drive", t:"park"},
   {n:"Oshino Hakkai", time:"14:30", desc:"ถ้า Music Forest ปิด · ลานจอดเอกชนราว 300 เยน", pid:"ChIJK4SZn4VmGWARcZ-vsGukOhY", lat:35.4600674, lng:138.8324749, m:"drive", k:"a"},
+  {n:"Lake Kawaguchi Monkey Show Theater", time:"ถ้าฝน", desc:"โชว์ลิงในโรงละคร ไม่ต้องรู้ภาษาญี่ปุ่น เด็กชอบ · วันธรรมดาเปิด 10:00–15:00 · ริมทะเลสาบใกล้ Music Forest", pid:"ChIJLXxjx1FeGWAR43BdYCD8pUc", lat:35.526197, lng:138.7659961, m:"drive", k:"a", wx:"☔ ในร่ม"},
+  {n:"Yamanashi Gem Museum", time:"ถ้าฝน", desc:"พิพิธภัณฑ์อัญมณี คริสตัลก้อนใหญ่ ร้านหินสวยราคาไม่แพง · 9:30–17:00 ปิดวันพุธ · ใกล้โรงแรม", pid:"ChIJjUW9ii1eGWARlWqrMZqkwI4", lat:35.5058103, lng:138.7631994, m:"drive", k:"a", wx:"☔ ในร่ม"},
+  {n:"Kawaguchiko Kitahara Museum", time:"ถ้าฝน", desc:"พิพิธภัณฑ์ของเล่นเก่า หุ่นยนต์สังกะสี ตุ๊กตา 2 ชั้น ใช้เวลาราว 1 ชม. · 10:00–16:00", pid:"ChIJu4Z3pDNeGWARFwmVBesjkQ8", lat:35.5085954, lng:138.7623071, m:"drive", k:"a", wx:"☔ ในร่ม"},
   {n:"Hotel Regina Kawaguchiko", time:"16:20", desc:"ที่พักคืนวันที่ 17 · จอดฟรี", addr:"山梨県南都留郡富士河口湖町船津5239-1", pid:"ChIJNQPyaI9gGWARwxl0RlvVQFs", lat:35.4883595, lng:138.7659615, m:"drive", t:"hotel"}]},
- {d:"18", dow:"ศ.", title:"Chureito · เล่นหิมะ · ไฟ Sagamiko", g:2, mode:"ขับรถ", route:true, from:"regina", places:[
+ {d:"18", dow:"ศ.", title:"Chureito · เล่นหิมะ · ไฟ Sagamiko", g:2, mode:"ขับรถ", route:true, from:"regina", wx:["ฝน: ข้าม Chureito (บันไดลื่น) ไป Mt.Fuji Radar Dome Museum มีห้องจำลองพายุหิมะ ในร่ม", "Fujiten ยังไม่เปิดหรือพายุ: ถ้ำน้ำแข็ง Narusawa + ถ้ำลม Fugaku ใกล้ Fujiten · ถ้าอากาศดีแต่ Fujiten ไม่เปิด ไป Yeti ลานหิมะเทียม ขับราว 1 ชม.", "ฝนหนักตอนเย็น: ข้ามไฟ Sagamiko ขับเข้าโตเกียวเลย กินเย็นที่ Dangozaka SA ขาเข้า"], places:[
   {n:"Chureito Pagoda", time:"09:15", desc:"จอดที่ Arakurayama Sengen Park แล้วขึ้นบันได 398 ขั้น", pid:"ChIJu6hYHU1nGWARfaBH0X127o8", lat:35.5013898, lng:138.80163, m:"drive", t:"park"},
   {n:"Fujiten Snow Resort", time:"11:00", desc:"เล่นหิมะ หัดสกี · เย็นวันที่ 17 เช็กว่าเปิดแล้ว", pid:"ChIJG40YzrbfG2ARODq4RToaU9Y", lat:35.4421219, lng:138.6879071, m:"drive", t:"park"},
+  {n:"Mt.Fuji Radar Dome Museum", time:"ถ้าฝน", desc:"แทน Chureito ตอนฝน · ห้องจำลองลมหนาวและพายุหิมะบนยอดฟูจิ มุมงานประดิษฐ์ เด็กชอบ · 9:00–17:00 ปิดวันอังคาร", pid:"ChIJoTZs7LVmGWARcAVDfcGorLQ", lat:35.4578306, lng:138.8035218, m:"drive", k:"a", wx:"☔ ในร่ม"},
+  {n:"Narusawa Ice Cave", time:"ถ้า Fujiten ปิด", desc:"ถ้ำลาวามีเสาน้ำแข็ง ห่าง Fujiten ราว 10 นาที · เพดานต่ำ ทางแคบ หนาวมาก ใส่เสื้อกันหนาว · 9:00–16:30", pid:"ChIJ0-FaM23gG2ARchcxA1HH0W8", lat:35.4749276, lng:138.6669694, m:"drive", k:"a", wx:"☔ ฝนก็ไปได้"},
+  {n:"Fugaku Wind Cave", time:"ถ้า Fujiten ปิด", desc:"ถ้ำลมยาว 201 ม. เย็นเกือบ 0 องศา ติดกับถ้ำน้ำแข็ง ไปคู่กันได้ · 9:00–16:30", pid:"ChIJq6pmalfgG2ARNGCQeZwzhm8", lat:35.4776963, lng:138.6578277, m:"drive", k:"a", wx:"☔ ฝนก็ไปได้"},
+  {n:"Fujiyama Snow Resort Yeti", time:"ถ้า Fujiten ปิด", desc:"ลานหิมะเทียมที่ภูเขาฟูจิสถานีที่ 2 เปิดตั้งแต่ต้นฤดู มีเช่าอุปกรณ์และฟู้ดคอร์ท · ใช้เมื่ออากาศดีแต่ Fujiten ยังไม่เปิด ขับราว 1 ชม.", pid:"ChIJtYD8h0h8GWARmFkGgOAN8UM", lat:35.3000223, lng:138.7683598, m:"drive", t:"park", k:"a"},
   {n:"Sagamiko MORI MORI", time:"16:30", desc:"ไฟ Illumillion · ลานจอดของสวนสนุก · ถ้า Fujiten ยังไม่เปิด มาที่นี่ตั้งแต่เที่ยง", pid:"ChIJyXPU3aoQGWARXZ9YlTwZ_SQ", lat:35.604876, lng:139.201065, m:"drive", t:"park"},
+  {big:1, n:"Dangozaka SA (ขาเข้า)", time:"ถ้าฝนหนัก", desc:"ข้ามไฟ Sagamiko แล้วกินเย็นที่นี่ · SA ใหญ่ ฟู้ดคอร์ท ของฝาก เปิด 24 ชม.", pid:"ChIJ21NeqsM_GWARKp719uWSi2k", lat:35.6283022, lng:139.047036, m:"drive", k:"a", wx:"☔ ในร่ม"},
   {n:"MONday Apart Premium UENO", time:"20:15", desc:"ที่พัก 18–22 ธ.ค. · ที่จอดในตึก (จองกับโรงแรม)", addr:"東京都台東区北上野1-7-6", pid:"ChIJb5nSLeKPGGARqPRN737GMls", lat:35.7168468, lng:139.7817969, m:"drive", t:"hotel"}]},
- {d:"19", dow:"ส.", title:"KidZania Tokyo", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
+ {d:"19", dow:"ส.", title:"KidZania Tokyo", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, wx:["ในร่มทั้งวัน ฝนหรือพายุก็ไปได้ ขับรถจากโรงแรม 25–30 นาที"], places:[
   {n:"ลานจอด LaLaport Toyosu 1", time:"08:00", desc:"จอดอาคาร 1 ชั้น 4 ใกล้ลิฟต์ P2 (อาคาร 3 ไม่ได้สิทธิ์จอด)", pid:"ChIJ3wS2OwCJGGAR53qYe4T108Y", lat:35.6570048, lng:139.792154, m:"drive", t:"park"},
   {n:"KidZania Tokyo", time:"08:30", desc:"ชั้น 3 · ยื่นบัตรจอดที่เคาน์เตอร์", pid:"ChIJReWVrZiJGGARpByTvPg66LU", lat:35.6563669, lng:139.791281, m:"walk", noroute:true},
   {n:"Cup Noodles Museum", time:"10:00", desc:"แผนสำรองถ้าจองรอบภาษาอังกฤษไม่ได้ · นั่ง JR จาก Ueno 35 นาที", pid:"ChIJ3ZNhe1dcGGARvjq5QHdmaHM", lat:35.4554755, lng:139.6388669, m:"transit", k:"a"},
   {n:"Red Brick Warehouse", time:"", desc:"แผนสำรอง · ตลาดคริสต์มาส เดินจาก Cup Noodles Museum", pid:"ChIJSXGAhfhcGGARcz3MKth9lJQ", lat:35.4526321, lng:139.6428944, m:"walk", k:"a"}]},
- {d:"20", dow:"อา.", title:"Akihabara · Skytree", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
+ {d:"20", dow:"อา.", title:"Akihabara · บ่ายเลือกตามอากาศ", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, wx:["เช้า Yodobashi อยู่ในร่ม · บ่ายเลือกตามอากาศ ทาง ก พักโรงแรม / ทาง ข อยู่ Akihabara ต่อ / ทาง ค Solamachi (ไม่ขึ้นหอ)"], places:[
   {n:"Gouter Le Blé", time:"เช้า", desc:"ร้านขนมปังมื้อเช้า เดินจากโรงแรม", pid:"ChIJfxhTKpCOGGARQr03PCLWgUY", lat:35.7210016, lng:139.7854625, m:"walk", noroute:true},
-  {n:"ลานจอด Yodobashi Akiba", time:"10:00", desc:"สูงไม่เกิน 2.1 ม. · ซื้อครบ 5,000 เยนจอดฟรี 1 ชม.", pid:"ChIJAWB43KeOGGARZ-9n69p3MoM", lat:35.699117, lng:139.774497, m:"drive", t:"park"},
-  {n:"ลานจอด Tokyo Skytree Town", time:"14:45", desc:"สูงไม่เกิน 2.1 ม. · 450 เยนต่อ 30 นาที", pid:"ChIJvY8C_4qPGGARY43Hn_Bn9sM", lat:35.7096924, lng:139.8100871, m:"drive", t:"park"},
-  {n:"Tokyo Skytree · Solamachi", time:"15:00", desc:"ขึ้น Skytree 15:30 · มื้อเย็นที่ Solamachi", pid:"ChIJD9Pd-daOGGARCYgMMXqki5E", lat:35.7102333, lng:139.8115747, m:"walk", noroute:true}]},
+  {n:"ลานจอด Yodobashi Akiba", time:"10:00", desc:"สูงไม่เกิน 2.1 ม. · ซื้อครบ 5,000 เยนจอดฟรี 1 ชม. · ทาง ข ถ้าฝนพอไหว อยู่ต่อในร่มถึงเย็น กินเย็นชั้น 8", pid:"ChIJAWB43KeOGGARZ-9n69p3MoM", lat:35.699117, lng:139.774497, m:"drive", t:"park"},
+  {n:"กลับพักที่โรงแรม (ทาง ก)", time:"บ่าย", desc:"พายุแรง ไม่ขับรถ พักเก็บแรงก่อนวันสตูดิโอทัวร์ เย็นกินร้านใกล้โรงแรม", pid:"ChIJb5nSLeKPGGARqPRN737GMls", lat:35.7168468, lng:139.7817969, m:"drive", t:"hotel", k:"a"},
+  {n:"ลานจอด Tokyo Skytree Town (ทาง ค)", time:"บ่าย", desc:"ถ้าอากาศดีขึ้น · สูงไม่เกิน 2.1 ม. · 450 เยนต่อ 30 นาที", pid:"ChIJvY8C_4qPGGARY43Hn_Bn9sM", lat:35.7096924, lng:139.8100871, m:"drive", t:"park", k:"a"},
+  {n:"Tokyo Solamachi (ทาง ค)", time:"บ่าย", desc:"ห้างในร่มใต้ Skytree · Pokémon Center ร้านตัวการ์ตูน มื้อเย็น · ตัดการขึ้นหอแล้ว (พายุ)", pid:"ChIJD9Pd-daOGGARCYgMMXqki5E", lat:35.7102333, lng:139.8115747, m:"walk", noroute:true, k:"a"}]},
  {d:"21", dow:"จ.", title:"สตูดิโอทัวร์แฮร์รี่ พอตเตอร์", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
   {n:"Warner Bros. Studio Tour Tokyo", time:"08:45", desc:"ลานจอดของสตูดิโอ 2,000 เยน ต้องซื้อพร้อมตั๋ว · รอบ 10:00", pid:"ChIJZzjXkvLtGGARm2YFfi26zoU", lat:35.745183, lng:139.6460909, m:"drive", t:"park"},
   {n:"ลานจอด Sunshine City", time:"14:20", desc:"ชั้น B2–B3 · ซื้อตั๋วพิพิธภัณฑ์สัตว์น้ำจอดฟรี 1 ชม.", pid:"ChIJmZOpD2qNGGAROREIKOtRy8M", lat:35.7293948, lng:139.7175068, m:"drive", t:"park"},
@@ -191,10 +205,11 @@ const DAYS = [
   {n:"ตลาด Ameyoko", time:"บ่าย", desc:"ทางเลือกช่วงบ่าย · ขับกลับจอดโรงแรมแล้วเดิน", pid:"ChIJhSqurZ-OGGARYVpE9_pSXP8", lat:35.7098542, lng:139.7748219, m:"walk", k:"a"},
   {n:"ลานจอด Nakano Central Park South", time:"บ่าย", desc:"ทางเลือกช่วงบ่าย · จอดที่นี่แล้วเดินไป Nakano Broadway", pid:"ChIJh5f-O5DyGGARlnfHxkMtu3U", lat:35.7066429, lng:139.6608196, m:"drive", t:"park", k:"a"},
   {n:"Nakano Broadway", time:"บ่าย", desc:"ทางเลือกช่วงบ่าย · ของสะสม ไอศกรีม 8 ชั้น", pid:"ChIJg-7dspDyGGARvvDv4E5-tuE", lat:35.7092475, lng:139.6656524, m:"walk", k:"a"}]},
- {d:"22", dow:"อ.", title:"Mitsui Outlet · TAKEYA", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, places:[
+ {d:"22", dow:"อ.", title:"Mitsui Outlet · TAKEYA", g:2, mode:"ขับรถ", route:true, from:"monday", back:true, wx:["ลมแรงหรือพายุ: Aqua-Line อาจจำกัดความเร็วหรือปิด และ Mitsui Outlet เป็นแบบเปิดโล่ง ไป LaLaport TOKYO-BAY แทน ขับทางด่วนปกติราว 40 นาที", "ฝนเบา: ไปตามแผน พกร่ม · TAKEYA ตอนเย็นอยู่ในร่ม"], places:[
   {n:"Matsuya Iriya", time:"08:30", desc:"อาหารเช้าชุดญี่ปุ่น เดินจากโรงแรม 5 นาที", pid:"ChIJf0h_RJCOGGAR_FVFhFgHfhg", lat:35.7194014, lng:139.7847188, m:"walk", noroute:true},
   {big:1, n:"Umihotaru (จุดพักกลางทะเล)", time:"10:10", desc:"จุดพักบน Aqua-Line จอดฟรี", pid:"ChIJC1xKH8hxGGARziJHXAbFqFw", lat:35.4637979, lng:139.8753237, m:"drive"},
   {n:"Mitsui Outlet Park Kisarazu", time:"10:45", desc:"จอดฟรี · ทำ tax-free ด้วยพาสปอร์ต", pid:"ChIJL6_Sv4lzGGARwjaD7LL2agk", lat:35.4355861, lng:139.9346386, m:"drive", t:"park"},
+  {n:"LaLaport TOKYO-BAY", time:"ถ้าลมแรง", desc:"แทน Aqua-Line และ Mitsui Outlet · ห้างใหญ่ราว 440 ร้าน มีฟู้ดคอร์ท ห้องเล่นเด็ก · ที่จอด 300 เยนต่อชั่วโมง", pid:"ChIJ54V0X9p_GGARx8Hgn6bvftc", lat:35.6872736, lng:139.9877584, m:"drive", t:"park", k:"a", wx:"☔ ลมแรง"},
   {n:"TAKEYA (ตึกม่วง)", time:"16:00", desc:"นั่งแท็กซี่จากโรงแรม 5–10 นาที · โชว์ที่อยู่ให้คนขับ", addr:"東京都台東区台東4-12-1", pid:"ChIJrdKWej2PGGARePk-9rp1pos", lat:35.7068257, lng:139.7768298, m:"drive", noroute:true}]},
  {d:"23", dow:"พ.", title:"วันกลับ", g:3, mode:"ขับรถ", route:true, from:"monday", places:[
   {n:"AEON Mall Narita", time:"10:45", desc:"มื้อกลางวัน ของฝากรอบสุดท้าย · จอดฟรี", pid:"ChIJ1ZCzxLaLImAR5cuUnQGvBI8", lat:35.7955745, lng:140.3187065, m:"drive", t:"park"},
@@ -282,7 +297,7 @@ DAYS.forEach(day => {
   day.places.forEach(p => { p.key = keyOf(day, p); if (p.k !== "a") p.no = ++n; });
   day.places.forEach(p => {
     const isAlt = p.k === "a";
-    const tags = `<span class="tag next">ถัดไป</span>` + (p.big ? `<span class="tag big">จุดพักใหญ่ ควรแวะ</span>` : "") + (isAlt ? `<span class="tag alt">ทางเลือกสำรอง</span>` : "") + (p.t ? `<span class="tag ${TAG[p.t][0]}">${TAG[p.t][1]}</span>` : "");
+    const tags = `<span class="tag next">ถัดไป</span>` + (p.wx ? `<span class="tag wx">${esc(p.wx)}</span>` : "") + (p.big ? `<span class="tag big">จุดพักใหญ่ ควรแวะ</span>` : "") + (isAlt ? `<span class="tag alt">ทางเลือกสำรอง</span>` : "") + (p.t ? `<span class="tag ${TAG[p.t][0]}">${TAG[p.t][1]}</span>` : "");
     cards += `<div class="place ${isAlt ? "alt" : ""}${p.big ? " big" : ""}" data-k="${p.key}"><span class="pin" style="background:${GC[day.g]}" data-l="${isAlt ? "↺" : p.no}">${isAlt ? "↺" : p.no}</span><div>
       <div class="ptop">${p.time ? `<span class="time">${esc(p.time)}</span>` : ""}<span class="pname">${esc(p.n)}</span>${tags}</div>
       <p class="pdesc">${esc(p.desc)}</p>${p.addr ? `<span class="addr">ที่อยู่ให้แท็กซี่ ${esc(p.addr)}</span>` : ""}
@@ -292,7 +307,7 @@ DAYS.forEach(day => {
   const r = day.route ? routeUrl(day) : null;
   const isToday = day.d === todayD;
   html += `<section class="day${isToday ? " today" : ""}" id="d${day.d}">${isToday ? `<span class="todaytag">โปรแกรมวันนี้</span>` : ""}<div class="dhead"><span class="dnum" style="background:${GC[day.g]}"><b>${day.d}</b><small>${day.dow}</small></span><div class="dt"><h2>${esc(day.title)}</h2><p>ธ.ค. 2026 · ${day.mode}</p></div><span class="prog" data-d="${day.d}"></span></div>
-    ${r ? `<a class="route" href="${r}" target="_blank" rel="noopener">${ICON.route}เส้นทางทั้งวัน (ขับรถ)</a>` : ""}${cards}</section>`;
+    ${r ? `<a class="route" href="${r}" target="_blank" rel="noopener">${ICON.route}เส้นทางทั้งวัน (ขับรถ)</a>` : ""}${day.wx ? `<div class="wxbox"><b>แผนตามอากาศ</b><ul>${day.wx.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}${cards}</section>`;
 });
 chips.innerHTML = chipHtml; main.innerHTML = html;
 
