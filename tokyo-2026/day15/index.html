@@ -6,7 +6,7 @@
 <title>15 ธ.ค. Ginza → Marunouchi</title>
 <meta name="description" content="โปรแกรมวันอังคาร 15 ธ.ค. ขับรถ จอด 2 ที่ เดินเที่ยว Ginza และ Marunouchi พร้อมไฮไลต์ ของน่าซื้อ และกิจกรรมแต่ละที่">
 <meta property="og:title" content="อังคาร 15 ธ.ค. · Ginza → Marunouchi">
-<meta property="og:description" content="ออก 10:30 · ขับรถ จอด 2 ที่ · ไฮไลต์ ของน่าซื้อ กิจกรรม และปุ่มนำทางของแต่ละที่">
+<meta property="og:description" content="ขับรถ จอด 2 ที่ · ไฮไลต์ ของน่าซื้อ กิจกรรม และปุ่มนำทางของแต่ละที่">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
 <header class="top">
   <small>ทริปโตเกียว · อังคาร 15 ธ.ค.</small>
   <h1>Ginza → Marunouchi</h1>
-  <p>ออกจากที่พัก 10:30 · ขับรถ จอด 2 ที่ · กลับถึงโรงแรมราว 19:45</p>
+  <p>แผนใหม่ 11:44 · ขับรถ จอด 2 ที่ · กลับถึงโรงแรมราว 19:10</p>
   <div class="stk" id="stk" aria-hidden="true"></div>
   <div class="hlinks">
     <a class="hlink" href="#over">ตารางเวลา</a>
@@ -150,7 +150,7 @@ h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
 <div class="box">
   <h3>วันนี้เดินทางแบบนี้</h3>
   <ul>
-    <li><b>ขับรถ 4 ช่วง</b> รวมราว 1 ชั่วโมงครึ่งถึง 2 ชั่วโมง</li>
+    <li><b>ที่เหลือขับรถ 2 ช่วง</b> รวมราว 1 ชั่วโมง · ตัด IKSPIARI ออก กินมื้อเย็นที่สถานี Tokyo แทน</li>
     <li><b>เดิน 8 ช่วง</b> ช่วงยาวสุดราว 8 นาที รวมราว 1.5 กม. ไม่นับเดินในร้าน</li>
     <li>เวลาขับเป็นค่าประมาณ กด "นำทาง" เพื่อดูเวลาจริงตอนออกรถ</li>
     <li>ภาพในหน้านี้เป็นภาพวาดประกอบ กด "ดูรูปจริง" เพื่อเปิดรูปถ่ายใน Google Maps</li>
@@ -237,78 +237,79 @@ M.snitch=function(c){var w='<path d="M38 50q-22-24-33-9q13 1 15 10q-11-2-12 6q15
 M.tree=function(c){return '<rect x="44" y="78" width="12" height="13" fill="'+WD+'" '+o+'/><path d="M50 16l18 23h-9l15 20h-10l14 20H22l14-20H26l15-20h-9z" fill="'+c+'" '+o+'/><path d="M50 4q2 7 9 9q-7 2-9 9q-2-7-9-9q7-2 9-9z" fill="'+YL+'" '+o+'/><circle cx="44" cy="46" r="3.5" fill="'+RD+'"/><circle cx="58" cy="60" r="3.5" fill="'+YL+'"/><circle cx="40" cy="68" r="3.5" fill="#fff"/><circle cx="60" cy="72" r="3.5" fill="'+RD+'"/>'};
 var GRN="#5FA777";
 function gm(q,pid){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)+(pid?"&query_place_id="+pid:"")}
-function dir(o1,d,pid){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o1)+"&destination="+encodeURIComponent(d)+(pid?"&destination_place_id="+pid:"")+"&travelmode=driving"}
+function dir(o1,d,pid){pid=pid||'';return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o1)+"&destination="+encodeURIComponent(d)+(pid?"&destination_place_id="+pid:"")+"&travelmode=driving"}
 var S=[
- {t:"10:30",kind:"drive",n:"ขับจากที่พัก → ที่จอด 1",sub:"Times Marronnier Gate Ginza 2",leg:"ขับราว 30–40 นาที",stay:"ถึงราว 11:10",
-  g:[["car",RD,"ขับ 30–40 นาที"],["psign",BL,"รับรถสูง 2.2 ม."],["clock",YL,"เข้าออก 08:00–21:30"]],
+ {t:"11:44",kind:"drive",n:"ถึงที่จอด 1 แล้ว",sub:"Times Marronnier Gate Ginza 2",leg:"ขับมาถึงแล้ว",stay:"จอดถึง 14:00",
+  g:[["car",RD,"ถึงแล้ว"],["psign",BL,"จอดถึงราว 14:00"],["clock",YL,"เข้าออกได้ถึง 21:30"]],
   hl:"ที่จอดติดกับ Loft, HANDS และ Itoya เดินไม่เกิน 3 นาทีทุกร้าน",
-  dol:["จอดถึงราว 13:30 · 310 เยนต่อ 30 นาที วันธรรมดาเหมาสูงสุดราว 1,900–2,100 เยน","มี 37 ช่อง ถ้าเต็มไป Times Yurakucho Marion (รับรถสูง 2.1 ม.) เดินเพิ่มราว 5 นาที","อย่าเข้า Times Ginza NOVO เพราะจำกัดความสูง 1.5 ม."],dolh:"ข้อควรรู้",
-  nav:dir("Hilton Tokyo Bay","Times Marronnier Gate Ginza 2","ChIJjYNqcQaLGGARyaN4iOuOI04")},
- {t:"11:20",kind:"walk",n:"Ginza Itoya",sub:"ร้านเครื่องเขียน 12 ชั้น",leg:"เดิน 3 นาที",stay:"อยู่ 30 นาที",
+  dol:["310 เยนต่อ 30 นาที วันธรรมดาเหมาสูงสุดราว 1,900–2,100 เยน","จำชั้นและเลขช่องจอดไว้ ถ่ายรูปป้ายเก็บไว้ได้"],dolh:"ข้อควรรู้"},
+ {t:"11:50",kind:"walk",n:"Ginza Itoya",sub:"ร้านเครื่องเขียน 12 ชั้น",leg:"เดิน 3 นาที",stay:"อยู่ 30 นาที",
   g:[["pen",YL,"ปากกาญี่ปุ่น"],["notebook",RD,"สมุด แพลนเนอร์"],["tape",PK,"เทปลาย สติกเกอร์"]],
   hl:"แต่ละชั้นคนละหมวด ตั้งแต่ปากกา สมุด ไปจนถึงกระดาษญี่ปุ่นและงานฝีมือ",
   buy:["ปากกาญี่ปุ่น ลองเขียนได้ทุกด้าม","สมุดและแพลนเนอร์ปี 2027","การ์ดและกระดาษญี่ปุ่น","เทปลายกับสติกเกอร์ให้ลูก"],
   dol:["ขึ้นลิฟต์ไปชั้นบนสุด แล้วเดินลงทีละชั้น","เวลาน้อย เลือกดู 3–4 ชั้นที่สนใจ"],
   q:"Ginza Itoya",pid:"ChIJKQAKAOSLGGARwGhpOXWgfYo"},
- {t:"11:50",kind:"walk",n:"Ginza Loft",sub:"ของใช้ไลฟ์สไตล์ 5 ชั้น",leg:"เดิน 2 นาที",stay:"อยู่ 30 นาที",
+ {t:"12:20",kind:"walk",n:"Ginza Loft",sub:"ของใช้ไลฟ์สไตล์ 5 ชั้น",leg:"เดิน 2 นาที",stay:"อยู่ 30 นาที",
   g:[["bottle",PK,"เครื่องสำอาง สกินแคร์"],["gift",YL,"ของคริสต์มาส ของฝาก"],["tag",RD,"ทำ tax-free ได้"]],
   hl:"ร้านของใช้ เครื่องเขียน และเครื่องสำอางที่คนญี่ปุ่นนิยม",
   buy:["เครื่องสำอางและสกินแคร์ญี่ปุ่น เช่น กันแดด มาสก์หน้า","เครื่องเขียนลายน่ารัก","ของใช้ลายตัวการ์ตูน","ของคริสต์มาสและปีใหม่","ขนมของฝาก"],
   dol:["ซื้อครบ 5,000 เยน ทำ tax-free ที่เคาน์เตอร์ในร้าน ใช้พาสปอร์ต"],
   q:"Ginza Loft",pid:"ChIJqdKZXOSLGGARTJzuDTGhPjI"},
- {t:"12:20",kind:"walk",n:"HANDS Ginza",sub:"ตึก Marronnier Gate ชั้น 5–9",leg:"เดิน 2 นาที",stay:"อยู่ 20 นาที",
-  g:[["flame",OR,"แผ่นแปะร้อน"],["suitcase",BL,"ของเดินทาง"],["pot",RD,"เครื่องครัวญี่ปุ่น"]],
-  hl:"ของใช้ในบ้านครบทุกหมวด ของแนวเดียวกับ Loft แต่เน้นของใช้งานมากกว่า",
-  buy:["แผ่นแปะร้อนและของกันหนาว ไว้ใช้ที่ฟูจิวันที่ 17–18","ของเดินทาง เช่น ขวดแบ่ง ถุงจัดกระเป๋า","เครื่องครัวญี่ปุ่น","ชุดงานประดิษฐ์ของเด็ก"],
-  dol:["เวลาน้อย เลือกดูแค่ 1–2 ชั้น"],
-  q:"HANDS Ginza",pid:"ChIJyak5_-SLGGARvezBKVRicSA"},
- {t:"12:40",kind:"walk",n:"ข้าวกลางวัน Royal Host",sub:"Royal Host Ginza Inz",leg:"เดิน 2 นาที",stay:"อยู่ 45 นาที",
+ {t:"12:50",kind:"walk",n:"ข้าวกลางวัน Royal Host",sub:"Royal Host Ginza Inz",leg:"เดิน 2 นาที",stay:"อยู่ 45 นาที",
   g:[["plate",YL,"ข้าวห่อไข่"],["mug",GR,"ดริงก์บาร์"],["cake",RD,"พาร์เฟต์ ของหวาน"]],
   hl:"แฟมิลีเรสเตอรองต์ ไม่รับจอง เดินเข้าได้ มีเมนูเด็กและเก้าอี้เด็ก",
   buy:["ข้าวห่อไข่ราดซอสเดมิกลาส","ซุปกราแตง","พาร์เฟต์สตรอว์เบอร์รี"],buyh:"เมนูแนะนำ",
   dol:["คิวยาว ไป LaVASARA ชั้น 11 ตึก Marronnier Gate 1 แทน"],dolh:"ถ้าคิวยาว",
   q:"Royal Host Ginza Inz",pid:"ChIJc3LKSp2LGGARx1JKGr6WHjw"},
- {t:"13:30",kind:"drive",n:"ขับจากที่จอด 1 → ที่จอด 2",sub:"Marunouchi Central Parking",leg:"ขับราว 10 นาที",stay:"ถึงราว 13:55",
+ {t:"13:35",kind:"walk",n:"HANDS Ginza",sub:"ตึก Marronnier Gate ชั้น 5–9 · ข้ามได้ถ้าช้า",leg:"เดิน 2 นาที",stay:"อยู่ 20 นาที",
+  g:[["flame",OR,"แผ่นแปะร้อน"],["suitcase",BL,"ของเดินทาง"],["pot",RD,"เครื่องครัวญี่ปุ่น"]],
+  hl:"ของใช้ในบ้านครบทุกหมวด ของแนวเดียวกับ Loft แต่เน้นของใช้งานมากกว่า",
+  buy:["แผ่นแปะร้อนและของกันหนาว ไว้ใช้ที่ฟูจิวันที่ 17–18","ของเดินทาง เช่น ขวดแบ่ง ถุงจัดกระเป๋า","เครื่องครัวญี่ปุ่น","ชุดงานประดิษฐ์ของเด็ก"],
+  dol:["ถ้ากินข้าวเสร็จเกิน 13:45 ให้ข้ามร้านนี้ แล้วไปที่รถเลย"],
+  q:"HANDS Ginza",pid:"ChIJyak5_-SLGGARvezBKVRicSA"},
+ {t:"14:00",kind:"drive",n:"ขับจากที่จอด 1 → ที่จอด 2",sub:"Marunouchi Central Parking",leg:"ขับราว 10 นาที",stay:"ถึงราว 14:25",
   g:[["car",RD,"ขับ 10 นาที"],["psign",BL,"ใต้ตึก Marunouchi"],["lift",GR,"ลิฟต์ขึ้นตึก"]],
   hl:"ที่จอดใต้ตึก Marunouchi Building ติดกับตึกร้านเสื้อกันหนาว และเป็นจุดดูโชว์ไฟตอนจบ",
-  dol:["เปิด 06:00–24:00 · จอดถึง 17:30 ราว 2,800 เยน","ดูป้ายความสูงที่ทางเข้า และเลี่ยงช่องที่มีป้ายเพดานต่ำ","ถ้าเข้าไม่ได้ ใช้ที่จอด Tokyo International Forum แทน"],dolh:"ข้อควรรู้",
+  dol:["เปิด 06:00–24:00 · จอดถึง 18:15 ราว 2,800 เยน","ดูป้ายความสูงที่ทางเข้า และเลี่ยงช่องที่มีป้ายเพดานต่ำ","ถ้าเข้าไม่ได้ ใช้ที่จอด Tokyo International Forum แทน"],dolh:"ข้อควรรู้",
   nav:dir("Times Marronnier Gate Ginza 2","Marunouchi Central Parking","ChIJF0uA8vmLGGARHC7eogUPAwc")},
- {t:"14:10",kind:"walk",n:"THE NORTH FACE Marunouchi",sub:"ตึก Shin-Marunouchi ชั้น 4",leg:"เดิน 3 นาที",stay:"อยู่ 60 นาที",
+ {t:"14:35",kind:"walk",n:"THE NORTH FACE Marunouchi",sub:"ตึก Shin-Marunouchi ชั้น 4",leg:"เดิน 3 นาที",stay:"อยู่ 55 นาที",
   g:[["jacket",RD,"เสื้อขนเป็ด"],["boot",BL,"รองเท้าเดินหิมะ"],["hat",N,"มุมพ่อมด ชั้น 3"]],
   hl:"จุดหลักของวันนี้ ซื้อของกันหนาวก่อนไปฟูจิ เปิด 11:00–21:00",
   buy:["เสื้อขนเป็ด","รองเท้าเดินหิมะแบบกันน้ำ ดูป้าย WP หรือ 防水","ถุงมือ หมวก","ไซส์เด็ก"],
   dol:["ลองรองเท้ากับถุงเท้าหนาที่จะใส่จริง","ทำ tax-free ใช้พาสปอร์ต","ชั้น 3 ตึกเดียวกัน: มุมถ่ายรูปห้องนั่งเล่นของงานไฟ ถ่ายเปิดแฟลชจะเห็นหิมะวิเศษ และมีร้านป๊อปอัป","ไซส์หมด มีอีกสาขาที่ห้าง Daimaru ชั้น 11"],
   q:"THE NORTH FACE Marunouchi",pid:"ChIJ0QFzRgCLGGARObzFjIs8Og4"},
- {t:"15:20",kind:"walk",n:"Tokyo Character Street",sub:"สถานี Tokyo ชั้น B1 ฝั่ง Yaesu",leg:"เดิน 8 นาที",stay:"อยู่ 45 นาที",
+ {t:"15:40",kind:"walk",n:"Tokyo Character Street",sub:"สถานี Tokyo ชั้น B1 ฝั่ง Yaesu",leg:"เดิน 8 นาที",stay:"อยู่ 45 นาที",
   g:[["bear","#E0A766","ตุ๊กตา"],["car",BL,"รถเหล็ก"],["capsule",PK,"กาชาปอง"]],
   hl:"ร้านตัวการ์ตูนเรียงกันหลายสิบร้าน เวลาของลูก เปิด 10:00–20:30",
   buy:["ของลายเฉพาะสถานี Tokyo","รถเหล็ก","ตุ๊กตา","กาชาปอง"],
   dol:["ให้ลูกเลือกร้านเอง ตั้งงบกันก่อนเข้า","ทางเดิน: เข้าสถานีทาง Marunouchi North แล้วเดินทะลุทางเดินฟรีไปฝั่ง Yaesu","ระหว่างทางผ่านตึก OAZO มีมุมถ่ายรูปของงานไฟอีกจุด"],
   q:"Tokyo Character Street",pid:"ChIJGeYlX_mLGGARx_4HVNDXOxA"},
- {t:"16:15",kind:"walk",n:"เดินดูไฟ Marunouchi",sub:"Gyoko-dori · Naka-dori · Brick Square",leg:"เดิน 8 นาที",stay:"เดินเล่น 40 นาที",
-  g:[["sparkle",PK,"ไฟถนนเปิด 16:00"],["snitch",YL,"ต้นไม้ลูกบอลทอง"],["camera",RD,"ถ่ายรูปตึกอิฐแดง"]],
-  hl:"งาน MARUNOUCHI BRIGHT HOLIDAY ธีม Harry Potter มีถึง 25 ธ.ค.",
+ {t:"16:30",kind:"walk",n:"มื้อเย็น Tokyo Ramen Street",sub:"ชั้น B1 เดียวกับ Character Street",leg:"เดิน 2 นาที",stay:"อยู่ 45 นาที",
+  g:[["pot",RD,"ราเมนหลายร้าน"],["plate",OR,"เกี๊ยวซ่า ข้าว"],["clock",YL,"ไปก่อนคิวเย็น"]],
+  hl:"ซอยราเมนในสถานี มีร้านดังหลายร้านเรียงกัน เปิด 07:30–23:00 กินตรงนี้จะได้ไม่ต้องขับรถฝ่ารถติดตอนหิว",
+  buy:["สึเคเมน (เส้นจุ่มซุป) ของร้านดัง","ราเมนซุปโชยุใส","ทันเมน ราเมนผักเยอะ"],buyh:"เมนูแนะนำ",
+  dol:["ไม่รับจอง ร้านดังคิวยาว เลือกร้านที่คิวสั้นได้","ส่วนใหญ่ซื้อตั๋วอาหารที่ตู้หน้าร้านก่อนเข้า","ลูกไม่กินราเมน ถามหาชุดเด็กหรือข้าวที่ร้าน หรือซื้อข้าวปั้นในสถานี"],
+  q:"Tokyo Ramen Street",pid:"ChIJGeYlX_mLGGARwsJahMe-XZg"},
+ {t:"17:20",kind:"walk",n:"เดินดูไฟ Marunouchi",sub:"Gyoko-dori · Naka-dori · Brick Square",leg:"เดิน 8 นาที",stay:"เดินเล่น 35 นาที",
+  g:[["sparkle",PK,"ฟ้ามืดแล้ว ไฟสวย"],["snitch",YL,"ต้นไม้ลูกบอลทอง"],["camera",RD,"ถ่ายรูปตึกอิฐแดง"]],
+  hl:"งาน MARUNOUCHI BRIGHT HOLIDAY ธีม Harry Potter มีถึง 25 ธ.ค. ช่วงนี้ฟ้ามืดสนิท ไฟสวยที่สุด",
   dol:["Gyoko-dori หน้าสถานี: ถ่ายรูปไฟคู่กับตึกสถานีอิฐแดง","Naka-dori: ไฟต้นไม้สีทองตลอดถนน","Brick Square เดินลงใต้ราว 5 นาที: ต้นไม้ลูกบอลทอง และซุ้มร้านขนม","พกร่มและใส่เสื้อกันหนาว ช่วงนี้อยู่กลางแจ้ง"],
   q:"Marunouchi Brick Square"},
- {t:"17:00",kind:"walk",n:"โชว์ต้นคริสต์มาส",sub:"Marunouchi Building ชั้น 1 (Marucube)",leg:"เดิน 5 นาที",stay:"ดู 1 รอบ",
-  g:[["tree",GRN,"ต้นคริสต์มาสหลัก"],["clock",YL,"17:00 และ 17:15"],["lift",GR,"จบแล้วลงไปที่รถ"]],
-  hl:"ไฮไลต์ของงานไฟ โชว์แสงที่ต้นคริสต์มาสทุก 15 นาที รอบละราว 3 นาที เริ่ม 17:00",
-  dol:["ไปถึงก่อนเวลา 5–10 นาที จะได้ยืนด้านหน้า","ดูจบลงลิฟต์ไปที่จอดใต้ตึกได้เลย"],
+ {t:"18:00",kind:"walk",n:"โชว์ต้นคริสต์มาส",sub:"Marunouchi Building ชั้น 1 (Marucube)",leg:"เดิน 5 นาที",stay:"ดู 1 รอบ",
+  g:[["tree",GRN,"ต้นคริสต์มาสหลัก"],["clock",YL,"ทุก 15 นาที"],["lift",GR,"จบแล้วลงไปที่รถ"]],
+  hl:"ไฮไลต์ของงานไฟ โชว์แสงที่ต้นคริสต์มาสทุก 15 นาที รอบละราว 3 นาที",
+  dol:["มาเร็วก็ดูรอบ 17:45 ได้ มาช้าก็ดูรอบ 18:15","ดูจบลงลิฟต์ไปที่จอดใต้ตึกได้เลย"],
   q:"Marucube Marunouchi Building",pid:"ChIJVctr8PmLGGARW7nDkDRZ2GA"},
- {t:"17:30",kind:"drive",n:"ขับไป IKSPIARI · มื้อเย็น",sub:"Rainforest Cafe หรือ Saizeriya ชั้น 2",leg:"ขับราว 45–60 นาที",stay:"ถึงราว 18:30",
-  g:[["car",RD,"ช่วงรถติด"],["plate",OR,"มื้อเย็น"],["lantern",RD,"ไฟคริสต์มาสในห้าง"]],
-  hl:"ห้างข้างสถานี Maihama จอดที่ห้างแล้วกินมื้อเย็น",
-  dol:["Rainforest Cafe: ร้านธีมป่า มีหุ่นสัตว์ขยับได้ เด็กชอบ","ถ้าเต็ม ไป Saizeriya ชั้นเดียวกัน","ถ้า Google Maps ขึ้นเกิน 60 นาที กินมื้อเย็นแถว Marunouchi แล้วออกหลัง 19:00"],
-  nav:dir("Marunouchi Central Parking","IKSPIARI Maihama","ChIJD_d5KxB9GGARF-0vk3_BVTo")},
- {t:"19:40",kind:"drive",n:"ขับกลับที่พัก",sub:"เตรียมของไป Disneyland",leg:"ขับ 5 นาที",stay:"นอนก่อน 22:00",
-  g:[["car",BL,"ขับ 5 นาที"],["suitcase",PK,"จัดเป้พรุ่งนี้"],["pillow",BL,"นอนก่อน 22:00"]],
+ {t:"18:15",kind:"drive",n:"ขับกลับที่พัก",sub:"Hilton Tokyo Bay",leg:"ขับราว 40–55 นาที",stay:"ถึงราว 19:10",
+  g:[["car",BL,"ขับกลับ"],["suitcase",PK,"จัดเป้พรุ่งนี้"],["pillow",BL,"นอนก่อน 22:00"]],
   hl:"วันที่ 16 ไป Disneyland ต้องตื่น 06:00",
-  dol:["ชาร์จมือถือและ Power bank","เตรียมเสื้อกันหนาวและตั๋วในแอปให้พร้อม"]}
+  dol:["แวะร้านสะดวกซื้อในโรงแรม ซื้อของกินรองท้องและอาหารเช้าของพรุ่งนี้","ชาร์จมือถือและ Power bank","เตรียมเสื้อกันหนาวและตั๋วในแอปให้พร้อม"],
+  nav:dir("Marunouchi Central Parking","Hilton Tokyo Bay","")}
 ];
 function li(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 document.getElementById("overlist").innerHTML=S.map(function(s,i){
-  return '<li><a href="#s'+i+'"><time>'+s.t+'</time><span class="n">'+esc(s.n)+'</span><span class="leg '+s.kind+'">'+(s.kind==="drive"?"🚗 ":"🚶 ")+esc(s.leg.replace("ขับราว ","").replace("ขับ ","").replace("เดิน ",""))+'</span></a></li>'}).join("");
+  return '<li><a href="#s'+i+'"><time>'+s.t+'</time><span class="n">'+esc(s.n)+'</span><span class="leg '+s.kind+'">'+(s.kind==="drive"?"🚗 ":"🚶 ")+esc(s.leg.replace("ขับราว ","").replace("ขับมาถึงแล้ว","ถึงแล้ว").replace("ขับ ","").replace("เดิน ",""))+'</span></a></li>'}).join("");
 document.getElementById("list").innerHTML=S.map(function(s,i){
   var h='<article class="card'+(s.kind==="drive"?" drive":"")+'" id="s'+i+'">'+
    '<div class="chead"><div class="when">'+s.t+'<small>'+esc(s.stay)+'</small></div><div class="ctitle"><h3>'+esc(s.n)+'</h3><small>'+esc(s.sub)+'</small></div></div>'+
