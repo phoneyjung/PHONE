@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15 ธ.ค. Ginza → Marunouchi</title>
+<meta name="description" content="โปรแกรมวันอังคาร 15 ธ.ค. ขับรถ จอด 2 ที่ เดินเที่ยว Ginza และ Marunouchi พร้อมไฮไลต์ ของน่าซื้อ และกิจกรรมแต่ละที่">
+<meta property="og:title" content="อังคาร 15 ธ.ค. · Ginza → Marunouchi">
+<meta property="og:description" content="ออก 10:30 · ขับรถ จอด 2 ที่ · ไฮไลต์ ของน่าซื้อ กิจกรรม และปุ่มนำทางของแต่ละที่">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6EC;--sand:#F3EADA;--line:#E7DDCC;--navy:#1B3A5C;--ink:#172B3F;--muted:#5D6C7B;
+--red:#C8401A;--redsoft:#F8E4DC;--green:#2E7D5B;--greensoft:#EAF5EE;--peach:#F2B49F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans Thai Looped',system-ui,sans-serif;font-size:16px;line-height:1.6}
+button{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 140px}
+h1,h2,h3,.mali{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif}
+header.top{background:var(--navy);color:var(--cream);border-radius:0 0 34px 34px;padding:24px 20px 22px;margin:0 -16px;position:relative;overflow:hidden}
+header.top small{display:block;font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--peach)}
+header.top h1{margin:4px 0 4px;font-size:29px;line-height:1.2}
+header.top p{margin:0;color:#DCE6F0;font-size:15px;max-width:26em}
+.stk{display:flex;gap:10px;margin-top:14px}
+.stk span{width:58px;height:58px;border-radius:20px;background:var(--cream);display:flex;padding:6px;transform:rotate(-5deg)}
+.stk span:nth-child(2){transform:rotate(4deg)}.stk span:nth-child(3){transform:rotate(-3deg)}.stk span:nth-child(4){transform:rotate(6deg)}
+.stk svg{width:100%;height:100%}
+.hlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hlink{display:inline-flex;align-items:center;background:rgba(251,246,236,.14);border:1.5px solid rgba(251,246,236,.35);color:var(--cream);border-radius:999px;padding:6px 13px;font-weight:600;font-size:13.5px;text-decoration:none}
+h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
+.lead{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:14px 16px;margin:12px 0 0}
+.box h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.fixed{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fx{background:#fff;border:2px solid var(--navy);border-radius:22px;padding:11px 13px}
+.fx small{display:inline-block;background:var(--navy);color:var(--cream);font-weight:700;font-size:11.5px;border-radius:999px;padding:1px 9px}
+.fx b{display:block;font:700 17px 'Mali';line-height:1.3;color:var(--navy);margin-top:5px}
+.fx span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+.rank{list-style:none;margin:12px 0 0;padding:6px;background:#fff;border:1.5px solid var(--line);border-radius:24px}
+.rank li a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:16px;text-decoration:none;color:var(--ink)}
+.rank li+li{border-top:1px dashed var(--line)}
+.rank i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sand);color:var(--navy);font:700 13px/26px 'Mali';text-align:center;font-style:normal}
+.rank li:nth-child(-n+3) i{background:var(--red);color:#fff}
+.rank .rn{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.3}
+.rank .rs{flex:none;font:700 16px 'Mali';color:var(--navy)}
+.rank .rb{flex:none;width:64px;height:8px;border-radius:99px;background:var(--sand);overflow:hidden}
+.rank .rb em{display:block;height:100%;background:var(--navy);border-radius:99px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 8px;margin:6px -16px 0;scrollbar-width:none;position:sticky;top:0;background:var(--cream);z-index:5}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:16px 14px;margin:14px 0 0;scroll-margin-top:64px}
+.card.picked{border:3px solid var(--red);background:#FFFAF6}
+.chead{display:flex;gap:11px;align-items:center}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--redsoft);color:var(--red);font:700 20px/40px 'Mali';text-align:center}
+.ctitle{flex:1;min-width:0}
+.ctitle h3{margin:0;font-size:19px;color:var(--navy);line-height:1.25}
+.ctitle small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
+.score{flex:none;min-width:62px;border-radius:20px;background:var(--navy);color:#fff;text-align:center;padding:6px 8px 5px;line-height:1}
+.score b{display:block;font:700 22px 'Mali'}
+.score span{display:block;font-size:10.5px;color:var(--peach);margin-top:3px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0 0}
+.gal figure{margin:0}
+.gal .pic{border-radius:18px;aspect-ratio:1/1;display:flex;padding:9px}
+.gal svg{width:100%;height:100%;display:block}
+.gal figcaption{font-size:12.5px;line-height:1.3;text-align:center;margin-top:4px;color:var(--ink);font-weight:500}
+.hi{margin:12px 0 0;font-size:15.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{background:var(--sand);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;color:var(--navy)}
+.tag.who{background:var(--greensoft);color:var(--green)}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:12px 0 0;background:var(--cream);border-radius:16px;padding:10px 12px}
+.sc div{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13.5px}
+.dots{display:inline-flex;gap:3px}
+.dots u{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots u.f{background:var(--navy)}
+.pc{display:grid;gap:7px;margin:12px 0 0;font-size:14.5px}
+.pc div{border-radius:16px;padding:8px 12px;line-height:1.5}
+.pro{background:var(--greensoft)}.con{background:var(--redsoft)}
+.pc b{display:block;font-size:13px}
+.pro b{color:var(--green)}.con b{color:var(--red)}
+.facts{margin:11px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
+.facts b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:8px;margin:13px 0 0}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;border-radius:16px;padding:11px 8px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.btn.pick{background:var(--red);border-color:var(--red);color:#fff}
+.card.picked .btn.pick{background:#fff;color:var(--red)}
+.trip{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:16px 14px;margin:14px 0 0}
+.trip.best{border:3px solid var(--red)}
+.trip h3{margin:0;font-size:19px;color:var(--navy)}
+.trip .sub{font-size:14px;color:var(--muted);margin:2px 0 10px}
+.badge{display:inline-block;background:var(--red);color:#fff;font:700 12.5px 'Mali';border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.tl{list-style:none;margin:0;padding:0 0 0 6px}
+.tl li{position:relative;display:grid;grid-template-columns:50px 1fr;gap:8px;padding:6px 0 6px 18px;font-size:15px;border-left:2.5px dotted var(--peach)}
+.tl li:before{content:"";position:absolute;left:-7px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.tl time{font-weight:700;color:var(--navy)}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.note{font-size:13px;color:var(--muted);margin:16px 0 0;line-height:1.55}
+#barwrap{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+#bar{max-width:700px;margin:0 auto;background:var(--navy);color:var(--cream);border-radius:22px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(23,43,63,.28)}
+#bar div{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+#bar b{display:block;font:700 15.5px 'Mali'}
+#bar .warn{color:var(--peach)}
+#bar button{flex:none;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:700;padding:11px 14px;font-size:14.5px;cursor:pointer}
+#bar button:disabled{opacity:.45}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;white-space:nowrap}
+#toast.on{opacity:1}
+@media (max-width:380px){.fixed{grid-template-columns:1fr}.ctitle h3{font-size:17.5px}.gal figcaption{font-size:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.leg{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}
+.leg.walk{background:var(--greensoft);color:var(--green)}
+.leg.drive{background:var(--navy);color:var(--cream)}
+.card.drive{border:2.5px solid var(--navy);background:#F4F7FB}
+.card .when{flex:none;min-width:66px;border-radius:18px;background:var(--navy);color:#fff;text-align:center;padding:7px 8px;font:700 19px 'Mali';line-height:1.1}
+.card .when small{display:block;font:600 10.5px 'IBM Plex Sans Thai Looped';color:var(--peach);margin-top:3px}
+.sec{margin:12px 0 0}
+.sec b.h{display:inline-block;font-size:13px;border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.sec.hl b.h{background:var(--sand);color:var(--navy)}
+.sec.buy b.h{background:var(--redsoft);color:var(--red)}
+.sec.do b.h{background:var(--greensoft);color:var(--green)}
+.sec ul{margin:0;padding-left:20px}
+.sec li{margin:2px 0;font-size:15px}
+.sec p{margin:0;font-size:15px}
+.over{list-style:none;margin:12px 0 0;padding:6px;background:#fff;border:1.5px solid var(--line);border-radius:24px}
+.over li a{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:7px 8px;text-decoration:none;color:var(--ink);font-size:15px}
+.over li+li{border-top:1px dashed var(--line)}
+.over time{font:700 15.5px 'Mali';color:var(--navy)}
+.over span.n{font-weight:600;line-height:1.3}
+.wrap{padding-bottom:48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <small>ทริปโตเกียว · อังคาร 15 ธ.ค.</small>
+  <h1>Ginza → Marunouchi</h1>
+  <p>ออกจากที่พัก 10:30 · ขับรถ จอด 2 ที่ · กลับถึงโรงแรมราว 19:45</p>
+  <div class="stk" id="stk" aria-hidden="true"></div>
+  <div class="hlinks">
+    <a class="hlink" href="#over">ตารางเวลา</a>
+    <a class="hlink" href="#steps">รายละเอียดแต่ละที่</a>
+    <a class="hlink" href="../map/?today=15">แผนที่</a>
+  </div>
+</header>
+
+<div class="box">
+  <h3>วันนี้เดินทางแบบนี้</h3>
+  <ul>
+    <li><b>ขับรถ 4 ช่วง</b> รวมราว 1 ชั่วโมงครึ่งถึง 2 ชั่วโมง</li>
+    <li><b>เดิน 8 ช่วง</b> ช่วงยาวสุดราว 8 นาที รวมราว 1.5 กม. ไม่นับเดินในร้าน</li>
+    <li>เวลาขับเป็นค่าประมาณ กด "นำทาง" เพื่อดูเวลาจริงตอนออกรถ</li>
+    <li>ภาพในหน้านี้เป็นภาพวาดประกอบ กด "ดูรูปจริง" เพื่อเปิดรูปถ่ายใน Google Maps</li>
+  </ul>
+</div>
+
+<h2 id="over">ตารางเวลา</h2>
+<ol class="over" id="overlist"></ol>
+
+<h2 id="steps">รายละเอียดแต่ละที่</h2>
+<div id="list"></div>
+
+<p class="note">เวลาเปิดปิดและขนาดรถของที่จอดมาจาก Google Maps และเว็บรวมที่จอดรถ เช็กเมื่อ 14–15 ธ.ค. ควรดูป้ายหน้างานอีกครั้ง · ระยะเดินประมาณจากพิกัด · จุดจัดงานไฟมาจากเว็บของย่าน Marunouchi · รายการของน่าซื้อเป็นคำแนะนำทั่วไป ของในร้านอาจต่างไปตามวัน</p>
+</div>
+
+<script>
+var BUDGET=90,N="#1B3A5C",RD="#C8401A",YL="#F5C95B",BL="#8DB4D9",PK="#F29AB0",GR="#9CCB9F",OR="#F08A4B",TN="#F5D9A8",WD="#D9984F";
+var o='stroke="'+N+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+var soft='stroke="'+N+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".5" fill="none"';
+function E(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="'+N+'"/>'}
+function F(x,y,d){return E(x-d,y)+E(x+d,y)+'<path d="M'+(x-4)+' '+(y+5)+'q4 4 8 0" fill="none" '+o+'/><circle cx="'+(x-d-5)+'" cy="'+(y+5)+'" r="3" fill="'+PK+'" opacity=".7"/><circle cx="'+(x+d+5)+'" cy="'+(y+5)+'" r="3" fill="'+PK+'" opacity=".7"/>'}
+function H(x,y,c){return '<path transform="translate('+(x-50)+' '+(y-56)+')" d="M50 66c-8-6-10-10-6-13c3-2 6 1 6 3c0-2 3-5 6-3c4 3 2 7-6 13z" fill="'+c+'" '+o+'/>'}
+var M={
+bear:function(c){return '<circle cx="30" cy="30" r="11" fill="'+c+'" '+o+'/><circle cx="70" cy="30" r="11" fill="'+c+'" '+o+'/><circle cx="50" cy="54" r="30" fill="'+c+'" '+o+'/><ellipse cx="50" cy="63" rx="11" ry="8" fill="#fff" '+o+'/><circle cx="50" cy="60" r="2.6" fill="'+N+'"/>'+E(39,50)+E(61,50)+'<circle cx="31" cy="58" r="3.4" fill="'+PK+'" opacity=".7"/><circle cx="69" cy="58" r="3.4" fill="'+PK+'" opacity=".7"/>'},
+car:function(c){return '<path d="M30 50q4-20 20-20h6q14 0 18 20z" fill="#fff" '+o+'/><rect x="14" y="48" width="72" height="24" rx="12" fill="'+c+'" '+o+'/><circle cx="32" cy="74" r="9" fill="'+N+'"/><circle cx="32" cy="74" r="3.5" fill="#fff"/><circle cx="68" cy="74" r="9" fill="'+N+'"/><circle cx="68" cy="74" r="3.5" fill="#fff"/>'+F(50,56,8)},
+track:function(c){return '<ellipse cx="50" cy="56" rx="33" ry="21" fill="none" stroke="#B9C6D4" stroke-width="14"/><ellipse cx="50" cy="56" rx="33" ry="21" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6"/><rect x="38" y="27" width="22" height="13" rx="5" fill="'+c+'" '+o+'/><circle cx="43" cy="41" r="3" fill="'+N+'"/><circle cx="55" cy="41" r="3" fill="'+N+'"/><path d="M80 12v18" '+o+'/><path d="M80 12h12v9H80z" fill="#fff" '+o+'/>'},
+robot:function(c){return '<path d="M50 24v-8" '+o+'/><circle cx="50" cy="13" r="4" fill="'+RD+'" '+o+'/><rect x="28" y="24" width="44" height="32" rx="9" fill="'+c+'" '+o+'/><rect x="34" y="60" width="32" height="26" rx="7" fill="#fff" '+o+'/><path d="M34 68h-9M66 68h9" '+o+'/><circle cx="50" cy="73" r="4.5" fill="'+YL+'" '+o+'/>'+F(50,37,9)},
+dice:function(c){var d='<rect x="22" y="22" width="56" height="56" rx="13" fill="#fff" '+o+'/>';[[36,36],[64,36],[36,64],[64,64]].forEach(function(p){d+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+N+'"/>'});return d+'<circle cx="50" cy="50" r="5.5" fill="'+c+'"/>'},
+blocks:function(c){return '<rect x="18" y="52" width="30" height="30" rx="5" fill="'+c+'" '+o+'/><rect x="52" y="52" width="30" height="30" rx="5" fill="'+BL+'" '+o+'/><rect x="35" y="20" width="30" height="30" rx="5" fill="'+YL+'" '+o+'/>'+E(44,33)+E(56,33)+'<path d="M46 39q4 4 8 0" fill="none" '+o+'/>'},
+fish:function(c){return '<path d="M66 52l20-15q-5 15 0 30z" fill="'+c+'" '+o+'/><ellipse cx="44" cy="52" rx="27" ry="19" fill="'+c+'" '+o+'/><path d="M38 34q9-10 18 0" fill="'+c+'" '+o+'/>'+E(31,48)+'<path d="M25 57q4 3 8 0" fill="none" '+o+'/><circle cx="26" cy="54" r="3" fill="'+PK+'" opacity=".7"/><circle cx="12" cy="32" r="3" fill="none" '+o+'/><circle cx="19" cy="20" r="4.5" fill="none" '+o+'/>'},
+bowl:function(c){return '<circle cx="50" cy="58" r="30" fill="#DCE8F3" '+o+'/><path d="M22 50q14-8 28 0t28 0" fill="none" '+o+'/><ellipse cx="50" cy="29" rx="18" ry="5" fill="#fff" '+o+'/><path d="M60 66l10-8v16z" fill="'+c+'" '+o+'/><ellipse cx="50" cy="66" rx="12" ry="8.5" fill="'+c+'" '+o+'/>'+E(44,64)},
+lantern:function(c){return '<path d="M50 6v12" '+o+'/><rect x="38" y="18" width="24" height="8" rx="3" fill="'+N+'"/><ellipse cx="50" cy="52" rx="24" ry="27" fill="'+c+'" '+o+'/><path d="M50 27v50M38 31q-8 21 0 42M62 31q8 21 0 42" '+soft+'/><rect x="38" y="78" width="24" height="8" rx="3" fill="'+N+'"/><path d="M50 86v8" '+o+'/>'},
+sparkle:function(c){return '<path d="M54 10q4 21 25 25q-21 4-25 25q-4-21-25-25q21-4 25-25z" fill="'+YL+'" '+o+'/><path d="M26 58q2 11 13 13q-11 2-13 13q-2-11-13-13q11-2 13-13z" fill="'+c+'" '+o+'/><path d="M78 62q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10z" fill="#fff" '+o+'/>'},
+camera:function(c){return '<rect x="38" y="24" width="24" height="12" rx="4" fill="'+c+'" '+o+'/><rect x="16" y="34" width="68" height="44" rx="10" fill="'+c+'" '+o+'/><circle cx="50" cy="56" r="15" fill="#fff" '+o+'/><circle cx="50" cy="56" r="7" fill="'+N+'"/><circle cx="47" cy="53" r="2" fill="#fff"/><circle cx="73" cy="44" r="3.2" fill="'+YL+'" '+o+'/>'},
+ticket:function(c){return '<path d="M16 38a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v6a6 6 0 0 0 0 12v6a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6v-6a6 6 0 0 0 0-12z" fill="'+c+'" '+o+'/><path d="M62 35v30" stroke="'+N+'" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M40 40q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10z" fill="#fff" '+o+'/>'},
+pen:function(c){return '<g transform="rotate(40 50 50)"><rect x="42" y="8" width="16" height="10" rx="3" fill="'+PK+'" '+o+'/><rect x="42" y="18" width="16" height="50" fill="'+c+'" '+o+'/><path d="M42 68h16l-8 18z" fill="'+TN+'" '+o+'/><path d="M47 80l3 6l3-6z" fill="'+N+'"/></g>'},
+notebook:function(c){return '<rect x="26" y="18" width="50" height="64" rx="6" fill="'+c+'" '+o+'/><rect x="36" y="30" width="30" height="14" rx="3" fill="#fff" '+o+'/><path d="M38 58h26M38 68h18" '+soft+'/><path d="M21 28h9M21 40h9M21 52h9M21 64h9M21 74h9" '+o+'/>'},
+letter:function(c){return '<rect x="16" y="28" width="68" height="46" rx="6" fill="#fff" '+o+'/><path d="M18 32l32 22l32-22" fill="none" '+o+'/>'+H(50,62,c)},
+pencils:function(c){var d='';[[28,RD],[45,YL],[62,c]].forEach(function(p){d+='<rect x="'+p[0]+'" y="18" width="11" height="48" rx="2" fill="'+p[1]+'" '+o+'/><path d="M'+p[0]+' 66h11l-5.5 14z" fill="'+TN+'" '+o+'/>'});return d},
+tape:function(c){return '<path d="M62 68h26v14H70z" fill="'+c+'" '+o+'/><circle cx="46" cy="48" r="28" fill="'+c+'" '+o+'/><circle cx="46" cy="48" r="11" fill="#FBF6EC" '+o+'/><circle cx="30" cy="34" r="2.4" fill="#fff"/><circle cx="62" cy="34" r="2.4" fill="#fff"/><circle cx="30" cy="62" r="2.4" fill="#fff"/><circle cx="46" cy="27" r="2.4" fill="#fff"/><circle cx="67" cy="50" r="2.4" fill="#fff"/><circle cx="25" cy="48" r="2.4" fill="#fff"/>'},
+lift:function(c){return '<rect x="26" y="28" width="48" height="58" rx="6" fill="'+c+'" '+o+'/><path d="M50 32v50" '+o+'/><path d="M41 18l9-9l9 9" fill="none" '+o+'/>'+E(40,56)+E(60,56)},
+bottle:function(c){return '<rect x="40" y="12" width="20" height="9" rx="3" fill="'+N+'"/><rect x="45" y="21" width="10" height="13" fill="#fff" '+o+'/><rect x="32" y="34" width="36" height="52" rx="10" fill="'+c+'" '+o+'/><rect x="38" y="48" width="24" height="24" rx="5" fill="#fff" '+o+'/><path d="M50 66c-6-4-7-8-4-10c2-1 4 0 4 2c0-2 2-3 4-2c3 2 2 6-4 10z" fill="'+RD+'"/>'},
+pot:function(c){return '<path d="M38 20q-4 6 0 11M51 18q-4 6 0 11M64 20q-4 6 0 11" fill="none" '+o+'/><rect x="22" y="46" width="56" height="34" rx="10" fill="'+c+'" '+o+'/><path d="M18 46h64" '+o+'/><circle cx="50" cy="40" r="4" fill="'+N+'"/><path d="M22 56h-9M78 56h9" '+o+'/>'+F(50,60,9)},
+suitcase:function(c){return '<path d="M40 30v-8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8" fill="none" '+o+'/><rect x="22" y="30" width="56" height="48" rx="9" fill="'+c+'" '+o+'/><path d="M38 31v46M62 31v46" '+soft+'/><circle cx="34" cy="84" r="4.5" fill="'+N+'"/><circle cx="66" cy="84" r="4.5" fill="'+N+'"/>'+F(50,50,7)},
+hammer:function(c){return '<g transform="rotate(-35 50 50)"><rect x="46" y="34" width="9" height="54" rx="4" fill="'+WD+'" '+o+'/><rect x="28" y="16" width="44" height="20" rx="5" fill="'+c+'" '+o+'/></g>'},
+mug:function(c){return '<path d="M38 12q-4 6 0 12M52 10q-4 6 0 12" fill="none" '+o+'/><path d="M66 46h8a9 9 0 0 1 0 18h-8" fill="none" '+o+'/><rect x="24" y="34" width="44" height="46" rx="9" fill="'+c+'" '+o+'/>'+F(46,54,8)},
+gift:function(c){return '<rect x="24" y="46" width="52" height="38" rx="5" fill="'+c+'" '+o+'/><rect x="18" y="34" width="64" height="14" rx="4" fill="'+c+'" '+o+'/><rect x="45" y="34" width="10" height="50" fill="'+RD+'" '+o+'/><path d="M50 34c-6-14-22-10-14-2c4 3 10 2 14 2zM50 34c6-14 22-10 14-2c-4 3-10 2-14 2z" fill="'+RD+'" '+o+'/>'},
+tower:function(c){var d='<rect x="30" y="10" width="40" height="78" rx="5" fill="'+c+'" '+o+'/>';[18,31,44,57].forEach(function(y){d+='<rect x="37" y="'+y+'" width="10" height="8" rx="2" fill="#fff"/><rect x="53" y="'+y+'" width="10" height="8" rx="2" fill="#fff"/>'});return d+'<rect x="44" y="72" width="12" height="16" rx="4" fill="'+N+'"/><path d="M14 88h72" '+o+'/>'},
+book:function(c){return '<path d="M50 30q-16-10-32-2v44q16-8 32 2z" fill="#fff" '+o+'/><path d="M50 30q16-10 32-2v44q-16-8-32 2z" fill="'+c+'" '+o+'/><path d="M26 40q8-3 16 0M26 50q8-3 16 0M26 60q8-3 16 0" '+soft+'/>'},
+shelf:function(c){var d='<rect x="18" y="14" width="64" height="72" rx="5" fill="'+TN+'" '+o+'/><path d="M18 50h64" '+o+'/>';[[25,RD,26],[35,c,22],[45,YL,26],[58,BL,24],[68,GR,26]].forEach(function(b){d+='<rect x="'+b[0]+'" y="'+(48-b[2])+'" width="9" height="'+b[2]+'" rx="2" fill="'+b[1]+'" '+o+'/>'});[[25,BL,26],[35,YL,24],[48,c,26],[58,RD,22],[68,PK,26]].forEach(function(b){d+='<rect x="'+b[0]+'" y="'+(84-b[2])+'" width="9" height="'+b[2]+'" rx="2" fill="'+b[1]+'" '+o+'/>'});return d},
+gem:function(c){return '<path d="M32 26h36l14 16l-32 40l-32-40z" fill="'+c+'" '+o+'/><path d="M18 42h64M32 26l10 16l8-16l8 16l10-16M42 42l8 40l8-40" '+soft+'/><path d="M84 14q1.5 6 7 7q-5.5 1.5-7 7q-1.5-5.5-7-7q5.5-1 7-7z" fill="'+YL+'" '+o+'/>'},
+sofa:function(c){return '<rect x="24" y="30" width="52" height="30" rx="10" fill="'+c+'" '+o+'/><rect x="14" y="46" width="16" height="30" rx="7" fill="'+c+'" '+o+'/><rect x="70" y="46" width="16" height="30" rx="7" fill="'+c+'" '+o+'/><rect x="27" y="56" width="46" height="18" rx="6" fill="#fff" '+o+'/><path d="M28 76v8M72 76v8" '+o+'/>'},
+cupto:function(c){return '<rect x="28" y="20" width="44" height="10" rx="4" fill="#fff" '+o+'/><path d="M32 30h36l-5 56H37z" fill="'+c+'" '+o+'/><path d="M33.5 46h33l-2 22h-29z" fill="#fff" '+o+'/><path d="M50 63c-5-3.5-6-7-3.5-9c1.8-1 3.5 0 3.5 1.800c0-1.8 1.8-2.8 3.5-1.800c2.5 2 1.5 5.5-3.5 9z" fill="'+RD+'"/>'},
+clock:function(c){return '<path d="M50 4v10" '+o+'/><path d="M36 28l14-14l14 14z" fill="'+c+'" '+o+'/><rect x="32" y="28" width="36" height="60" rx="4" fill="#fff" '+o+'/><circle cx="50" cy="47" r="12" fill="'+c+'" '+o+'/><path d="M50 40v7l5 3" fill="none" '+o+'/><rect x="44" y="70" width="12" height="18" rx="5" fill="'+N+'"/><path d="M16 88h68" '+o+'/>'},
+lion:function(c){return '<circle cx="50" cy="52" r="35" fill="'+WD+'" '+o+'/><circle cx="50" cy="54" r="23" fill="'+TN+'" '+o+'/><path d="M46 58h8l-4 5z" fill="'+N+'"/>'+E(40,50)+E(60,50)+'<path d="M43 66q3.5 4 7 0q3.5 4 7 0" fill="none" '+o+'/><circle cx="33" cy="58" r="3.2" fill="'+PK+'" opacity=".7"/><circle cx="67" cy="58" r="3.2" fill="'+PK+'" opacity=".7"/>'},
+bun:function(c){return '<ellipse cx="50" cy="56" rx="34" ry="24" fill="#E0A766" '+o+'/><path d="M42 37l2 4M50 35v5M58 37l-2 4" '+o+'/>'+F(50,56,10)},
+cake:function(c){return '<rect x="22" y="48" width="56" height="30" rx="6" fill="'+TN+'" '+o+'/><path d="M22 54q7 8 14 0t14 0t14 0t14 0v-6a6 6 0 0 0-6-6H28a6 6 0 0 0-6 6z" fill="#fff" '+o+'/><circle cx="50" cy="32" r="9" fill="'+c+'" '+o+'/><path d="M50 23q2-5 6-5" fill="none" '+o+'/><path d="M14 84h72" '+o+'/>'},
+jacket:function(c){return '<rect x="12" y="32" width="18" height="44" rx="9" fill="'+c+'" '+o+'/><rect x="70" y="32" width="18" height="44" rx="9" fill="'+c+'" '+o+'/><rect x="28" y="24" width="44" height="60" rx="12" fill="'+c+'" '+o+'/><path d="M50 30v54" '+o+'/><path d="M29 44h42M29 58h42M29 72h42" '+soft+'/><path d="M40 24q10 11 20 0" fill="#fff" '+o+'/>'},
+flame:function(c){return '<path d="M50 10c4 16 24 26 24 48a24 24 0 0 1-48 0c0-10 6-16 10-22c2 8 6 10 8 10c-2-12 2-26 6-36z" fill="'+c+'" '+o+'/>'+F(50,62,8)},
+mitten:function(c){return '<ellipse cx="27" cy="52" rx="9" ry="13" fill="'+c+'" '+o+' transform="rotate(-20 27 52)"/><path d="M34 70V40a16 16 0 0 1 32 0v30z" fill="'+c+'" '+o+'/><rect x="30" y="68" width="40" height="16" rx="6" fill="#fff" '+o+'/><path d="M50 36v20M41 41l18 10M59 41L41 51" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>'},
+beanie:function(c){return '<circle cx="50" cy="22" r="10" fill="#fff" '+o+'/><path d="M22 64a28 28 0 0 1 56 0z" fill="'+c+'" '+o+'/><rect x="16" y="62" width="68" height="18" rx="9" fill="#fff" '+o+'/><path d="M30 66v10M42 66v10M54 66v10M66 66v10" '+soft+'/>'},
+tee:function(c){return '<path d="M36 22l-22 14l9 14l9-6v40h36V44l9 6l9-14l-22-14q-14 10-28 0z" fill="'+c+'" '+o+'/>'+H(50,58,"#fff")},
+tag:function(c){return '<path d="M14 50l24-24h42a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H38z" fill="'+c+'" '+o+'/><circle cx="35" cy="50" r="5" fill="#FBF6EC" '+o+'/><text x="62" y="60" text-anchor="middle" font-family="Mali,sans-serif" font-weight="700" font-size="27" fill="#fff">%</text>'},
+house:function(c){return '<path d="M24 46v38h52V46L50 24z" fill="'+c+'" '+o+'/><path d="M14 50l36-30l36 30" fill="none" '+o+'/><rect x="43" y="62" width="14" height="22" rx="5" fill="#fff" '+o+'/><circle cx="50" cy="46" r="5" fill="#fff" '+o+'/>'},
+pillow:function(c){return '<rect x="16" y="34" width="68" height="44" rx="17" fill="'+c+'" '+o+'/><path d="M70 12h10l-10 10h10" fill="none" '+o+'/>'+F(50,53,9)},
+snack:function(c){return '<path d="M30 22l5 5l5-5l5 5l5-5l5 5l5-5l5 5l5-5v62l-5-5l-5 5l-5-5l-5 5l-5-5l-5 5l-5-5l-5 5z" fill="'+c+'" '+o+'/><circle cx="50" cy="52" r="14" fill="#fff" '+o+'/><path d="M50 42q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10z" fill="'+YL+'"/>'},
+crane:function(c){return '<path d="M48 56L18 26l8 34z" fill="'+c+'" '+o+'/><path d="M48 56l34-32l-10 36z" fill="#fff" '+o+'/><path d="M26 60l22-4l24 4l-24 24z" fill="'+c+'" '+o+'/><path d="M72 60l16-2l-10 8" fill="'+c+'" '+o+'/><path d="M26 60L12 72" '+o+'/>'},
+postcard:function(c){return '<rect x="14" y="28" width="72" height="48" rx="5" fill="#fff" '+o+'/><rect x="64" y="34" width="16" height="18" rx="2" fill="'+c+'" '+o+'/><path d="M20 68l12-18l8 10l6-6l10 14z" fill="'+BL+'" '+o+'/><path d="M62 60h18M62 68h12" '+soft+'/>'},
+fan:function(c){return '<path d="M50 84L14 48a51 51 0 0 1 72 0z" fill="'+c+'" '+o+'/><path d="M50 84L31 36M50 84V30M50 84l19-48" '+soft+'/><circle cx="50" cy="82" r="4.5" fill="'+N+'"/><circle cx="36" cy="50" r="4" fill="#fff"/><circle cx="62" cy="46" r="4" fill="#fff"/>'},
+brush:function(c){return '<path d="M50 4v8" '+o+'/><rect x="45" y="12" width="10" height="44" rx="3" fill="'+c+'" '+o+'/><rect x="43" y="54" width="14" height="9" rx="2" fill="#fff" '+o+'/><path d="M43 63q0 16 7 28q7-12 7-28z" fill="'+N+'" '+o+'/><path d="M68 74q9-3 12 6" fill="none" '+o+'/>'},
+theater:function(c){return '<path d="M10 44q40-34 80 0l-8 6H18z" fill="'+c+'" '+o+'/><rect x="20" y="50" width="60" height="34" fill="#fff" '+o+'/><path d="M35 52v30M50 52v30M65 52v30" stroke="'+RD+'" stroke-width="3.2" stroke-linecap="round"/><path d="M12 84h76" '+o+'/><circle cx="42.5" cy="61" r="3.5" fill="'+YL+'"/><circle cx="57.5" cy="61" r="3.5" fill="'+YL+'"/>'},
+curtain:function(c){var d='',cs=[N,"#D9772B","#2E7D5B"];for(var i=0;i<9;i++)d+='<rect x="'+(14+i*8)+'" y="24" width="8" height="54" fill="'+cs[i%3]+'"/>';return d+'<rect x="14" y="24" width="72" height="54" rx="3" fill="none" '+o+'/><path d="M8 22h84" '+o+'/><path d="M14 78q9 7 18 0t18 0t18 0t18 0" fill="none" '+o+'/>'},
+dango:function(c){return '<path d="M50 8v86" '+o+'/><circle cx="50" cy="26" r="14" fill="'+PK+'" '+o+'/><circle cx="50" cy="52" r="14" fill="#fff" '+o+'/><circle cx="50" cy="78" r="14" fill="'+GR+'" '+o+'/>'+E(45,50)+E(55,50)+'<path d="M47 55q3 3 6 0" fill="none" '+o+'/>'}
+};
+var BG=["#FBE3D6","#DCE8F3","#E3F1E7","#FBEFC9","#F9DDE3","#EAE3F5"];
+function svg(m,c){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+M[m](c)+'</svg>'}
+
+M.psign=function(c){return '<path d="M50 62v26M36 88h28" '+o+'/><rect x="26" y="14" width="48" height="48" rx="11" fill="'+c+'" '+o+'/><text x="50" y="50" text-anchor="middle" font-family="Mali,sans-serif" font-weight="700" font-size="34" fill="#fff">P</text>'};
+M.plate=function(c){return '<ellipse cx="50" cy="64" rx="38" ry="17" fill="#fff" '+o+'/><path d="M24 60q26-36 52 0q-26 13-52 0z" fill="'+c+'" '+o+'/><path d="M38 50q5-6 9 0t9 0t7 1" fill="none" stroke="'+RD+'" stroke-width="4" stroke-linecap="round"/>'};
+M.boot=function(c){return '<path d="M36 18h24v38q26 4 26 20v6H34z" fill="'+c+'" '+o+'/><rect x="30" y="80" width="60" height="9" rx="4.5" fill="'+N+'"/><rect x="31" y="12" width="34" height="13" rx="6.5" fill="#fff" '+o+'/><path d="M37 38h22M37 50h22" '+soft+'/><circle cx="16" cy="30" r="3" fill="#fff" '+o+'/><circle cx="20" cy="56" r="2.4" fill="#fff" '+o+'/><circle cx="84" cy="34" r="3" fill="#fff" '+o+'/>'};
+M.hat=function(c){return '<path d="M52 8q12 30 20 58H28q8-26 24-58z" fill="'+c+'" '+o+'/><ellipse cx="50" cy="70" rx="38" ry="11" fill="'+c+'" '+o+'/><path d="M32 62q18 9 36 0" fill="none" stroke="'+YL+'" stroke-width="5" stroke-linecap="round"/><path d="M82 16q2 7 9 9q-7 2-9 9q-2-7-9-9q7-2 9-9z" fill="'+YL+'" '+o+'/>'};
+M.capsule=function(c){return '<circle cx="50" cy="52" r="31" fill="#fff" '+o+'/><path d="M19 52a31 31 0 0 1 62 0z" fill="'+c+'" '+o+'/><path d="M19 52h62" '+o+'/>'+F(50,63,8)};
+M.snitch=function(c){var w='<path d="M38 50q-22-24-33-9q13 1 15 10q-11-2-12 6q15 6 30-3z" fill="#fff" '+o+'/>';return w+'<g transform="translate(100 0) scale(-1 1)">'+w+'</g><circle cx="50" cy="52" r="15" fill="'+c+'" '+o+'/><path d="M40 47q10 8 20 0" '+soft+'/>'};
+M.tree=function(c){return '<rect x="44" y="78" width="12" height="13" fill="'+WD+'" '+o+'/><path d="M50 16l18 23h-9l15 20h-10l14 20H22l14-20H26l15-20h-9z" fill="'+c+'" '+o+'/><path d="M50 4q2 7 9 9q-7 2-9 9q-2-7-9-9q7-2 9-9z" fill="'+YL+'" '+o+'/><circle cx="44" cy="46" r="3.5" fill="'+RD+'"/><circle cx="58" cy="60" r="3.5" fill="'+YL+'"/><circle cx="40" cy="68" r="3.5" fill="#fff"/><circle cx="60" cy="72" r="3.5" fill="'+RD+'"/>'};
+var GRN="#5FA777";
+function gm(q,pid){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)+(pid?"&query_place_id="+pid:"")}
+function dir(o1,d,pid){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o1)+"&destination="+encodeURIComponent(d)+(pid?"&destination_place_id="+pid:"")+"&travelmode=driving"}
+var S=[
+ {t:"10:30",kind:"drive",n:"ขับจากที่พัก → ที่จอด 1",sub:"Times Marronnier Gate Ginza 2",leg:"ขับราว 30–40 นาที",stay:"ถึงราว 11:10",
+  g:[["car",RD,"ขับ 30–40 นาที"],["psign",BL,"รับรถสูง 2.2 ม."],["clock",YL,"เข้าออก 08:00–21:30"]],
+  hl:"ที่จอดติดกับ Loft, HANDS และ Itoya เดินไม่เกิน 3 นาทีทุกร้าน",
+  dol:["จอดถึงราว 13:30 · 310 เยนต่อ 30 นาที วันธรรมดาเหมาสูงสุดราว 1,900–2,100 เยน","มี 37 ช่อง ถ้าเต็มไป Times Yurakucho Marion (รับรถสูง 2.1 ม.) เดินเพิ่มราว 5 นาที","อย่าเข้า Times Ginza NOVO เพราะจำกัดความสูง 1.5 ม."],dolh:"ข้อควรรู้",
+  nav:dir("Hilton Tokyo Bay","Times Marronnier Gate Ginza 2","ChIJjYNqcQaLGGARyaN4iOuOI04")},
+ {t:"11:20",kind:"walk",n:"Ginza Itoya",sub:"ร้านเครื่องเขียน 12 ชั้น",leg:"เดิน 3 นาที",stay:"อยู่ 30 นาที",
+  g:[["pen",YL,"ปากกาญี่ปุ่น"],["notebook",RD,"สมุด แพลนเนอร์"],["tape",PK,"เทปลาย สติกเกอร์"]],
+  hl:"แต่ละชั้นคนละหมวด ตั้งแต่ปากกา สมุด ไปจนถึงกระดาษญี่ปุ่นและงานฝีมือ",
+  buy:["ปากกาญี่ปุ่น ลองเขียนได้ทุกด้าม","สมุดและแพลนเนอร์ปี 2027","การ์ดและกระดาษญี่ปุ่น","เทปลายกับสติกเกอร์ให้ลูก"],
+  dol:["ขึ้นลิฟต์ไปชั้นบนสุด แล้วเดินลงทีละชั้น","เวลาน้อย เลือกดู 3–4 ชั้นที่สนใจ"],
+  q:"Ginza Itoya",pid:"ChIJKQAKAOSLGGARwGhpOXWgfYo"},
+ {t:"11:50",kind:"walk",n:"Ginza Loft",sub:"ของใช้ไลฟ์สไตล์ 5 ชั้น",leg:"เดิน 2 นาที",stay:"อยู่ 30 นาที",
+  g:[["bottle",PK,"เครื่องสำอาง สกินแคร์"],["gift",YL,"ของคริสต์มาส ของฝาก"],["tag",RD,"ทำ tax-free ได้"]],
+  hl:"ร้านของใช้ เครื่องเขียน และเครื่องสำอางที่คนญี่ปุ่นนิยม",
+  buy:["เครื่องสำอางและสกินแคร์ญี่ปุ่น เช่น กันแดด มาสก์หน้า","เครื่องเขียนลายน่ารัก","ของใช้ลายตัวการ์ตูน","ของคริสต์มาสและปีใหม่","ขนมของฝาก"],
+  dol:["ซื้อครบ 5,000 เยน ทำ tax-free ที่เคาน์เตอร์ในร้าน ใช้พาสปอร์ต"],
+  q:"Ginza Loft",pid:"ChIJqdKZXOSLGGARTJzuDTGhPjI"},
+ {t:"12:20",kind:"walk",n:"HANDS Ginza",sub:"ตึก Marronnier Gate ชั้น 5–9",leg:"เดิน 2 นาที",stay:"อยู่ 20 นาที",
+  g:[["flame",OR,"แผ่นแปะร้อน"],["suitcase",BL,"ของเดินทาง"],["pot",RD,"เครื่องครัวญี่ปุ่น"]],
+  hl:"ของใช้ในบ้านครบทุกหมวด ของแนวเดียวกับ Loft แต่เน้นของใช้งานมากกว่า",
+  buy:["แผ่นแปะร้อนและของกันหนาว ไว้ใช้ที่ฟูจิวันที่ 17–18","ของเดินทาง เช่น ขวดแบ่ง ถุงจัดกระเป๋า","เครื่องครัวญี่ปุ่น","ชุดงานประดิษฐ์ของเด็ก"],
+  dol:["เวลาน้อย เลือกดูแค่ 1–2 ชั้น"],
+  q:"HANDS Ginza",pid:"ChIJyak5_-SLGGARvezBKVRicSA"},
+ {t:"12:40",kind:"walk",n:"ข้าวกลางวัน Royal Host",sub:"Royal Host Ginza Inz",leg:"เดิน 2 นาที",stay:"อยู่ 45 นาที",
+  g:[["plate",YL,"ข้าวห่อไข่"],["mug",GR,"ดริงก์บาร์"],["cake",RD,"พาร์เฟต์ ของหวาน"]],
+  hl:"แฟมิลีเรสเตอรองต์ ไม่รับจอง เดินเข้าได้ มีเมนูเด็กและเก้าอี้เด็ก",
+  buy:["ข้าวห่อไข่ราดซอสเดมิกลาส","ซุปกราแตง","พาร์เฟต์สตรอว์เบอร์รี"],buyh:"เมนูแนะนำ",
+  dol:["คิวยาว ไป LaVASARA ชั้น 11 ตึก Marronnier Gate 1 แทน"],dolh:"ถ้าคิวยาว",
+  q:"Royal Host Ginza Inz",pid:"ChIJc3LKSp2LGGARx1JKGr6WHjw"},
+ {t:"13:30",kind:"drive",n:"ขับจากที่จอด 1 → ที่จอด 2",sub:"Marunouchi Central Parking",leg:"ขับราว 10 นาที",stay:"ถึงราว 13:55",
+  g:[["car",RD,"ขับ 10 นาที"],["psign",BL,"ใต้ตึก Marunouchi"],["lift",GR,"ลิฟต์ขึ้นตึก"]],
+  hl:"ที่จอดใต้ตึก Marunouchi Building ติดกับตึกร้านเสื้อกันหนาว และเป็นจุดดูโชว์ไฟตอนจบ",
+  dol:["เปิด 06:00–24:00 · จอดถึง 17:30 ราว 2,800 เยน","ดูป้ายความสูงที่ทางเข้า และเลี่ยงช่องที่มีป้ายเพดานต่ำ","ถ้าเข้าไม่ได้ ใช้ที่จอด Tokyo International Forum แทน"],dolh:"ข้อควรรู้",
+  nav:dir("Times Marronnier Gate Ginza 2","Marunouchi Central Parking","ChIJF0uA8vmLGGARHC7eogUPAwc")},
+ {t:"14:10",kind:"walk",n:"THE NORTH FACE Marunouchi",sub:"ตึก Shin-Marunouchi ชั้น 4",leg:"เดิน 3 นาที",stay:"อยู่ 60 นาที",
+  g:[["jacket",RD,"เสื้อขนเป็ด"],["boot",BL,"รองเท้าเดินหิมะ"],["hat",N,"มุมพ่อมด ชั้น 3"]],
+  hl:"จุดหลักของวันนี้ ซื้อของกันหนาวก่อนไปฟูจิ เปิด 11:00–21:00",
+  buy:["เสื้อขนเป็ด","รองเท้าเดินหิมะแบบกันน้ำ ดูป้าย WP หรือ 防水","ถุงมือ หมวก","ไซส์เด็ก"],
+  dol:["ลองรองเท้ากับถุงเท้าหนาที่จะใส่จริง","ทำ tax-free ใช้พาสปอร์ต","ชั้น 3 ตึกเดียวกัน: มุมถ่ายรูปห้องนั่งเล่นของงานไฟ ถ่ายเปิดแฟลชจะเห็นหิมะวิเศษ และมีร้านป๊อปอัป","ไซส์หมด มีอีกสาขาที่ห้าง Daimaru ชั้น 11"],
+  q:"THE NORTH FACE Marunouchi",pid:"ChIJ0QFzRgCLGGARObzFjIs8Og4"},
+ {t:"15:20",kind:"walk",n:"Tokyo Character Street",sub:"สถานี Tokyo ชั้น B1 ฝั่ง Yaesu",leg:"เดิน 8 นาที",stay:"อยู่ 45 นาที",
+  g:[["bear","#E0A766","ตุ๊กตา"],["car",BL,"รถเหล็ก"],["capsule",PK,"กาชาปอง"]],
+  hl:"ร้านตัวการ์ตูนเรียงกันหลายสิบร้าน เวลาของลูก เปิด 10:00–20:30",
+  buy:["ของลายเฉพาะสถานี Tokyo","รถเหล็ก","ตุ๊กตา","กาชาปอง"],
+  dol:["ให้ลูกเลือกร้านเอง ตั้งงบกันก่อนเข้า","ทางเดิน: เข้าสถานีทาง Marunouchi North แล้วเดินทะลุทางเดินฟรีไปฝั่ง Yaesu","ระหว่างทางผ่านตึก OAZO มีมุมถ่ายรูปของงานไฟอีกจุด"],
+  q:"Tokyo Character Street",pid:"ChIJGeYlX_mLGGARx_4HVNDXOxA"},
+ {t:"16:15",kind:"walk",n:"เดินดูไฟ Marunouchi",sub:"Gyoko-dori · Naka-dori · Brick Square",leg:"เดิน 8 นาที",stay:"เดินเล่น 40 นาที",
+  g:[["sparkle",PK,"ไฟถนนเปิด 16:00"],["snitch",YL,"ต้นไม้ลูกบอลทอง"],["camera",RD,"ถ่ายรูปตึกอิฐแดง"]],
+  hl:"งาน MARUNOUCHI BRIGHT HOLIDAY ธีม Harry Potter มีถึง 25 ธ.ค.",
+  dol:["Gyoko-dori หน้าสถานี: ถ่ายรูปไฟคู่กับตึกสถานีอิฐแดง","Naka-dori: ไฟต้นไม้สีทองตลอดถนน","Brick Square เดินลงใต้ราว 5 นาที: ต้นไม้ลูกบอลทอง และซุ้มร้านขนม","พกร่มและใส่เสื้อกันหนาว ช่วงนี้อยู่กลางแจ้ง"],
+  q:"Marunouchi Brick Square"},
+ {t:"17:00",kind:"walk",n:"โชว์ต้นคริสต์มาส",sub:"Marunouchi Building ชั้น 1 (Marucube)",leg:"เดิน 5 นาที",stay:"ดู 1 รอบ",
+  g:[["tree",GRN,"ต้นคริสต์มาสหลัก"],["clock",YL,"17:00 และ 17:15"],["lift",GR,"จบแล้วลงไปที่รถ"]],
+  hl:"ไฮไลต์ของงานไฟ โชว์แสงที่ต้นคริสต์มาสทุก 15 นาที รอบละราว 3 นาที เริ่ม 17:00",
+  dol:["ไปถึงก่อนเวลา 5–10 นาที จะได้ยืนด้านหน้า","ดูจบลงลิฟต์ไปที่จอดใต้ตึกได้เลย"],
+  q:"Marucube Marunouchi Building",pid:"ChIJVctr8PmLGGARW7nDkDRZ2GA"},
+ {t:"17:30",kind:"drive",n:"ขับไป IKSPIARI · มื้อเย็น",sub:"Rainforest Cafe หรือ Saizeriya ชั้น 2",leg:"ขับราว 45–60 นาที",stay:"ถึงราว 18:30",
+  g:[["car",RD,"ช่วงรถติด"],["plate",OR,"มื้อเย็น"],["lantern",RD,"ไฟคริสต์มาสในห้าง"]],
+  hl:"ห้างข้างสถานี Maihama จอดที่ห้างแล้วกินมื้อเย็น",
+  dol:["Rainforest Cafe: ร้านธีมป่า มีหุ่นสัตว์ขยับได้ เด็กชอบ","ถ้าเต็ม ไป Saizeriya ชั้นเดียวกัน","ถ้า Google Maps ขึ้นเกิน 60 นาที กินมื้อเย็นแถว Marunouchi แล้วออกหลัง 19:00"],
+  nav:dir("Marunouchi Central Parking","IKSPIARI Maihama","ChIJD_d5KxB9GGARF-0vk3_BVTo")},
+ {t:"19:40",kind:"drive",n:"ขับกลับที่พัก",sub:"เตรียมของไป Disneyland",leg:"ขับ 5 นาที",stay:"นอนก่อน 22:00",
+  g:[["car",BL,"ขับ 5 นาที"],["suitcase",PK,"จัดเป้พรุ่งนี้"],["pillow",BL,"นอนก่อน 22:00"]],
+  hl:"วันที่ 16 ไป Disneyland ต้องตื่น 06:00",
+  dol:["ชาร์จมือถือและ Power bank","เตรียมเสื้อกันหนาวและตั๋วในแอปให้พร้อม"]}
+];
+function li(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+document.getElementById("overlist").innerHTML=S.map(function(s,i){
+  return '<li><a href="#s'+i+'"><time>'+s.t+'</time><span class="n">'+esc(s.n)+'</span><span class="leg '+s.kind+'">'+(s.kind==="drive"?"🚗 ":"🚶 ")+esc(s.leg.replace("ขับราว ","").replace("ขับ ","").replace("เดิน ",""))+'</span></a></li>'}).join("");
+document.getElementById("list").innerHTML=S.map(function(s,i){
+  var h='<article class="card'+(s.kind==="drive"?" drive":"")+'" id="s'+i+'">'+
+   '<div class="chead"><div class="when">'+s.t+'<small>'+esc(s.stay)+'</small></div><div class="ctitle"><h3>'+esc(s.n)+'</h3><small>'+esc(s.sub)+'</small></div></div>'+
+   '<div class="meta"><span class="leg '+s.kind+'">'+(s.kind==="drive"?"🚗 ":"🚶 ")+esc(s.leg)+'</span></div>'+
+   '<div class="gal">'+s.g.map(function(g,k){return '<figure><div class="pic" style="background:'+BG[(k+i)%6]+'">'+svg(g[0],g[1])+'</div><figcaption>'+esc(g[2])+'</figcaption></figure>'}).join("")+'</div>'+
+   '<div class="sec hl"><b class="h">ไฮไลต์</b><p>'+esc(s.hl)+'</p></div>';
+  if(s.buy)h+='<div class="sec buy"><b class="h">'+(s.buyh||"ของน่าซื้อ")+'</b>'+li(s.buy)+'</div>';
+  if(s.dol)h+='<div class="sec do"><b class="h">'+(s.dolh||"กิจกรรม · ทิป")+'</b>'+li(s.dol)+'</div>';
+  var btn='';
+  if(s.nav)btn+='<a class="btn pick" href="'+s.nav+'" target="_blank" rel="noopener">นำทาง (ขับรถ)</a>';
+  if(s.q)btn+='<a class="btn" href="'+gm(s.q,s.pid)+'" target="_blank" rel="noopener">ดูรูปจริง · แผนที่</a>';
+  if(btn)h+='<div class="acts">'+btn+'</div>';
+  return h+'</article>';
+}).join("");
+document.getElementById("stk").innerHTML=[["car",RD],["jacket",RD],["tree",GRN],["snitch",YL]].map(function(s){return '<span>'+svg(s[0],s[1])+'</span>'}).join("");
+</script>
+</body>
+</html>
