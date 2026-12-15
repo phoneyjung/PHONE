@@ -1,5 +1,5 @@
 # STATE: ทริปโตเกียว ธ.ค. 2026
-อัปเดต: 2026-12-15 · เวอร์ชัน: v24
+อัปเดต: 2026-12-15 · เวอร์ชัน: v25
 
 ## ภาพรวม
 - Repo: github.com/phoneyjung/PHONE · Live: https://phoneyjung.github.io/PHONE/tokyo-2026/
@@ -36,6 +36,7 @@
 |---|---|---|---|
 
 ## บันทึกการเปลี่ยนแปลง (ล่าสุดอยู่บน)
+- v25 (2026-12-15): วันที่ 15 สลับที่จอดหลักเป็น Marunouchi Central Parking (ใต้จุดสุดท้ายของวัน) ตามที่เจ้าของขอ · Tokyo International Forum เป็นสำรอง
 - v24 (2026-12-15): วันที่ 15 เพิ่ม Ginza Loft 11:35 ระหว่าง Itoya กับ HANDS (เจ้าของเลือกแบบ A) · ข้าวกลางวันเลื่อนเป็น 12:35
 - v23 (2026-12-15): วันที่ 15 เปลี่ยนเป็นขับรถตามที่เจ้าของเลือก: จอดที่ Tokyo International Forum ที่เดียวแล้วเดิน (สำรอง Marunouchi Central Parking) · ขากลับขับไป IKSPIARI ถึงราว 18:30
 - v22 (2026-12-14): วันที่ 15 เปลี่ยนตามที่ครอบครัวเลือก: Ginza Itoya → HANDS Ginza → กลางวัน Royal Host → THE NORTH FACE Marunouchi → Tokyo Character Street → ไฟคริสต์มาส Marunouchi 17:00 → มื้อเย็น IKSPIARI · เดินทางด้วย JR Keiyo ลงสถานี Tokyo
