@@ -131,6 +131,9 @@ h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
 .over time{font:700 15.5px 'Mali';color:var(--navy)}
 .over span.n{font-weight:600;line-height:1.3}
 .wrap{padding-bottom:48px}
+.sec.tk{background:#FFF4D6;border:1.5px solid #F5C95B;border-radius:16px;padding:10px 12px}
+.sec.tk .h{background:#F5C95B;color:#1B3A5C}
+.sec.tk li{font-weight:600}
 </style>
 </head>
 <body>
@@ -148,13 +151,14 @@ h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
 </header>
 
 <div class="box">
-  <h3>ทำในแอปตอนเข้าสวน</h3>
+  <h3>ซื้อ · จองในแอป กี่โมง รอบไหน</h3>
   <ul>
-    <li><b>1.</b> กดสุ่มที่นั่งโชว์ Mickey's Magical Music World รอบ 17:10 (Entry Request ฟรี สุ่มได้ครั้งเดียว)</li>
-    <li><b>2.</b> ซื้อ DPA Pooh เลือกช่วง 13:30–14:30</li>
-    <li><b>3.</b> ราว 10:00 ซื้อ DPA Haunted Mansion เลือกช่วง 13:00–14:00</li>
-    <li><b>4.</b> ราว 11:00 ซื้อ DPA Big Thunder เลือกช่วง 14:30–15:30</li>
-    <li><b>5.</b> ช่วงบ่าย สั่งขาไก่งวงล่วงหน้า (Mobile Order) รับ 18:15</li>
+    <li><b>09:00</b> กดสุ่มที่นั่งโชว์ Mickey's Magical Music World · เลือกรอบ <b>17:10</b> (ฟรี สุ่มได้ครั้งเดียว)</li>
+    <li><b>09:00</b> ซื้อ DPA Pooh · เลือกรอบ <b>13:30–14:30</b></li>
+    <li><b>10:00</b> ซื้อ DPA Haunted Mansion · เลือกรอบ <b>13:00–14:00</b></li>
+    <li><b>11:00</b> ซื้อ DPA Big Thunder · เลือกรอบ <b>14:30–15:30</b></li>
+    <li><b>14:30</b> สั่งขาไก่งวง Mobile Order · เลือกเวลารับ <b>18:15–18:30</b></li>
+    <li>ถ้ารอบที่ต้องการเต็ม เลือกรอบถัดไปที่ใกล้ที่สุด แล้วขยับเครื่องข้างเคียง</li>
     <li>บัตรคิวฟรีเลิกแล้ว เครื่องอื่นต่อคิวปกติ · DPA ซื้อได้ทีละรายการ เว้น 60 นาที</li>
     <li>ถ้าเวลาไม่พอ ตัดตามลำดับ: เรือแคนู → Snow White → Pinocchio → Castle Carrousel → Harmony in Color → Haunted Mansion รอบ 2</li>
     <li>ภาพในหน้านี้เป็นภาพวาดประกอบ กด "ดูรูปจริง" เพื่อเปิดรูปถ่ายใน Google Maps</li>
@@ -251,7 +255,7 @@ var GRN="#5FA777";
 function gm(q,pid){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)+(pid?"&query_place_id="+pid:"")}
 function dir(o1,d,pid){pid=pid||'';return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o1)+"&destination="+encodeURIComponent(d)+(pid?"&destination_place_id="+pid:"")+"&travelmode=driving"}
 var S=[
- {t:"08:00",kind:"walk",ic:"🚃 ",n:"ออกจากโรงแรม",sub:"Disney Resort Line จาก Bayside Station",leg:"รถไฟราว 10 นาที",stay:"ถึงประตู 08:30",
+ {t:"08:00",kind:"walk",ic:"🚃 ",tk:["09:00 เข้าสวนแล้ว กดสุ่มที่นั่ง Music World เลือกรอบ 17:10", "09:00 ซื้อ DPA Pooh เลือกรอบ 13:30–14:30", "10:00 ซื้อ DPA Haunted Mansion เลือกรอบ 13:00–14:00", "11:00 ซื้อ DPA Big Thunder เลือกรอบ 14:30–15:30", "14:30 สั่งไก่งวง Mobile Order เลือกเวลารับ 18:15–18:30", "ถ้ารอบที่ต้องการเต็ม เลือกรอบถัดไปที่ใกล้ที่สุด"],n:"ออกจากโรงแรม",sub:"Disney Resort Line จาก Bayside Station",leg:"รถไฟราว 10 นาที",stay:"ถึงประตู 08:30",
   g:[["clock",YL,"ตื่น 07:00"],["train",RD,"Resort Line 10 นาที"],["phone",BL,"เปิดแอปสวนรอไว้"]],
   hl:"ถึงประตูราว 08:30 จะเข้าสวนได้ทันเปิด 9:00 และคิวเครื่องแรกยังสั้น",
   dol:["เข้าสวนแล้วทำ 2 อย่างในแอปทันที: สุ่มที่นั่ง Music World รอบ 17:10 และซื้อ DPA Pooh", "เตรียมเสื่อปูนั่งดูพาเหรด แผ่นรองนั่ง และแผ่นแปะร้อน", "ถ้าเข้าสวนช้ากว่า 9:20 ให้ซื้อ DPA Baymax แล้วไปเริ่มที่ Monsters, Inc."],
@@ -299,14 +303,14 @@ var S=[
   dolh:"ข้อควรรู้",
   q:"Dumbo the Flying Elephant Tokyo Disneyland",
   pid:"ChIJa0e-mBB9GGARsfxcdKnp4OA"},
- {t:"13:15",kind:"walk",n:"Haunted Mansion รอบ 1",sub:"Holiday Nightmare · Fantasyland",leg:"เดิน 2 นาที",stay:"DPA",
+ {t:"13:15",kind:"walk",tk:["ซื้อ DPA ตอน 10:00", "เลือกรอบ 13:00–14:00", "1,000 เยนต่อคน"],n:"Haunted Mansion รอบ 1",sub:"Holiday Nightmare · Fantasyland",leg:"เดิน 2 นาที",stay:"DPA รอบ 13:00",
   g:[["ghost",BL,"ผีการ์ตูน"],["tree",GRN,"ธีมคริสต์มาส"],["ticket",YL,"เข้าทาง DPA"]],
   hl:"บ้านผีสิงตกแต่งธีมคริสต์มาส มีเฉพาะช่วงนี้ มืดแต่ไม่มีอะไรพุ่งใส่",
   dol:["ไม่จำกัดส่วนสูง", "เข้าตามช่วงเวลาที่ซื้อ DPA ไว้"],
   dolh:"ข้อควรรู้",
   q:"Haunted Mansion Tokyo Disneyland",
   pid:"ChIJCTVrnhB9GGARGATO9WeW0NE"},
- {t:"13:40",kind:"walk",n:"Pooh's Hunny Hunt",sub:"Fantasyland",leg:"เดิน 4 นาที",stay:"DPA",
+ {t:"13:40",kind:"walk",tk:["ซื้อ DPA ตอนเข้าสวน 09:00", "เลือกรอบ 13:30–14:30", "1,500 เยนต่อคน"],n:"Pooh's Hunny Hunt",sub:"Fantasyland",leg:"เดิน 4 นาที",stay:"DPA รอบ 13:30",
   g:[["pot",YL,"หม้อน้ำผึ้ง"],["bear",TN,"ป่าร้อยเอเคอร์"],["ticket",RD,"เข้าทาง DPA"]],
   hl:"นั่งหม้อน้ำผึ้งวิ่งแบบไม่มีราง หมุนและเด้งเบา ๆ เหมาะกับเด็กมาก",
   dol:["ไม่จำกัดส่วนสูง", "มีช่วงมืดสั้น ๆ"],
@@ -318,7 +322,7 @@ var S=[
   dol:["ไม่จำกัดส่วนสูง", "ถ้าคิวเกิน 30 นาที ข้ามไปก่อน แล้วกลับมาตอนค่ำ"],
   dolh:"ข้อควรรู้",
   q:"Peter Pan's Flight Tokyo Disneyland"},
- {t:"14:40",kind:"walk",n:"Big Thunder Mountain",sub:"Westernland · 15:00 ของว่าง หรือเรือแคนู",leg:"เดิน 6 นาที",stay:"DPA",
+ {t:"14:40",kind:"walk",tk:["ซื้อ DPA ตอน 11:00", "เลือกรอบ 14:30–15:30", "1,500 เยนต่อคน"],n:"Big Thunder Mountain",sub:"Westernland · 15:00 ของว่าง หรือเรือแคนู",leg:"เดิน 6 นาที",stay:"DPA รอบ 14:30",
   g:[["track",RD,"รถไฟเหมือง"],["snack",YL,"ของว่าง 15:00"],["boat",GR,"เรือแคนู ถ้าคิวสั้น"]],
   hl:"รถไฟเหาะความเร็วปานกลาง ไม่ตีลังกา ไม่มีดิ่งสูง",
   dol:["สูง 102 ซม. ขึ้นไป ถามลูกก่อนเล่น", "เรือแคนูเล่นเฉพาะถ้าเปิดและคิวไม่เกิน 15 นาที", "ช่วงนี้สั่งขาไก่งวง Mobile Order รับ 18:15"],
@@ -337,7 +341,7 @@ var S=[
   dol:["ไม่จำกัดส่วนสูง ได้นั่งพักขา", "ถ้าคิว Jungle Cruise เกิน 30 นาที สลับเป็น Tiki Room ข้างกัน", "ออกเดินไปโรงละครไม่เกิน 16:50"],
   dolh:"ข้อควรรู้",
   q:"Western River Railroad Tokyo Disneyland"},
- {t:"17:10",kind:"walk",n:"Mickey's Magical Music World",sub:"Fantasyland Forest Theatre",leg:"เดิน 9 นาที",stay:"25 นาที",
+ {t:"17:10",kind:"walk",tk:["กดสุ่มที่นั่งตอนเข้าสวน 09:00 เลือกรอบ 17:10", "ฟรี สุ่มได้ครั้งเดียว", "ถ้าสุ่มไม่ได้ ซื้อ DPA ได้ 2,500 เยนต่อคน"],n:"Mickey's Magical Music World",sub:"Fantasyland Forest Theatre",leg:"เดิน 9 นาที",stay:"รอบ 17:10",
   g:[["theater",RD,"โชว์เวที"],["curtain",YL,"ร้องเต้น"],["sofa",BL,"นั่งในร่ม"]],
   hl:"โชว์ร้องเต้นในโรงละคร นั่งในร่ม อุ่น ได้พักขา",
   dol:["ถึงโรงก่อน 17:00", "ถ้าสุ่มไม่ได้ ซื้อ DPA หรือใช้ช่วงนี้เล่น Tiki Room, Pinocchio, Snow White แทน"],
@@ -349,7 +353,7 @@ var S=[
   dol:["ไม่จำกัดส่วนสูง", "ออกจาก small world ไม่เกิน 18:10 เพื่อไปรับไก่งวง"],
   dolh:"ข้อควรรู้",
   q:"Mickey's PhilharMagic Tokyo Disneyland"},
- {t:"18:15",kind:"walk",n:"มื้อเย็น ขาไก่งวง",sub:"Cowboy Cookhouse · Westernland",leg:"เดิน 6 นาที",stay:"กินที่จุดดูพาเหรด",
+ {t:"18:15",kind:"walk",tk:["สั่ง Mobile Order ราว 14:30", "เลือกเวลารับ 18:15–18:30"],n:"มื้อเย็น ขาไก่งวง",sub:"Cowboy Cookhouse · Westernland",leg:"เดิน 6 นาที",stay:"กินที่จุดดูพาเหรด",
   g:[["drum",WD,"ขาไก่งวงรมควัน"],["mug",RD,"เครื่องดื่มร้อน"],["plate",YL,"แกงกะหรี่ร้านข้าง ๆ"]],
   hl:"ขาไก่งวงรมควันชิ้นใหญ่ รับแล้วเดินไปนั่งกินตรงที่จองดูพาเหรดไฟ",
   buy:["ขาไก่งวงรมควัน", "ถ้าไม่อิ่ม แกงกะหรี่ที่ Hungry Bear อยู่ติดกัน"],
@@ -377,7 +381,7 @@ var S=[
   dol:["Snow White มืดและมีแม่มดโผล่หลายครั้ง ถามลูกก่อนเข้า", "สองเครื่องนี้ตัดได้ถ้าเวลาไม่พอ"],
   dolh:"ข้อควรรู้",
   q:"Pinocchio's Daring Journey Tokyo Disneyland"},
- {t:"20:30",kind:"walk",n:"พลุ → Haunted Mansion รอบ 2",sub:"Starbright Christmas · 20:40 เข้าแถวรอบสอง",leg:"เดิน 2 นาที",stay:"เข้าแถวก่อน 21:00",
+ {t:"20:30",kind:"walk",tk:["รอบ 2 ไม่ต้องซื้อ ต่อคิวปกติ เข้าแถว 20:40"],n:"พลุ → Haunted Mansion รอบ 2",sub:"Starbright Christmas · 20:40 เข้าแถวรอบสอง",leg:"เดิน 2 นาที",stay:"เข้าแถวก่อน 21:00",
   g:[["firework",RD,"พลุ 5 นาที"],["ghost",BL,"บ้านผีรอบสอง"],["castle",YL,"ลานโล่งแถว Dumbo"]],
   hl:"ดูพลุเพลงคริสต์มาสจากลานโล่งแถว Dumbo แล้วเดินต่อไป Haunted Mansion รอบสองได้เลย",
   dol:["พลุงดถ้าลมแรง ประกาศในแอปช่วงเย็น", "รอบสองต่อคิวปกติ เข้าแถวก่อนสวนปิด 21:00"],
@@ -394,12 +398,13 @@ var S=[
 function li(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 document.getElementById("overlist").innerHTML=S.map(function(s,i){
-  return '<li><a href="#s'+i+'"><time>'+s.t+'</time><span class="n">'+esc(s.n)+'</span><span class="leg '+s.kind+'">'+(s.ic||(s.kind==="drive"?"🚗 ":"🚶 "))+esc(s.leg.replace("ขับราว ","").replace("ขับมาถึงแล้ว","ถึงแล้ว").replace("ขับ ","").replace("เดิน ","").replace("รถไฟราว ",""))+'</span></a></li>'}).join("");
+  return '<li><a href="#s'+i+'"><time>'+s.t+'</time><span class="n">'+esc(s.n)+(s.tk&&s.t!=="08:00"?' 🎟':'')+'</span><span class="leg '+s.kind+'">'+(s.ic||(s.kind==="drive"?"🚗 ":"🚶 "))+esc(s.leg.replace("ขับราว ","").replace("ขับมาถึงแล้ว","ถึงแล้ว").replace("ขับ ","").replace("เดิน ","").replace("รถไฟราว ",""))+'</span></a></li>'}).join("");
 document.getElementById("list").innerHTML=S.map(function(s,i){
   var h='<article class="card'+(s.kind==="drive"?" drive":"")+'" id="s'+i+'">'+
    '<div class="chead"><div class="when">'+s.t+'<small>'+esc(s.stay)+'</small></div><div class="ctitle"><h3>'+esc(s.n)+'</h3><small>'+esc(s.sub)+'</small></div></div>'+
    '<div class="meta"><span class="leg '+s.kind+'">'+(s.ic||(s.kind==="drive"?"🚗 ":"🚶 "))+esc(s.leg)+'</span></div>'+
    '<div class="gal">'+s.g.map(function(g,k){return '<figure><div class="pic" style="background:'+BG[(k+i)%6]+'">'+svg(g[0],g[1])+'</div><figcaption>'+esc(g[2])+'</figcaption></figure>'}).join("")+'</div>'+
+   (s.tk?'<div class="sec tk"><b class="h">🎟 ซื้อ · จองรอบไหน</b>'+li(s.tk)+'</div>':'')+
    '<div class="sec hl"><b class="h">ไฮไลต์</b><p>'+esc(s.hl)+'</p></div>';
   if(s.buy)h+='<div class="sec buy"><b class="h">'+(s.buyh||"ของน่าซื้อ")+'</b>'+li(s.buy)+'</div>';
   if(s.dol)h+='<div class="sec do"><b class="h">'+(s.dolh||"กิจกรรม · ทิป")+'</b>'+li(s.dol)+'</div>';
