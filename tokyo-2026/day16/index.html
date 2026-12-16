@@ -141,7 +141,7 @@ h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
 <header class="top">
   <small>ทริปโตเกียว · พุธ 16 ธ.ค.</small>
   <h1>Tokyo Disneyland</h1>
-  <p>สวนเปิด 9:00–21:00 · 18 เครื่องเล่น 5 โชว์ · กลับถึงโรงแรมราว 21:45</p>
+  <p>แผนใหม่ 09:22 · Baymax ย้ายไปตอนค่ำ · กลับถึงโรงแรมราว 21:45</p>
   <div class="stk" id="stk" aria-hidden="true"></div>
   <div class="hlinks">
     <a class="hlink" href="#over">ตารางเวลา</a>
@@ -153,14 +153,14 @@ h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
 <div class="box">
   <h3>ซื้อ · จองในแอป กี่โมง รอบไหน</h3>
   <ul>
-    <li><b>09:00</b> กดสุ่มที่นั่งโชว์ Mickey's Magical Music World · เลือกรอบ <b>17:10</b> (ฟรี สุ่มได้ครั้งเดียว)</li>
-    <li><b>09:00</b> ซื้อ DPA Pooh · เลือกรอบ <b>13:30–14:30</b></li>
-    <li><b>10:00</b> ซื้อ DPA Haunted Mansion · เลือกรอบ <b>13:00–14:00</b></li>
-    <li><b>11:00</b> ซื้อ DPA Big Thunder · เลือกรอบ <b>14:30–15:30</b></li>
+    <li>✅ <b>ซื้อแล้ว</b> DPA Pooh · เข้าได้ <b>13:10–14:10</b></li>
+    <li>✅ <b>ซื้อแล้ว</b> DPA Mickey's Magical Music World · เข้าโรง <b>16:45–17:00</b></li>
+    <li><b>10:20</b> ซื้อ DPA Haunted Mansion · เลือกรอบ <b>13:00–14:00</b></li>
+    <li><b>11:20</b> ซื้อ DPA Big Thunder · เลือกรอบ <b>14:30–15:30</b></li>
+    <li><b>12:20</b> ซื้อ DPA Baymax · เลือกรอบ <b>20:00–21:00</b> (ถ้าไม่ซื้อ ตัด Baymax ออก)</li>
     <li><b>14:30</b> สั่งขาไก่งวง Mobile Order · เลือกเวลารับ <b>18:15–18:30</b></li>
     <li>ถ้ารอบที่ต้องการเต็ม เลือกรอบถัดไปที่ใกล้ที่สุด แล้วขยับเครื่องข้างเคียง</li>
-    <li>บัตรคิวฟรีเลิกแล้ว เครื่องอื่นต่อคิวปกติ · DPA ซื้อได้ทีละรายการ เว้น 60 นาที</li>
-    <li>ถ้าเวลาไม่พอ ตัดตามลำดับ: เรือแคนู → Snow White → Pinocchio → Castle Carrousel → Harmony in Color → Haunted Mansion รอบ 2</li>
+    <li>ถ้าเวลาไม่พอ ตัดตามลำดับ: Snow White → Pinocchio → Castle Carrousel → Harmony in Color → Pirates → Haunted Mansion รอบ 2</li>
     <li>ภาพในหน้านี้เป็นภาพวาดประกอบ กด "ดูรูปจริง" เพื่อเปิดรูปถ่ายใน Google Maps</li>
   </ul>
 </div>
@@ -255,20 +255,14 @@ var GRN="#5FA777";
 function gm(q,pid){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)+(pid?"&query_place_id="+pid:"")}
 function dir(o1,d,pid){pid=pid||'';return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o1)+"&destination="+encodeURIComponent(d)+(pid?"&destination_place_id="+pid:"")+"&travelmode=driving"}
 var S=[
- {t:"08:00",kind:"walk",ic:"🚃 ",tk:["09:00 เข้าสวนแล้ว กดสุ่มที่นั่ง Music World เลือกรอบ 17:10", "09:00 ซื้อ DPA Pooh เลือกรอบ 13:30–14:30", "10:00 ซื้อ DPA Haunted Mansion เลือกรอบ 13:00–14:00", "11:00 ซื้อ DPA Big Thunder เลือกรอบ 14:30–15:30", "14:30 สั่งไก่งวง Mobile Order เลือกเวลารับ 18:15–18:30", "ถ้ารอบที่ต้องการเต็ม เลือกรอบถัดไปที่ใกล้ที่สุด"],n:"ออกจากโรงแรม",sub:"Disney Resort Line จาก Bayside Station",leg:"รถไฟราว 10 นาที",stay:"ถึงประตู 08:30",
+ {t:"08:00",kind:"walk",ic:"🚃 ",tk:["✅ ซื้อแล้ว: DPA Pooh เข้าได้ 13:10–14:10", "✅ ซื้อแล้ว: DPA Music World เข้าโรง 16:45–17:00", "10:20 ซื้อ DPA Haunted Mansion เลือกรอบ 13:00–14:00", "11:20 ซื้อ DPA Big Thunder เลือกรอบ 14:30–15:30", "12:20 ซื้อ DPA Baymax เลือกรอบ 20:00–21:00", "14:30 สั่งไก่งวง Mobile Order เลือกเวลารับ 18:15–18:30", "ถ้ารอบที่ต้องการเต็ม เลือกรอบถัดไปที่ใกล้ที่สุด"],n:"ออกจากโรงแรม",sub:"Disney Resort Line จาก Bayside Station",leg:"รถไฟราว 10 นาที",stay:"ถึงประตู 08:30",
   g:[["clock",YL,"ตื่น 07:00"],["train",RD,"Resort Line 10 นาที"],["phone",BL,"เปิดแอปสวนรอไว้"]],
   hl:"ถึงประตูราว 08:30 จะเข้าสวนได้ทันเปิด 9:00 และคิวเครื่องแรกยังสั้น",
-  dol:["เข้าสวนแล้วทำ 2 อย่างในแอปทันที: สุ่มที่นั่ง Music World รอบ 17:10 และซื้อ DPA Pooh", "เตรียมเสื่อปูนั่งดูพาเหรด แผ่นรองนั่ง และแผ่นแปะร้อน", "ถ้าเข้าสวนช้ากว่า 9:20 ให้ซื้อ DPA Baymax แล้วไปเริ่มที่ Monsters, Inc."],
+  dol:["คิว Baymax ตอนเปิด 50 นาที จึงย้ายไปเล่นตอนค่ำด้วย DPA", "เตรียมเสื่อปูนั่งดูพาเหรด แผ่นรองนั่ง และแผ่นแปะร้อน"],
   dolh:"ข้อควรรู้",
   q:"Tokyo Disneyland",
   pid:"ChIJzaLT0Bl9GGARX3OJ1IrbKdo"},
- {t:"09:00",kind:"walk",n:"Baymax",sub:"The Happy Ride with Baymax · Tomorrowland",leg:"เดิน 6 นาที",stay:"ต่อคิวตอนเปิด",
-  g:[["robot",RD,"รถหมุนตามเพลง"],["sparkle",YL,"สนุกแบบหัวเราะ"],["clock",BL,"มาเป็นเครื่องแรก"]],
-  hl:"รถหมุนเหวี่ยงตามจังหวะเพลง ไม่หวาดเสียว รับคนได้น้อยต่อรอบ คิวจึงยาวเร็ว ควรเล่นเป็นเครื่องแรก",
-  dol:["สูง 81 ซม. ขึ้นไป", "อยู่กลางแจ้ง"],
-  dolh:"ข้อควรรู้",
-  q:"The Happy Ride with Baymax Tokyo Disneyland"},
- {t:"09:30",kind:"walk",n:"Monsters, Inc.",sub:"Ride & Go Seek! · Tomorrowland",leg:"เดิน 2 นาที",stay:"ต่อคิวปกติ",
+ {t:"09:25",kind:"walk",n:"Monsters, Inc.",sub:"Ride & Go Seek! · Tomorrowland",leg:"เดิน 6 นาที",stay:"ต่อคิวปกติ",
   g:[["lantern",YL,"ส่องไฟฉาย"],["capsule",GR,"หาตัวที่ซ่อนอยู่"],["house",BL,"ในร่ม อุ่น"]],
   hl:"นั่งรถส่องไฟฉายหามอนสเตอร์ที่ซ่อนอยู่ เด็กได้ลงมือเล่นเอง",
   dol:["ไม่จำกัดส่วนสูง", "ถ้าคิวเกิน 50 นาที ซื้อ DPA ได้"],
@@ -303,14 +297,14 @@ var S=[
   dolh:"ข้อควรรู้",
   q:"Dumbo the Flying Elephant Tokyo Disneyland",
   pid:"ChIJa0e-mBB9GGARsfxcdKnp4OA"},
- {t:"13:15",kind:"walk",tk:["ซื้อ DPA ตอน 10:00", "เลือกรอบ 13:00–14:00", "1,000 เยนต่อคน"],n:"Haunted Mansion รอบ 1",sub:"Holiday Nightmare · Fantasyland",leg:"เดิน 2 นาที",stay:"DPA รอบ 13:00",
+ {t:"13:15",kind:"walk",tk:["ซื้อ DPA ตอน 10:20", "เลือกรอบ 13:00–14:00", "1,000 เยนต่อคน"],n:"Haunted Mansion รอบ 1",sub:"Holiday Nightmare · Fantasyland",leg:"เดิน 2 นาที",stay:"DPA รอบ 13:00",
   g:[["ghost",BL,"ผีการ์ตูน"],["tree",GRN,"ธีมคริสต์มาส"],["ticket",YL,"เข้าทาง DPA"]],
   hl:"บ้านผีสิงตกแต่งธีมคริสต์มาส มีเฉพาะช่วงนี้ มืดแต่ไม่มีอะไรพุ่งใส่",
   dol:["ไม่จำกัดส่วนสูง", "เข้าตามช่วงเวลาที่ซื้อ DPA ไว้"],
   dolh:"ข้อควรรู้",
   q:"Haunted Mansion Tokyo Disneyland",
   pid:"ChIJCTVrnhB9GGARGATO9WeW0NE"},
- {t:"13:40",kind:"walk",tk:["ซื้อ DPA ตอนเข้าสวน 09:00", "เลือกรอบ 13:30–14:30", "1,500 เยนต่อคน"],n:"Pooh's Hunny Hunt",sub:"Fantasyland",leg:"เดิน 4 นาที",stay:"DPA รอบ 13:30",
+ {t:"13:40",kind:"walk",tk:["✅ ซื้อ DPA แล้ว", "เข้าได้ 13:10–14:10", "เปิด Display code ในแอปให้พนักงานสแกน"],n:"Pooh's Hunny Hunt",sub:"Fantasyland",leg:"เดิน 4 นาที",stay:"DPA 13:10–14:10",
   g:[["pot",YL,"หม้อน้ำผึ้ง"],["bear",TN,"ป่าร้อยเอเคอร์"],["ticket",RD,"เข้าทาง DPA"]],
   hl:"นั่งหม้อน้ำผึ้งวิ่งแบบไม่มีราง หมุนและเด้งเบา ๆ เหมาะกับเด็กมาก",
   dol:["ไม่จำกัดส่วนสูง", "มีช่วงมืดสั้น ๆ"],
@@ -322,29 +316,35 @@ var S=[
   dol:["ไม่จำกัดส่วนสูง", "ถ้าคิวเกิน 30 นาที ข้ามไปก่อน แล้วกลับมาตอนค่ำ"],
   dolh:"ข้อควรรู้",
   q:"Peter Pan's Flight Tokyo Disneyland"},
- {t:"14:40",kind:"walk",tk:["ซื้อ DPA ตอน 11:00", "เลือกรอบ 14:30–15:30", "1,500 เยนต่อคน"],n:"Big Thunder Mountain",sub:"Westernland · 15:00 ของว่าง หรือเรือแคนู",leg:"เดิน 6 นาที",stay:"DPA รอบ 14:30",
-  g:[["track",RD,"รถไฟเหมือง"],["snack",YL,"ของว่าง 15:00"],["boat",GR,"เรือแคนู ถ้าคิวสั้น"]],
+ {t:"14:30",kind:"walk",n:"Pinocchio → Snow White",sub:"Fantasyland · อยู่ติด Peter Pan",leg:"เดิน 1 นาที",stay:"2 เครื่อง",
+  g:[["fish",BL,"ปลาวาฬยักษ์"],["house",RD,"บ้านคนแคระ"],["clock",YL,"เครื่องละ 3 นาที"]],
+  hl:"รถรางสั้น ๆ สองเครื่องอยู่ติดกัน เล่นต่อจาก Peter Pan ได้เลย",
+  dol:["Snow White มืดและมีแม่มดโผล่หลายครั้ง ถามลูกก่อนเข้า", "ถ้าคิวเครื่องไหนเกิน 20 นาที ข้ามได้", "ช่วงนี้สั่งขาไก่งวง Mobile Order รับ 18:15"],
+  dolh:"ข้อควรรู้",
+  q:"Pinocchio's Daring Journey Tokyo Disneyland"},
+ {t:"15:00",kind:"walk",tk:["ซื้อ DPA ตอน 11:20", "เลือกรอบ 14:30–15:30", "1,500 เยนต่อคน"],n:"Big Thunder Mountain",sub:"Westernland",leg:"เดิน 6 นาที",stay:"DPA รอบ 14:30",
+  g:[["track",RD,"รถไฟเหมือง"],["ticket",YL,"เข้าทาง DPA"],["clock",BL,"แล้วไปจองที่พาเหรด"]],
   hl:"รถไฟเหาะความเร็วปานกลาง ไม่ตีลังกา ไม่มีดิ่งสูง",
-  dol:["สูง 102 ซม. ขึ้นไป ถามลูกก่อนเล่น", "เรือแคนูเล่นเฉพาะถ้าเปิดและคิวไม่เกิน 15 นาที", "ช่วงนี้สั่งขาไก่งวง Mobile Order รับ 18:15"],
+  dol:["สูง 102 ซม. ขึ้นไป ถามลูกก่อนเล่น", "เล่นจบเดินไปจองที่ดูพาเหรด 15:20"],
   dolh:"ข้อควรรู้",
   q:"Big Thunder Mountain Tokyo Disneyland"},
- {t:"15:30",kind:"walk",ic:"⏰ ",n:"พาเหรด Harmony in Color",sub:"นั่งริมทางหน้า The Diamond Horseshoe",leg:"จองที่ 15:10",stay:"ราว 20 นาที",
+ {t:"15:30",kind:"walk",ic:"⏰ ",n:"พาเหรด Harmony in Color",sub:"นั่งริมทางหน้า The Diamond Horseshoe",leg:"จองที่ 15:20",stay:"ราว 20 นาที",
   g:[["fan",PK,"ขบวนสีสด"],["sparkle",YL,"ตัวละครเยอะ"],["camera",BL,"ถ่ายรูปง่าย"]],
   hl:"พาเหรดกลางวันชุดประจำ สีสันสดใส ขบวนมาถึงจุดนี้ภายในไม่กี่นาทีหลังเริ่ม",
   dol:["อย่านั่งในเขตกั้นที่นั่ง DPA ให้นั่งริมทางส่วนที่เปิดฟรี", "ถ้าเวลาไม่พอ ข้ามขบวนนี้ได้ ประหยัดเวลาราว 40 นาที"],
   dolh:"ข้อควรรู้",
   q:"The Diamond Horseshoe Tokyo Disneyland",
   pid:"ChIJwSy1wxF9GGARKcJQdg-b2Xw"},
- {t:"16:00",kind:"walk",n:"Western River Railroad → Jungle Cruise",sub:"Adventureland · 16:25 ล่องเรือ",leg:"เดิน 5 นาที",stay:"2 เครื่อง",
-  g:[["train",RD,"รถไฟไอน้ำ"],["boat",GR,"ล่องเรือป่า"],["lion",YL,"สัตว์ป่า"]],
-  hl:"รถไฟไอน้ำรอบป่าและอุโมงค์ไดโนเสาร์ แล้วต่อด้วยล่องเรือผ่านป่าช่วงพลบค่ำ สองเครื่องอยู่ตึกเดียวกัน",
-  dol:["ไม่จำกัดส่วนสูง ได้นั่งพักขา", "ถ้าคิว Jungle Cruise เกิน 30 นาที สลับเป็น Tiki Room ข้างกัน", "ออกเดินไปโรงละครไม่เกิน 16:50"],
+ {t:"16:00",kind:"walk",n:"Western River Railroad",sub:"Adventureland",leg:"เดิน 5 นาที",stay:"ราว 25 นาที",
+  g:[["train",RD,"รถไฟไอน้ำ"],["tree",GRN,"วิ่งรอบป่า"],["clock",YL,"ออก 16:35"]],
+  hl:"รถไฟไอน้ำวิ่งรอบป่าและอุโมงค์ไดโนเสาร์ ได้นั่งพักขาทั้งบ้าน",
+  dol:["ไม่จำกัดส่วนสูง", "ออกเดินไปโรงละครไม่เกิน 16:35 ถ้าคิวเกิน 15 นาที ข้ามไปเล่นตอนค่ำ"],
   dolh:"ข้อควรรู้",
   q:"Western River Railroad Tokyo Disneyland"},
- {t:"17:10",kind:"walk",tk:["กดสุ่มที่นั่งตอนเข้าสวน 09:00 เลือกรอบ 17:10", "ฟรี สุ่มได้ครั้งเดียว", "ถ้าสุ่มไม่ได้ ซื้อ DPA ได้ 2,500 เยนต่อคน"],n:"Mickey's Magical Music World",sub:"Fantasyland Forest Theatre",leg:"เดิน 9 นาที",stay:"รอบ 17:10",
+ {t:"16:45",kind:"walk",tk:["✅ ซื้อ DPA แล้ว", "เข้าโรงได้ 16:45–17:00 เท่านั้น", "โชว์เริ่ม 17:10"],n:"Mickey's Magical Music World",sub:"Fantasyland Forest Theatre",leg:"เดิน 9 นาที",stay:"โชว์ 17:10",
   g:[["theater",RD,"โชว์เวที"],["curtain",YL,"ร้องเต้น"],["sofa",BL,"นั่งในร่ม"]],
   hl:"โชว์ร้องเต้นในโรงละคร นั่งในร่ม อุ่น ได้พักขา",
-  dol:["ถึงโรงก่อน 17:00", "ถ้าสุ่มไม่ได้ ซื้อ DPA หรือใช้ช่วงนี้เล่น Tiki Room, Pinocchio, Snow White แทน"],
+  dol:["ไปถึงหน้าโรง 16:45", "เปิด Display code ในแอปให้พนักงานสแกน"],
   dolh:"ข้อควรรู้",
   q:"Fantasyland Forest Theatre Tokyo Disneyland"},
  {t:"17:40",kind:"walk",n:"PhilharMagic → it's a small world",sub:"Fantasyland · 18:00 ล่องเรือ",leg:"เดิน 4 นาที",stay:"2 เครื่อง",
@@ -369,21 +369,21 @@ var S=[
   dolh:"ข้อควรรู้",
   q:"The Diamond Horseshoe Tokyo Disneyland",
   pid:"ChIJwSy1wxF9GGARKcJQdg-b2Xw"},
- {t:"19:30",kind:"walk",n:"Pirates of the Caribbean",sub:"Adventureland",leg:"เดิน 6 นาที",stay:"ราว 15 นาที",
-  g:[["boat",WD,"ล่องเรือโจรสลัด"],["gem",YL,"ขุมทรัพย์"],["house",BL,"ในร่ม อุ่น"]],
-  hl:"ล่องเรือผ่านเมืองโจรสลัด ในร่ม อุ่น คิวมักไม่ยาว",
-  dol:["ไม่จำกัดส่วนสูง", "มีดิ่งลงเตี้ย ๆ 1 ครั้งในที่มืด"],
+ {t:"19:30",kind:"walk",n:"Jungle Cruise → Pirates",sub:"Adventureland · 19:50 ล่องเรือโจรสลัด",leg:"เดิน 6 นาที",stay:"2 เครื่อง",
+  g:[["boat",GR,"ล่องเรือป่ากลางคืน"],["boat",WD,"เรือโจรสลัด"],["gem",YL,"ขุมทรัพย์"]],
+  hl:"ล่องเรือป่ารอบกลางคืนที่เปิดไฟสี แล้วต่อด้วยเรือโจรสลัดที่อยู่ใกล้กัน",
+  dol:["ไม่จำกัดส่วนสูง · Pirates มีดิ่งลงเตี้ย ๆ 1 ครั้งในที่มืด", "ถ้าคิวรวมเกิน 35 นาที เลือกเครื่องเดียว เพื่อไป Baymax ให้ทันรอบ"],
   dolh:"ข้อควรรู้",
-  q:"Pirates of the Caribbean Tokyo Disneyland"},
- {t:"20:00",kind:"walk",n:"Pinocchio → Snow White",sub:"Fantasyland · กลางคืนคิวสั้น",leg:"เดิน 8 นาที",stay:"2 เครื่อง",
-  g:[["fish",BL,"ปลาวาฬยักษ์"],["house",RD,"บ้านคนแคระ"],["clock",YL,"เครื่องละ 3 นาที"]],
-  hl:"รถรางสั้น ๆ สองเครื่องอยู่ติดกัน กลางคืนคิวสั้น",
-  dol:["Snow White มืดและมีแม่มดโผล่หลายครั้ง ถามลูกก่อนเข้า", "สองเครื่องนี้ตัดได้ถ้าเวลาไม่พอ"],
+  q:"Jungle Cruise Tokyo Disneyland"},
+ {t:"20:10",kind:"walk",tk:["ซื้อ DPA ตอน 12:20", "เลือกรอบ 20:00–21:00", "1,500 เยนต่อคน ซื้อเฉพาะคนที่จะเล่นได้", "ถ้าไม่ซื้อ ตัดเครื่องนี้ออก"],n:"Baymax",sub:"The Happy Ride with Baymax · Tomorrowland",leg:"เดิน 9 นาที",stay:"DPA รอบ 20:00",
+  g:[["robot",RD,"รถหมุนตามเพลง"],["sparkle",YL,"สนุกแบบหัวเราะ"],["ticket",BL,"เข้าทาง DPA"]],
+  hl:"รถหมุนเหวี่ยงตามจังหวะเพลง ไม่หวาดเสียว ย้ายมาเล่นตอนค่ำเพราะคิวเช้ายาว 50 นาที",
+  dol:["สูง 81 ซม. ขึ้นไป", "อยู่กลางแจ้ง ตอนค่ำหนาว", "เล่นจบดูพลุ 20:30 จากแถวนี้ได้เลย"],
   dolh:"ข้อควรรู้",
-  q:"Pinocchio's Daring Journey Tokyo Disneyland"},
- {t:"20:30",kind:"walk",tk:["รอบ 2 ไม่ต้องซื้อ ต่อคิวปกติ เข้าแถว 20:40"],n:"พลุ → Haunted Mansion รอบ 2",sub:"Starbright Christmas · 20:40 เข้าแถวรอบสอง",leg:"เดิน 2 นาที",stay:"เข้าแถวก่อน 21:00",
-  g:[["firework",RD,"พลุ 5 นาที"],["ghost",BL,"บ้านผีรอบสอง"],["castle",YL,"ลานโล่งแถว Dumbo"]],
-  hl:"ดูพลุเพลงคริสต์มาสจากลานโล่งแถว Dumbo แล้วเดินต่อไป Haunted Mansion รอบสองได้เลย",
+  q:"The Happy Ride with Baymax Tokyo Disneyland"},
+ {t:"20:30",kind:"walk",tk:["รอบ 2 ไม่ต้องซื้อ ต่อคิวปกติ เข้าแถว 20:40"],n:"พลุ → Haunted Mansion รอบ 2",sub:"Starbright Christmas · 20:40 เข้าแถวรอบสอง",leg:"เดิน 8 นาที",stay:"เข้าแถวก่อน 21:00",
+  g:[["firework",RD,"พลุ 5 นาที"],["ghost",BL,"บ้านผีรอบสอง"],["castle",YL,"เดินผ่านหน้าปราสาท"]],
+  hl:"เล่น Baymax จบดูพลุจากแถว Tomorrowland แล้วเดิน 8 นาทีไป Haunted Mansion รอบสอง",
   dol:["พลุงดถ้าลมแรง ประกาศในแอปช่วงเย็น", "รอบสองต่อคิวปกติ เข้าแถวก่อนสวนปิด 21:00"],
   dolh:"ข้อควรรู้",
   q:"Haunted Mansion Tokyo Disneyland",
