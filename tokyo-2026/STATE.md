@@ -1,5 +1,5 @@
 # STATE: ทริปโตเกียว ธ.ค. 2026
-อัปเดต: 2026-12-16 · เวอร์ชัน: v40
+อัปเดต: 2026-12-16 · เวอร์ชัน: v41
 
 ## ภาพรวม
 - Repo: github.com/phoneyjung/PHONE · Live: https://phoneyjung.github.io/PHONE/tokyo-2026/
@@ -36,6 +36,7 @@
 |---|---|---|---|
 
 ## บันทึกการเปลี่ยนแปลง (ล่าสุดอยู่บน)
+- v41 (2026-12-16): วันที่ 16 อัปเดต 14:30: เล่น Haunted Mansion และ Big Thunder แล้ว (รวม 10 เครื่อง) · ซื้อ DPA Monsters 17:10–18:10 · ลำดับใหม่: Western River 14:35, Tiki Room 15:00, Harmony 15:30, Peter Pan 16:00, Music World 16:45, Monsters 17:40, Baymax 18:00
 - v40 (2026-12-16): วันที่ 16 อัปเดต 13:28: ดูพาเหรดคริสต์มาสและเล่น Pooh แล้ว · ซื้อ DPA Baymax 17:25–18:25 · Haunted Mansion 13:35 · Peter Pan 14:00 · Big Thunder 14:30 · เพิ่ม Tiki Room 14:55 (รวม 23 ช่วง)
 - v39 (2026-12-16): วันที่ 16 อัปเดต 12:36: ซื้อ DPA Haunted Mansion 13:25–14:25 แล้ว (รวม 5 ใบ) · หลังพาเหรดไป Pooh 13:15 ก่อน แล้ว Haunted Mansion 13:40 · Peter Pan 14:05 · Big Thunder 14:40 · เล่นแล้ว 7 เครื่อง
 - v38 (2026-12-16): วันที่ 16 แผนใหม่ 11:00: มี DPA 4 ใบ (ที่นั่งพาเหรดคริสต์มาส 12:15–12:45 หน้า Cowboy Cookhouse, Pooh 13:10–14:10, Big Thunder 14:15–15:15, Music World 16:45–17:00) · Haunted Mansion ยังไม่ได้ซื้อ · หน้าแผนที่เปลี่ยนจุดดูพาเหรด A เป็นที่นั่งหน้า Cowboy Cookhouse
