@@ -1,5 +1,5 @@
 # STATE: ทริปโตเกียว ธ.ค. 2026
-อัปเดต: 2026-12-16 · เวอร์ชัน: v36
+อัปเดต: 2026-12-16 · เวอร์ชัน: v37
 
 ## ภาพรวม
 - Repo: github.com/phoneyjung/PHONE · Live: https://phoneyjung.github.io/PHONE/tokyo-2026/
@@ -36,6 +36,7 @@
 |---|---|---|---|
 
 ## บันทึกการเปลี่ยนแปลง (ล่าสุดอยู่บน)
+- v37 (2026-12-16): วันที่ 16 แผนใหม่ 10:50: เล่นแล้ว Snow White, small world, Pinocchio, Roger Rabbit, Gadget · กลางวัน 10:55 · Peter Pan ย้ายไป 14:00 · Big Thunder 14:30
 - v36 (2026-12-16): วันที่ 16 แผนใหม่ 09:25: เริ่มที่ Fantasyland (Snow White, Pinocchio, Peter Pan, ม้าหมุน, Dumbo, small world) · Toontown ย้ายไป 14:00 · Baymax 17:40 และ Monsters 18:00 ด้วย DPA หลังดูโชว์ · ไก่งวง 18:30 · PhilharMagic 20:15 · รวม 22 ช่วง
 - v35 (2026-12-16): วันที่ 16 แผนใหม่ 09:22: คิว Baymax ตอนเปิด 50 นาที ย้ายไปเล่นตอนค่ำ 20:10 ด้วย DPA · ซื้อ DPA Pooh (13:10–14:10) และ Music World (เข้าโรง 16:45–17:00) แล้ว · Pinocchio/Snow White ย้ายมา 14:30 · Big Thunder 15:00 · Jungle Cruise ย้ายไป 19:30 คู่กับ Pirates · ตัดเรือแคนู
 - v34 (2026-12-15): หน้าสรุปวันที่ 16 เพิ่มกล่อง "ซื้อ · จองรอบไหน" บอกเวลาที่ต้องกดซื้อ DPA และรอบที่ต้องเลือก ทั้งกล่องบนสุดและในการ์ดแต่ละเครื่อง
