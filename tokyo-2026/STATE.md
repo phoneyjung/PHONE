@@ -1,5 +1,5 @@
 # STATE: ทริปโตเกียว ธ.ค. 2026
-อัปเดต: 2026-12-16 · เวอร์ชัน: v38
+อัปเดต: 2026-12-16 · เวอร์ชัน: v39
 
 ## ภาพรวม
 - Repo: github.com/phoneyjung/PHONE · Live: https://phoneyjung.github.io/PHONE/tokyo-2026/
@@ -36,6 +36,7 @@
 |---|---|---|---|
 
 ## บันทึกการเปลี่ยนแปลง (ล่าสุดอยู่บน)
+- v39 (2026-12-16): วันที่ 16 อัปเดต 12:36: ซื้อ DPA Haunted Mansion 13:25–14:25 แล้ว (รวม 5 ใบ) · หลังพาเหรดไป Pooh 13:15 ก่อน แล้ว Haunted Mansion 13:40 · Peter Pan 14:05 · Big Thunder 14:40 · เล่นแล้ว 7 เครื่อง
 - v38 (2026-12-16): วันที่ 16 แผนใหม่ 11:00: มี DPA 4 ใบ (ที่นั่งพาเหรดคริสต์มาส 12:15–12:45 หน้า Cowboy Cookhouse, Pooh 13:10–14:10, Big Thunder 14:15–15:15, Music World 16:45–17:00) · Haunted Mansion ยังไม่ได้ซื้อ · หน้าแผนที่เปลี่ยนจุดดูพาเหรด A เป็นที่นั่งหน้า Cowboy Cookhouse
 - v37 (2026-12-16): วันที่ 16 แผนใหม่ 10:50: เล่นแล้ว Snow White, small world, Pinocchio, Roger Rabbit, Gadget · กลางวัน 10:55 · Peter Pan ย้ายไป 14:00 · Big Thunder 14:30
 - v36 (2026-12-16): วันที่ 16 แผนใหม่ 09:25: เริ่มที่ Fantasyland (Snow White, Pinocchio, Peter Pan, ม้าหมุน, Dumbo, small world) · Toontown ย้ายไป 14:00 · Baymax 17:40 และ Monsters 18:00 ด้วย DPA หลังดูโชว์ · ไก่งวง 18:30 · PhilharMagic 20:15 · รวม 22 ช่วง
