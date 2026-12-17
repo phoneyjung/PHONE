@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โหวตที่เที่ยววันฝน 17 ธ.ค.</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6F2F8;--card:#FFFFFF;--ink:#17324A;--mute:#5B7386;--rain:#3A86B8;--sun:#FFC83D;--pop:#F0623F;--leaf:#2C9B76;--pink:#FF8FB1;--line:#C9DDE8;--soft:#DCECF4;--disp:"Mali","Sarabun",system-ui,sans-serif;--body:"Sarabun","Noto Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background:var(--bg);background-image:radial-gradient(circle at 12px 12px,#fff 2.5px,transparent 3px);background-size:38px 38px}
+main{max-width:560px;margin:0 auto;padding:0 16px 170px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance;line-height:1.25}
+h2{font-size:1.3rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--rain)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{padding-top:18px;display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:center}
+.top small{font-weight:700;color:var(--rain)}
+.top h1{font-size:2.1rem}
+.top .mascot{width:104px;height:auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.wx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.wx span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.92rem}
+.box{background:var(--card);border:2.5px dashed var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.medal{border-radius:16px;padding:8px 6px;text-align:center;background:var(--soft)}
+.medal b{display:block;font-family:var(--disp);font-size:1.35rem;line-height:1.15}
+.medal.m1{background:#FFE3DB}.medal.m1 b{color:var(--pop)}
+.medal.m2{background:#DDEEFA}.medal.m2 b{color:var(--rain)}
+.medal.m3{background:#DBF3EA}.medal.m3 b{color:var(--leaf)}
+.medal span{font-size:.9rem;color:var(--mute)}
+.how{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.voter{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.voter svg{width:100%;max-width:74px;height:auto}
+.voter b{font-family:var(--disp);font-size:1.05rem}
+.voter i{font-style:normal;font-size:.78rem;color:var(--mute)}
+.voter[aria-pressed="true"]{border-color:var(--sun);background:#FFF6D6;box-shadow:0 0 0 3px var(--sun);transform:translateY(-3px)}
+.voter.done i{color:var(--leaf);font-weight:700}
+#vmsg{font-weight:600;color:var(--rain);min-height:1.5em}
+.sec{display:flex;flex-direction:column;gap:12px}
+.zone{font-family:var(--disp);font-weight:700;font-size:1.05rem;background:var(--ink);color:#fff;border-radius:999px;padding:4px 14px;align-self:flex-start;margin-top:6px}
+.zone small{font-family:var(--body);font-weight:400;opacity:.85}
+.opt{background:var(--card);border:2.5px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.opt.r0{border-color:var(--pop)}.opt.r1{border-color:var(--rain)}.opt.r2{border-color:var(--leaf)}
+.art{aspect-ratio:16/8;display:block;width:100%}
+.art svg{display:block;width:100%;height:100%}
+.ob{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.oh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.oh h3{font-size:1.25rem}
+.sc{flex:none;background:var(--sun);color:var(--ink);border-radius:14px;padding:2px 10px;font-family:var(--disp);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap;transform:rotate(3deg)}
+.sc small{font-family:var(--body);font-weight:400;font-size:.7rem;margin-left:2px}
+.where{color:var(--mute);font-size:.95rem}
+.hl{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:3px}
+.fit{background:var(--soft);border-left:5px solid var(--rain);border-radius:10px;padding:6px 10px;font-size:.95rem}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{border:2px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.88rem}
+.rank{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rank button{border:2.5px solid var(--line);background:var(--card);border-radius:16px;padding:8px 4px;font-family:var(--disp);font-weight:700;font-size:1.05rem;min-height:50px}
+.rank button small{display:block;font-family:var(--body);font-weight:400;font-size:.75rem;color:var(--mute)}
+.rank button[aria-pressed="true"]{color:#fff;border-color:transparent}
+.rank button[aria-pressed="true"] small{color:#fff}
+.rank button[data-r="0"][aria-pressed="true"]{background:var(--pop)}
+.rank button[data-r="1"][aria-pressed="true"]{background:var(--rain)}
+.rank button[data-r="2"][aria-pressed="true"]{background:var(--leaf)}
+.note{font-size:.85rem;color:var(--mute)}
+.res{background:var(--card);border:2.5px solid var(--line);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.big{border:0;border-radius:18px;background:var(--ink);color:#fff;font-family:var(--disp);font-weight:700;font-size:1.15rem;padding:12px;min-height:52px}
+.big:disabled{opacity:.45;cursor:not-allowed}
+.line{border:0;border-radius:18px;background:#06C755;color:#fff;font-family:var(--disp);font-weight:700;font-size:1.05rem;padding:11px;min-height:48px}
+.win{background:var(--sun);color:var(--ink);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.win small{font-weight:700}
+.win b{font-family:var(--disp);font-size:1.6rem;line-height:1.2}
+.bars{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.bars .nm{font-weight:600}
+.bars .pt{font-family:var(--disp);font-weight:700;font-variant-numeric:tabular-nums}
+.bars .tr{grid-column:1/-1;height:14px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bars .fl{display:block;height:100%;border-radius:999px;background:var(--rain)}
+.bars li.first .fl{background:var(--pop)}
+.who{width:100%;border-collapse:collapse;font-size:.95rem}
+.who th,.who td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.who th{color:var(--mute);font-weight:600}
+.plan{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.plan li{display:grid;grid-template-columns:3.6em 1fr;gap:10px}
+.plan time{font-family:var(--disp);font-weight:700;font-variant-numeric:tabular-nums;color:var(--rain)}
+.ghost{background:none;border:2px solid var(--line);border-radius:14px;padding:8px 12px;align-self:flex-start}
+.ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2.5px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.85rem}
+.slots span{border-radius:12px;background:var(--soft);padding:4px 8px;min-width:0;overflow-wrap:anywhere}
+.slots b{display:block;font-size:.72rem;color:var(--mute);font-weight:600}
+.slots i{font-style:normal}
+.bar button{border:0;border-radius:16px;background:var(--pop);color:#fff;font-family:var(--disp);font-weight:700;font-size:1.05rem;padding:10px;min-height:48px}
+.bar button:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.bar button.line{background:#06C755}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div><small>พฤหัสบดี 17 ธ.ค. · วันฝน</small><h1>วันนี้แวะไหนดี</h1><p>10 ที่ในร่ม เที่ยวได้แม้ฝนตก เลือกที่ชอบ 3 อันดับ</p></div>
+  <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14a46 40 0 0 1 46 44q-8-8-15 0q-8-8-16 0q-8-8-15 0q-8-8-15 0q-8-8-16 0q-7-8-15 0a46 40 0 0 1 46-44z" fill="#FFC83D" stroke="#17324A" stroke-width="3.5" stroke-linejoin="round"/><path d="M60 58v40a8 8 0 0 0 16 0" fill="none" stroke="#17324A" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="38" r="3.5" fill="#17324A"/><circle cx="72" cy="38" r="3.5" fill="#17324A"/><path d="M54 45q6 6 12 0" fill="none" stroke="#17324A" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="44" r="4" fill="#FF8FB1"/><circle cx="79" cy="44" r="4" fill="#FF8FB1"/><g fill="#3A86B8"><path d="M14 78q5 9 0 12q-5-3 0-12z"/><path d="M104 74q5 9 0 12q-5-3 0-12z"/><path d="M30 98q4 8 0 10q-4-2 0-10z"/></g></svg>
+  <div class="wx"><span>ฝนถึงราว 15:00</span><span>6–11°C</span><span>ออกจากโรงแรม 11:00</span></div>
+</header>
+
+<section class="box" aria-labelledby="h-rules">
+  <h2 id="h-rules">กติกา: แต่ละอันดับคะแนนไม่เท่ากัน</h2>
+  <div class="medals">
+    <div class="medal m1"><b>3 คะแนน</b><span>อันดับ 1</span></div>
+    <div class="medal m2"><b>2 คะแนน</b><span>อันดับ 2</span></div>
+    <div class="medal m3"><b>1 คะแนน</b><span>อันดับ 3</span></div>
+  </div>
+  <ol class="how"><li>กดรูปตัวเอง</li><li>กดปุ่มอันดับ 1 2 3 บนที่ที่ชอบ</li><li>กดส่งคะแนน แล้วกดปุ่มเขียวส่งเข้า LINE กลุ่ม</li></ol>
+  <p class="note">คะแนนเก็บอยู่ในมือถือของแต่ละคน ไม่ได้รวมกันเองข้ามเครื่อง คนรวมคะแนนกรอกของทุกคนในเครื่องเดียวตามที่ส่งมาใน LINE แล้วกดประกาศผล หรือจะโหวตเครื่องเดียวแล้วส่งต่อกันก็ได้</p>
+</section>
+
+<section class="sec" aria-labelledby="h-voters">
+  <h2 id="h-voters">ใครกำลังโหวต</h2>
+  <div class="vgrid"><button class="voter" id="v-kid" data-v="kid" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="16" cy="30" r="10" fill="#5B3A29"/><circle cx="64" cy="30" r="10" fill="#5B3A29"/><circle cx="40" cy="44" r="26" fill="#F6D3B3"/><path d="M14 40a26 24 0 0 1 52 0q-12-14-26-12q-14-2-26 12z" fill="#5B3A29"/><circle cx="31" cy="46" r="3" fill="#14324A"/><circle cx="49" cy="46" r="3" fill="#14324A"/><circle cx="25" cy="54" r="4" fill="#F4A6A0"/><circle cx="55" cy="54" r="4" fill="#F4A6A0"/><path d="M33 56q7 7 14 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="22" r="4" fill="#F2B705"/><circle cx="64" cy="22" r="4" fill="#F2B705"/></svg><b>ลูก</b><i>ยังไม่โหวต</i></button><button class="voter" id="v-mom" data-v="mom" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 44a28 30 0 0 1 56 0v30H12z" fill="#2B2A33"/><circle cx="40" cy="42" r="24" fill="#F3CDAA"/><path d="M16 40a24 22 0 0 1 48 0q-8-10-24-10t-24 10z" fill="#2B2A33"/><circle cx="32" cy="44" r="2.8" fill="#14324A"/><circle cx="48" cy="44" r="2.8" fill="#14324A"/><circle cx="27" cy="52" r="3.5" fill="#F4A6A0"/><circle cx="53" cy="52" r="3.5" fill="#F4A6A0"/><path d="M34 54q6 5 12 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/></svg><b>แม่</b><i>ยังไม่โหวต</i></button><button class="voter" id="v-aunt" data-v="aunt" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 46a26 28 0 0 1 52 0v12H14z" fill="#6B4A3A"/><circle cx="40" cy="42" r="24" fill="#F0C8A2"/><path d="M16 42a24 23 0 0 1 48 0q-4-12-14-12q-22 0-34 12z" fill="#6B4A3A"/><circle cx="32" cy="45" r="2.8" fill="#14324A"/><circle cx="48" cy="45" r="2.8" fill="#14324A"/><circle cx="27" cy="53" r="3.5" fill="#F4A6A0"/><circle cx="53" cy="53" r="3.5" fill="#F4A6A0"/><path d="M34 55q6 5 12 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="12" r="7" fill="#6B4A3A"/></svg><b>น้า</b><i>ยังไม่โหวต</i></button><button class="voter" id="v-dad" data-v="dad" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="25" fill="#EFC49C"/><path d="M15 40a25 24 0 0 1 50 0q-6-8-25-9q-19 1-25 9z" fill="#22252B"/><rect x="24" y="40" width="14" height="10" rx="4" fill="none" stroke="#14324A" stroke-width="2.5"/><rect x="42" y="40" width="14" height="10" rx="4" fill="none" stroke="#14324A" stroke-width="2.5"/><path d="M38 44h4" stroke="#14324A" stroke-width="2.5"/><circle cx="31" cy="45" r="2.2" fill="#14324A"/><circle cx="49" cy="45" r="2.2" fill="#14324A"/><path d="M33 58q7 6 14 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/></svg><b>พ่อ</b><i>ยังไม่โหวต</i></button></div>
+  <p id="vmsg" role="status">กดรูปตัวเองก่อน แล้วค่อยกดปุ่มอันดับ</p>
+</section>
+
+<section class="sec" aria-labelledby="h-opts">
+  <h2 id="h-opts">ตัวเลือก 10 ที่</h2>
+  <p class="note">ภาพเป็นภาพวาดประกอบ กด "ดูรูปจริง" เพื่อเปิดรูปถ่ายใน Google Maps · ตัวเลขในป้ายเหลืองคือคะแนนแนะนำสำหรับวันนี้ เต็ม 10</p>
+  <div id="opts" class="sec"></div>
+</section>
+
+<section class="res" aria-labelledby="h-res">
+  <h2 id="h-res">ผลโหวต</h2>
+  <p id="count" role="status">โหวตแล้ว 0 จาก 4 คน</p>
+  <button class="big" id="reveal" disabled>ประกาศผล</button>
+  <div id="out" hidden>
+    <div class="win"><small id="wlabel">ที่ชนะ</small><b id="wname"></b><span id="wsub"></span></div>
+    <h3 style="margin-top:14px">คะแนนรวม</h3>
+    <ol class="bars" id="bars"></ol>
+    <h3 style="margin-top:14px">ใครเลือกอะไร</h3>
+    <div style="overflow-x:auto"><table class="who"><thead><tr><th>คน</th><th>อันดับ 1</th><th>อันดับ 2</th><th>อันดับ 3</th></tr></thead><tbody id="who"></tbody></table></div>
+    <h3 style="margin-top:14px">แผนวันนี้ถ้าไปที่ชนะ</h3>
+    <ol class="plan" id="plan"></ol>
+    <p class="note" style="margin-top:8px">เวลาขับรถเป็นค่าประมาณ ฝนอาจทำให้ช้าลง 20–30 นาที · ถ้าคะแนนเท่ากัน ตัดสินด้วยจำนวนอันดับ 1 แล้วตามด้วยคะแนนแนะนำ</p>
+    <button class="line" id="shareAll" style="margin-top:12px;width:100%">ส่งผลรวมเข้า LINE</button>
+  </div>
+  <p id="smsg" class="note" role="status"></p>
+  <button class="ghost" id="reset">ล้างคะแนน เริ่มโหวตใหม่</button>
+  <div class="ask" id="ask" hidden><span>ล้างคะแนนในเครื่องนี้ใช่ไหม</span><button class="ghost" id="yes">ใช่ ล้างเลย</button><button class="ghost" id="no">ไม่ล้าง</button></div>
+</section>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <div class="slots"><span><b>อันดับ 1</b><i id="s0">ยังไม่เลือก</i></span><span><b>อันดับ 2</b><i id="s1">ยังไม่เลือก</i></span><span><b>อันดับ 3</b><i id="s2">ยังไม่เลือก</i></span></div>
+    <button id="send" disabled>ส่งคะแนน</button>
+  </div>
+</div>
+<div class="bar" id="bar2" hidden>
+  <div class="in"><button class="line" id="shareMine">ส่งผลโหวตของฉันเข้า LINE</button></div>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+var OPTS=[{"id": "H", "n": "Tokyo Sea Life Park", "m": 9, "z": "T", "where": "Kasai Rinkai · ขับจากโรงแรมราว 10 นาที", "hl": ["ตู้ปลาทูน่าว่ายวนขนาดใหญ่", "เพนกวิน และบ่อสัมผัสสัตว์ทะเล", "ใกล้ที่สุด ไม่ต้องจองบัตร"], "fit": "ในร่มเกือบทั้งหมด โซนเพนกวินอยู่กลางแจ้ง พกร่ม", "facts": ["1.5–2 ชม.", "เด็กเข้าฟรี", "เปิด 9:30–17:00"], "url": "https://www.google.com/maps/search/?api=1&query=Tokyo+Sea+Life+Park&query_place_id=ChIJ65T4s099GGARKhT05Ix6YuI", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดปลาทูน่าและเพนกวิน\"><rect width=\"320\" height=\"160\" fill=\"#BFE0F0\"/><rect y=\"118\" width=\"320\" height=\"42\" fill=\"#8CC3DE\"/><g fill=\"#2F78A8\"><path d=\"M40 60q40-30 90 0q-50 30-90 0z\"/><path d=\"M124 60l26-18v36z\"/><\/g><circle cx=\"62\" cy=\"56\" r=\"4\" fill=\"#fff\"/><g fill=\"#5C9CC4\"><path d=\"M150 100q30-22 66 0q-36 22-66 0z\"/><path d=\"M212 100l18-13v26z\"/><\/g><circle cx=\"166\" cy=\"97\" r=\"3\" fill=\"#fff\"/><g><ellipse cx=\"270\" cy=\"96\" rx=\"22\" ry=\"34\" fill=\"#14324A\"/><ellipse cx=\"270\" cy=\"102\" rx=\"13\" ry=\"24\" fill=\"#fff\"/><circle cx=\"263\" cy=\"76\" r=\"3\" fill=\"#fff\"/><circle cx=\"277\" cy=\"76\" r=\"3\" fill=\"#fff\"/><path d=\"M264 84h12l-6 8z\" fill=\"#F2B705\"/><path d=\"M256 130h10M274 130h10\" stroke=\"#F2B705\" stroke-width=\"5\" stroke-linecap=\"round\"/><\/g><g fill=\"#fff\" opacity=\".8\"><circle cx=\"150\" cy=\"40\" r=\"5\"/><circle cx=\"166\" cy=\"24\" r=\"3.5\"/><circle cx=\"26\" cy=\"100\" r=\"4\"/><\/g><\/svg>"}, {"id": "A", "n": "Music Forest", "m": 9, "z": "K", "where": "ริมทะเลสาบคาวากุจิโกะ · ขับไปเลย ถึงราว 14:35", "hl": ["กล่องดนตรีและเครื่องดนตรีเล่นเองในตึกแบบยุโรป", "โชว์วาดทรายประกอบดนตรีสด", "ได้แวะจุดพักใหญ่บนทางด่วน 2 จุด"], "fit": "เกือบทั้งหมดอยู่ในร่ม ออกมาตอนฝนหยุดพอดี", "facts": ["1–1.5 ชม.", "ผู้ใหญ่ 1,800 เยน", "เปิดวันนี้"], "url": "https://www.google.com/maps/search/?api=1&query=Kawaguchiko+Music+Forest+Museum&query_place_id=ChIJv5BWRU9eGWARdUrfJXihWsw", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดกล่องดนตรีและท่อออร์แกน\"><rect width=\"320\" height=\"160\" fill=\"#F7E3C8\"/><g fill=\"#B8792E\"><rect x=\"40\" y=\"46\" width=\"14\" height=\"84\"/><rect x=\"60\" y=\"30\" width=\"14\" height=\"100\"/><rect x=\"80\" y=\"18\" width=\"14\" height=\"112\"/><rect x=\"100\" y=\"30\" width=\"14\" height=\"100\"/><rect x=\"120\" y=\"46\" width=\"14\" height=\"84\"/><\/g><rect x=\"30\" y=\"126\" width=\"116\" height=\"16\" rx=\"4\" fill=\"#7A4A1C\"/><rect x=\"178\" y=\"78\" width=\"104\" height=\"60\" rx=\"8\" fill=\"#D9472B\"/><rect x=\"178\" y=\"66\" width=\"104\" height=\"18\" rx=\"6\" fill=\"#A83220\"/><circle cx=\"230\" cy=\"110\" r=\"18\" fill=\"#F2B705\"/><circle cx=\"230\" cy=\"110\" r=\"6\" fill=\"#A83220\"/><path d=\"M282 104h18v-10\" fill=\"none\" stroke=\"#14324A\" stroke-width=\"5\" stroke-linecap=\"round\"/><g fill=\"#14324A\"><circle cx=\"196\" cy=\"46\" r=\"6\"/><rect x=\"200\" y=\"20\" width=\"3\" height=\"27\"/><circle cx=\"246\" cy=\"36\" r=\"6\"/><rect x=\"250\" y=\"10\" width=\"3\" height=\"27\"/><path d=\"M203 20l16-5v6l-16 5z\"/><\/g><\/svg>"}, {"id": "I", "n": "LEGOLAND Discovery Center", "m": 8, "z": "T", "where": "Odaiba · ขับจากโรงแรม 20–25 นาที", "hl": ["โซนต่อตัวต่อ สนามเล่น และหนัง 4 มิติ", "เมืองโตเกียวจำลองจากตัวต่อ", "ทำมาสำหรับเด็ก 3–10 ขวบ"], "fit": "ในร่มทั้งหมด อยู่ในห้าง มีร้านอาหาร", "facts": ["2 ชม.", "ควรซื้อบัตรล่วงหน้า", "เปิด 10:00–18:00"], "url": "https://www.google.com/maps/search/?api=1&query=LEGOLAND+Discovery+Center+Tokyo&query_place_id=ChIJvUU77PaJGGARo--9HRokktc", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดตัวต่อสีสด\"><rect width=\"320\" height=\"160\" fill=\"#FFF0B8\"/><g><rect x=\"50\" y=\"96\" width=\"90\" height=\"42\" rx=\"4\" fill=\"#D9472B\"/><rect x=\"60\" y=\"86\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#D9472B\"/><rect x=\"110\" y=\"86\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#D9472B\"/><rect x=\"95\" y=\"54\" width=\"90\" height=\"42\" rx=\"4\" fill=\"#2F78A8\"/><rect x=\"105\" y=\"44\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#2F78A8\"/><rect x=\"155\" y=\"44\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#2F78A8\"/><rect x=\"140\" y=\"96\" width=\"90\" height=\"42\" rx=\"4\" fill=\"#1F8A66\"/><rect x=\"150\" y=\"86\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#1F8A66\"/><rect x=\"200\" y=\"86\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#1F8A66\"/><rect x=\"230\" y=\"96\" width=\"46\" height=\"42\" rx=\"4\" fill=\"#F2B705\"/><rect x=\"243\" y=\"86\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#F2B705\"/><rect x=\"185\" y=\"54\" width=\"46\" height=\"42\" rx=\"4\" fill=\"#F2B705\"/><rect x=\"198\" y=\"44\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#F2B705\"/><rect x=\"140\" y=\"12\" width=\"46\" height=\"42\" rx=\"4\" fill=\"#D9472B\"/><rect x=\"153\" y=\"4\" width=\"20\" height=\"10\" rx=\"3\" fill=\"#D9472B\"/><\/g><\/svg>"}, {"id": "N", "n": "Sanrio Puroland", "m": 8, "z": "W", "where": "Tama · อยู่ระหว่างทางไปฟูจิ ขับจากโรงแรมราว 1 ชม.", "hl": ["สวนสนุกในร่มของตัวการ์ตูนน่ารัก", "มีโชว์ ล่องเรือ และมุมถ่ายรูปเยอะ", "ของที่ระลึกที่หาซื้อที่อื่นยาก"], "fit": "ในร่มทั้งหมด และอยู่บนทางผ่าน ไม่ต้องย้อน", "facts": ["2–2.5 ชม.", "ควรซื้อบัตรล่วงหน้า", "เปิด 9:30–17:00"], "url": "https://www.google.com/maps/search/?api=1&query=Sanrio+Puroland&query_place_id=ChIJgdAaIkvjGGARVWgIVEarqvA", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดสายรุ้ง ปราสาท และโบว์\"><rect width=\"320\" height=\"160\" fill=\"#FFE3EE\"/><g fill=\"none\" stroke-width=\"12\" stroke-linecap=\"round\"><path d=\"M40 136a120 120 0 0 1 240 0\" stroke=\"#FF8FB1\"/><path d=\"M54 136a106 106 0 0 1 212 0\" stroke=\"#FFD25E\"/><path d=\"M68 136a92 92 0 0 1 184 0\" stroke=\"#7CD6C4\"/><path d=\"M82 136a78 78 0 0 1 156 0\" stroke=\"#9CB8FF\"/><\/g><g stroke=\"#14324A\" stroke-width=\"3\" stroke-linejoin=\"round\"><rect x=\"136\" y=\"92\" width=\"48\" height=\"46\" fill=\"#fff\"/><path d=\"M130 92l30-30l30 30z\" fill=\"#B79CFF\"/><path d=\"M152 138v-18a8 8 0 0 1 16 0v18z\" fill=\"#FF8FB1\"/><path d=\"M160 62V46\" fill=\"none\"/><path d=\"M160 46l14 5l-14 5z\" fill=\"#F2B705\"/><\/g><g stroke=\"#14324A\" stroke-width=\"3\" stroke-linejoin=\"round\" transform=\"translate(262 42)\"><path d=\"M0 0l-26-16v32zM0 0l26-16v32z\" fill=\"#FF5C8A\"/><circle r=\"8\" fill=\"#FF8FB1\"/><\/g><g fill=\"#F2B705\"><path d=\"M40 36l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z\"/><path d=\"M296 104l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z\"/><\/g><g fill=\"#fff\"><ellipse cx=\"36\" cy=\"138\" rx=\"30\" ry=\"12\"/><ellipse cx=\"284\" cy=\"138\" rx=\"30\" ry=\"12\"/><\/g><\/svg>"}, {"id": "J", "n": "Miraikan", "m": 7.5, "z": "T", "where": "Odaiba · ขับจากโรงแรม 20–25 นาที", "hl": ["ลูกโลกจอยักษ์ลอยกลางโถง", "โชว์หุ่นยนต์ และของให้ลองเล่น", "เหมาะกับคนชอบเทคโนโลยีและ gadget"], "fit": "ในร่มทั้งหมด", "facts": ["2 ชม.", "บางส่วนยากสำหรับเด็กเล็ก", "ยังไม่ได้ยืนยันเวลาเปิด"], "url": "https://www.google.com/maps/search/?api=1&query=Miraikan&query_place_id=ChIJz_149P6JGGARoImMn3NlsfY", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดลูกโลกและหุ่นยนต์\"><rect width=\"320\" height=\"160\" fill=\"#D5E4F7\"/><circle cx=\"100\" cy=\"80\" r=\"54\" fill=\"#2F78A8\"/><g fill=\"#7CC7A2\"><path d=\"M70 50q20-14 34 2q-4 16-22 14q-14-2-12-16z\"/><path d=\"M104 84q22-8 34 8q-6 22-26 18q-12-8-8-26z\"/><path d=\"M58 92q12-4 18 8q-4 12-14 8z\"/><\/g><circle cx=\"100\" cy=\"80\" r=\"54\" fill=\"none\" stroke=\"#14324A\" stroke-width=\"3\"/><g><rect x=\"208\" y=\"60\" width=\"64\" height=\"52\" rx=\"10\" fill=\"#fff\" stroke=\"#14324A\" stroke-width=\"3\"/><circle cx=\"228\" cy=\"82\" r=\"7\" fill=\"#2F78A8\"/><circle cx=\"252\" cy=\"82\" r=\"7\" fill=\"#2F78A8\"/><path d=\"M228 100h24\" stroke=\"#14324A\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M240 60V42\" stroke=\"#14324A\" stroke-width=\"3\"/><circle cx=\"240\" cy=\"38\" r=\"6\" fill=\"#D9472B\"/><rect x=\"220\" y=\"112\" width=\"40\" height=\"30\" rx=\"6\" fill=\"#F2B705\" stroke=\"#14324A\" stroke-width=\"3\"/><path d=\"M208 122h-14M272 122h14\" stroke=\"#14324A\" stroke-width=\"5\" stroke-linecap=\"round\"/><\/g><\/svg>"}, {"id": "K", "n": "Small Worlds", "m": 7.5, "z": "T", "where": "Ariake · ขับจากโรงแรมราว 20 นาที", "hl": ["เมืองจำลองขนาดจิ๋ว กดปุ่มให้ของขยับได้", "สนามบินจำลองที่เครื่องบินขึ้นลง", "ผู้ใหญ่กับเด็กดูสนุกพอกัน"], "fit": "ในร่มทั้งหมด", "facts": ["1.5 ชม.", "เปิด 9:00–19:00"], "url": "https://www.google.com/maps/search/?api=1&query=Small+Worlds+Miniature+Museum&query_place_id=ChIJZRKFm-eJGGARglEoaF4NcC8", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดเมืองจำลองและเครื่องบินลำเล็ก\"><rect width=\"320\" height=\"160\" fill=\"#DDF0E3\"/><rect y=\"122\" width=\"320\" height=\"38\" fill=\"#9BB7A6\"/><path d=\"M0 138h320\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"16 12\"/><g><rect x=\"20\" y=\"78\" width=\"30\" height=\"44\" fill=\"#2F78A8\"/><rect x=\"56\" y=\"58\" width=\"26\" height=\"64\" fill=\"#D9472B\"/><rect x=\"88\" y=\"88\" width=\"34\" height=\"34\" fill=\"#F2B705\"/><rect x=\"128\" y=\"68\" width=\"24\" height=\"54\" fill=\"#1F8A66\"/><\/g><g fill=\"#fff\"><rect x=\"26\" y=\"86\" width=\"6\" height=\"6\"/><rect x=\"38\" y=\"86\" width=\"6\" height=\"6\"/><rect x=\"26\" y=\"100\" width=\"6\" height=\"6\"/><rect x=\"38\" y=\"100\" width=\"6\" height=\"6\"/><rect x=\"62\" y=\"66\" width=\"5\" height=\"6\"/><rect x=\"72\" y=\"66\" width=\"5\" height=\"6\"/><rect x=\"62\" y=\"80\" width=\"5\" height=\"6\"/><rect x=\"72\" y=\"80\" width=\"5\" height=\"6\"/><rect x=\"134\" y=\"76\" width=\"5\" height=\"6\"/><rect x=\"143\" y=\"76\" width=\"5\" height=\"6\"/><\/g><g transform=\"translate(190 34)\"><path d=\"M0 22q30-10 92-6q14 2 18 8q-4 6-18 8q-62 4-92-6z\" fill=\"#fff\" stroke=\"#14324A\" stroke-width=\"3\"/><path d=\"M40 20l-14-22h14l22 22zM40 30l-14 22h14l22-22z\" fill=\"#2F78A8\" stroke=\"#14324A\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M4 18l-8-16h10l10 14z\" fill=\"#D9472B\" stroke=\"#14324A\" stroke-width=\"3\" stroke-linejoin=\"round\"/><\/g><\/svg>"}, {"id": "L", "n": "teamLab Planets", "m": 7, "z": "T", "where": "Toyosu · ขับจากโรงแรมราว 20 นาที", "hl": ["ศิลปะแสงไฟที่เดินเท้าเปล่าลุยน้ำ", "ห้องกระจกไฟและห้องดอกไม้ ถ่ายรูปสวย", "ประสบการณ์ที่ไม่เหมือนที่ไหน"], "fit": "ในร่มทั้งหมด แต่ขากางเกงเปียกได้ น้ำลึกถึงเข่าเด็ก", "facts": ["1.5–2 ชม.", "ต้องจองบัตรเป็นรอบ", "เปิด 8:00–22:00"], "url": "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO&query_place_id=ChIJSeco5wiJGGARItbTS8lQ5G0", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดห้องแสงไฟสะท้อนน้ำ\"><rect width=\"320\" height=\"160\" fill=\"#16213F\"/><rect y=\"112\" width=\"320\" height=\"48\" fill=\"#22346B\"/><g opacity=\".95\"><circle cx=\"60\" cy=\"52\" r=\"26\" fill=\"#FF7AA8\"/><circle cx=\"128\" cy=\"36\" r=\"18\" fill=\"#7CE0D6\"/><circle cx=\"190\" cy=\"60\" r=\"30\" fill=\"#FFD25E\"/><circle cx=\"262\" cy=\"40\" r=\"20\" fill=\"#B79CFF\"/><\/g><g fill=\"#fff\" opacity=\".8\"><circle cx=\"100\" cy=\"84\" r=\"3\"/><circle cx=\"232\" cy=\"88\" r=\"3\"/><circle cx=\"296\" cy=\"74\" r=\"2.5\"/><circle cx=\"26\" cy=\"92\" r=\"2.5\"/><\/g><g fill=\"none\" stroke=\"#9FD0FF\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".8\"><path d=\"M30 128q20-8 40 0\"/><path d=\"M110 140q24-8 48 0\"/><path d=\"M200 126q22-8 44 0\"/><path d=\"M262 144q16-6 32 0\"/><\/g><g transform=\"translate(160 124)\"><circle r=\"6\" fill=\"#FFD25E\"/><g fill=\"#FF7AA8\"><circle cy=\"-11\" r=\"6\"/><circle cx=\"10\" cy=\"-4\" r=\"6\"/><circle cx=\"7\" cy=\"9\" r=\"6\"/><circle cx=\"-7\" cy=\"9\" r=\"6\"/><circle cx=\"-10\" cy=\"-4\" r=\"6\"/><\/g><circle r=\"5\" fill=\"#FFD25E\"/><\/g><\/svg>"}, {"id": "C", "n": "Yamanashi Gem Museum", "m": 7, "z": "K", "where": "คาวากุจิโกะ ใกล้โรงแรมคืนนี้ · ขับไปเลย ถึงราว 14:40", "hl": ["คริสตัลก้อนใหญ่และอัญมณีหลากสี", "ร้านหินสวยราคาไม่แพง", "แวะสั้น ๆ แล้วเข้าโรงแรมเร็ว"], "fit": "ในร่มทั้งหมด", "facts": ["30–40 นาที", "เปิดถึง 17:00"], "url": "https://www.google.com/maps/search/?api=1&query=Yamanashi+Gem+Museum&query_place_id=ChIJjUW9ii1eGWARlWqrMZqkwI4", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดคริสตัลและอัญมณี\"><rect width=\"320\" height=\"160\" fill=\"#EADDF7\"/><rect y=\"130\" width=\"320\" height=\"30\" fill=\"#D3BFEA\"/><g stroke=\"#14324A\" stroke-width=\"3\" stroke-linejoin=\"round\"><path d=\"M70 132l-22-64l22-34l22 34z\" fill=\"#9B7BE0\"/><path d=\"M70 34v98M48 68h44\" fill=\"none\"/><path d=\"M150 132l-30-80l30-40l30 40z\" fill=\"#5BC0DE\"/><path d=\"M150 12v120M120 52h60\" fill=\"none\"/><path d=\"M226 132l-18-50l18-26l18 26z\" fill=\"#FF8FB1\"/><path d=\"M226 56v76M208 82h36\" fill=\"none\"/><\/g><g fill=\"#F2B705\"><path d=\"M272 40l5 12l12 5l-12 5l-5 12l-5-12l-12-5l12-5z\"/><path d=\"M32 30l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z\"/><\/g><\/svg>"}, {"id": "M", "n": "IKSPIARI + ร้านของฝาก", "m": 6.5, "z": "T", "where": "ติดสถานี Maihama · ขับจากโรงแรม 5 นาที", "hl": ["ห้างบรรยากาศเมืองต่างประเทศ", "ร้านของฝากสวนสนุกที่ไม่ต้องใช้บัตรเข้า", "ร้านอาหารเยอะ กินกลางวันก่อนออกเดินทาง"], "fit": "ทางเดินส่วนใหญ่มีหลังคา", "facts": ["1.5 ชม.", "เปิด 10:00", "เน้นช้อปปิ้ง"], "url": "https://www.google.com/maps/search/?api=1&query=IKSPIARI&query_place_id=ChIJD_d5KxB9GGARF-0vk3_BVTo", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดถุงช้อปปิ้งและกล่องของขวัญ\"><rect width=\"320\" height=\"160\" fill=\"#FFE1D0\"/><rect y=\"132\" width=\"320\" height=\"28\" fill=\"#F6C6AD\"/><g stroke=\"#14324A\" stroke-width=\"3\" stroke-linejoin=\"round\"><rect x=\"56\" y=\"58\" width=\"78\" height=\"80\" rx=\"6\" fill=\"#D9472B\"/><path d=\"M76 58v-12a19 19 0 0 1 38 0v12\" fill=\"none\"/><rect x=\"150\" y=\"76\" width=\"64\" height=\"62\" rx=\"6\" fill=\"#2F78A8\"/><path d=\"M166 76v-10a16 16 0 0 1 32 0v10\" fill=\"none\"/><rect x=\"232\" y=\"96\" width=\"52\" height=\"42\" rx=\"4\" fill=\"#F2B705\"/><path d=\"M258 96v42M232 112h52\" fill=\"none\"/><path d=\"M258 96q-16-18-4-22q8 4 4 22q16-18 4-22\" fill=\"#FF8FB1\"/><\/g><path d=\"M95 92l5 11l12 1l-9 8l3 12l-11-6l-11 6l3-12l-9-8l12-1z\" fill=\"#fff\"/><\/svg>"}, {"id": "D", "n": "Kitahara Museum", "m": 6.5, "z": "K", "where": "คาวากุจิโกะ ใกล้โรงแรมคืนนี้ · ขับไปเลย ถึงราว 14:40", "hl": ["ของเล่นเก่าและหุ่นยนต์สังกะสี 2 ชั้น", "ตุ๊กตาและของสะสมยุคเก่า", "ผู้ใหญ่มักชอบมากกว่าเด็ก"], "fit": "ในร่มทั้งหมด ปิด 16:00", "facts": ["1 ชม.", "เปิด 10:00–16:00"], "url": "https://www.google.com/maps/search/?api=1&query=Kawaguchiko+Kitahara+Museum&query_place_id=ChIJu4Z3pDNeGWARFwmVBesjkQ8", "art": "<svg viewBox=\"0 0 320 160\" role=\"img\" aria-label=\"ภาพวาดหุ่นยนต์ของเล่นสังกะสีและรถของเล่น\"><rect width=\"320\" height=\"160\" fill=\"#D8F0E6\"/><rect y=\"134\" width=\"320\" height=\"26\" fill=\"#B5DCCB\"/><g stroke=\"#14324A\" stroke-width=\"3\" stroke-linejoin=\"round\"><rect x=\"70\" y=\"26\" width=\"52\" height=\"38\" rx=\"6\" fill=\"#F2B705\"/><rect x=\"62\" y=\"68\" width=\"68\" height=\"50\" rx=\"6\" fill=\"#D9472B\"/><rect x=\"72\" y=\"118\" width=\"18\" height=\"18\" fill=\"#2F78A8\"/><rect x=\"102\" y=\"118\" width=\"18\" height=\"18\" fill=\"#2F78A8\"/><path d=\"M62 80h-16v22M130 80h16v22\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"86\" cy=\"44\" r=\"6\" fill=\"#fff\"/><circle cx=\"106\" cy=\"44\" r=\"6\" fill=\"#fff\"/><path d=\"M96 26V14\" fill=\"none\"/><circle cx=\"96\" cy=\"10\" r=\"5\" fill=\"#2F78A8\"/><rect x=\"80\" y=\"82\" width=\"32\" height=\"14\" rx=\"3\" fill=\"#fff\"/><path d=\"M190 118q4-28 34-30h30q22 2 30 30z\" fill=\"#2F78A8\"/><path d=\"M222 92l-8 20h34V92z\" fill=\"#fff\"/><circle cx=\"212\" cy=\"122\" r=\"12\" fill=\"#14324A\"/><circle cx=\"264\" cy=\"122\" r=\"12\" fill=\"#14324A\"/><circle cx=\"212\" cy=\"122\" r=\"4\" fill=\"#fff\"/><circle cx=\"264\" cy=\"122\" r=\"4\" fill=\"#fff\"/><\/g><\/svg>"}];
+var VOTERS=[{"k": "kid", "n": "ลูก"}, {"k": "mom", "n": "แม่"}, {"k": "aunt", "n": "น้า"}, {"k": "dad", "n": "พ่อ"}];
+var ZONES=[["T","ใกล้โรงแรมและทางผ่านโตเกียว","เที่ยวก่อน แล้วค่อยขับไปฟูจิ"],["W","ระหว่างทางไปฟูจิ","แวะกลางทาง"],["K","ที่คาวากุจิโกะ","ขับไปก่อน แล้วเที่ยวที่นั่น"]];
+var W=[3,2,1],KEY="vote17pub";
+var S={votes:{},cur:null,draft:[null,null,null],revealed:false,last:null};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function opt(id){for(var i=0;i<OPTS.length;i++)if(OPTS[i].id===id)return OPTS[i];return null}
+function optName(id){var o=opt(id);return o?o.n:""}
+function vName(k){for(var i=0;i<VOTERS.length;i++)if(VOTERS[i].k===k)return VOTERS[i].n;return ""}
+function validPicks(p){if(!Array.isArray(p)||p.length!==3)return false;var seen={};for(var i=0;i<3;i++){if(!opt(p[i])||seen[p[i]])return false;seen[p[i]]=1}return true}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({votes:S.votes,revealed:S.revealed,last:S.last}))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.votes){for(var k in d.votes)if(vName(k)&&validPicks(d.votes[k]))S.votes[k]=d.votes[k];S.revealed=!!d.revealed;S.last=vName(d.last)?d.last:null}}catch(e){}}
+function nVoted(){var n=0;VOTERS.forEach(function(v){if(S.votes[v.k])n++});return n}
+function totals(){var t={};OPTS.forEach(function(o){t[o.id]={id:o.id,n:o.n,m:o.m,pts:0,first:0}});VOTERS.forEach(function(v){var p=S.votes[v.k];if(!p)return;p.forEach(function(id,r){t[id].pts+=W[r];if(r===0)t[id].first++})});
+ return OPTS.map(function(o){return t[o.id]}).sort(function(a,b){return b.pts-a.pts||b.first-a.first||b.m-a.m})}
+function planFor(id){var o=opt(id);
+ if(id==="A")return[["11:00","ออกจากโรงแรม"],["12:10","จุดพัก Ishikawa PA พัก 20 นาที"],["13:00","จุดพัก Dangozaka SA กินกลางวัน"],["14:35","Music Forest"],["15:55","Oishi Park แวะ 20 นาที ฝนหยุดแล้ว"],["16:35","ถึงโรงแรมที่คาวากุจิโกะ"]];
+ if(o.z==="K")return[["11:00","ออกจากโรงแรม"],["12:10","จุดพัก Ishikawa PA พัก 20 นาที"],["13:00","จุดพัก Dangozaka SA กินกลางวัน"],["14:40",o.n],["15:40","Oishi Park แวะ 20 นาที ฝนหยุดแล้ว"],["16:20","ถึงโรงแรมที่คาวากุจิโกะ"]];
+ if(o.z==="W")return[["11:00","ออกจากโรงแรม"],["12:10",o.n+" และกินกลางวันข้างใน"],["14:30","ออกเดินทางต่อ"],["15:15","จุดพัก Dangozaka SA พัก 20 นาที"],["16:20","ถึงโรงแรมที่คาวากุจิโกะ"]];
+ return[["11:00","ออกจากโรงแรม"],["11:20",o.n+" และกินกลางวันแถวนั้น"],["13:15","ขึ้นทางด่วนไปฟูจิ"],["14:45","จุดพัก Dangozaka SA พัก 25 นาที"],["15:45","Oishi Park แวะ 20 นาที ฝนหยุดแล้ว"],["16:20","ถึงโรงแรมที่คาวากุจิโกะ"]]}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function build(){var h="";ZONES.forEach(function(z){var list=OPTS.filter(function(o){return o.z===z[0]});if(!list.length)return;
+ h+='<p class="zone">'+esc(z[1])+' <small>· '+esc(z[2])+'</small></p>';
+ list.forEach(function(o){h+='<article class="opt" id="o-'+o.id+'"><div class="art">'+o.art+'</div><div class="ob"><div class="oh"><h3>'+esc(o.n)+'</h3><span class="sc">'+o.m+'<small>/10</small></span></div><p class="where">'+esc(o.where)+'</p><ul class="hl">'+o.hl.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><p class="fit"><b>วันฝน:</b> '+esc(o.fit)+'</p><div class="facts">'+o.facts.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")+'</div><a href="'+esc(o.url)+'" target="_blank" rel="noopener">ดูรูปจริงใน Google Maps</a><div class="rank" role="group" aria-label="อันดับของ '+esc(o.n)+'">'+[0,1,2].map(function(r){return'<button data-r="'+r+'" aria-pressed="false" id="r-'+o.id+'-'+r+'">อันดับ '+(r+1)+'<small>'+W[r]+' คะแนน</small></button>'}).join("")+'</div></div></article>'})});
+ $("opts").innerHTML=h}
+function render(){
+ VOTERS.forEach(function(v){var b=$("v-"+v.k);b.setAttribute("aria-pressed",S.cur===v.k?"true":"false");var done=!!S.votes[v.k];b.classList.toggle("done",done);b.querySelector("i").textContent=S.cur===v.k?"กำลังโหวต":(done?"โหวตแล้ว":"ยังไม่โหวต")});
+ OPTS.forEach(function(o){var card=$("o-"+o.id);card.classList.remove("r0","r1","r2");for(var r=0;r<3;r++){var on=!!S.cur&&S.draft[r]===o.id;$("r-"+o.id+"-"+r).setAttribute("aria-pressed",on?"true":"false");if(on)card.classList.add("r"+r)}});
+ $("bar").hidden=!S.cur;$("bar2").hidden=!!S.cur||!S.last||!S.votes[S.last];
+ if(S.last&&S.votes[S.last])$("shareMine").textContent="ส่งผลโหวตของ"+vName(S.last)+"เข้า LINE";
+ for(var r=0;r<3;r++)$("s"+r).textContent=S.draft[r]?optName(S.draft[r]):"ยังไม่เลือก";
+ var full=S.draft[0]&&S.draft[1]&&S.draft[2];$("send").disabled=!full;
+ if(S.cur)$("send").textContent=full?"ส่งคะแนนของ"+vName(S.cur):"เลือกให้ครบ 3 อันดับ";
+ var n=nVoted();$("count").textContent="โหวตแล้ว "+n+" จาก 4 คน (ในเครื่องนี้)";
+ $("reveal").disabled=n===0;$("reveal").textContent=S.revealed?"อัปเดตผล":(n===4?"ประกาศผล":"ประกาศผล (โหวตแล้ว "+n+" คน)");
+ $("out").hidden=!(S.revealed&&n>0);
+ if(S.revealed&&n>0)renderOut(n)}
+function renderOut(n){var t=totals(),max=Math.max(1,t[0].pts),win=t[0];
+ var tie=t[1].pts===win.pts&&t[1].first===win.first;
+ $("wlabel").textContent=n===4?"ที่ชนะ":"นำอยู่ตอนนี้ (โหวตแล้ว "+n+" จาก 4 คน)";
+ $("wname").textContent=win.n;$("wsub").textContent=win.pts+" คะแนน · ได้อันดับ 1 จาก "+win.first+" คน"+(tie?" · คะแนนเท่ากับอันดับถัดไป ตัดสินด้วยคะแนนแนะนำ":"");
+ var bars=$("bars");bars.textContent="";t.forEach(function(x,i){if(x.pts===0&&i>4)return;var li=el("li",i===0?"first":"");li.appendChild(el("span","nm",(i+1)+". "+x.n));li.appendChild(el("span","pt",x.pts+" คะแนน"));var tr=el("span","tr"),fl=el("span","fl");fl.style.width=Math.round(x.pts/max*100)+"%";tr.appendChild(fl);li.appendChild(tr);bars.appendChild(li)});
+ var who=$("who");who.textContent="";VOTERS.forEach(function(v){var p=S.votes[v.k],tr=el("tr");tr.appendChild(el("td","",v.n));for(var r=0;r<3;r++)tr.appendChild(el("td","",p?optName(p[r]):"ยังไม่โหวต"));who.appendChild(tr)});
+ var plan=$("plan");plan.textContent="";planFor(win.id).forEach(function(s){var li=el("li");li.appendChild(el("time","",s[0]));li.appendChild(el("span","",s[1]));plan.appendChild(li)})}
+function msg(t){$("vmsg").textContent=t}
+function pick(k){S.cur=k;S.draft=S.votes[k]?S.votes[k].slice():[null,null,null];msg(vName(k)+"เลือกได้เลย กดปุ่มอันดับบนที่ที่ชอบ");render()}
+function rank(id,r){if(!S.cur){msg("กดรูปตัวเองก่อน แล้วค่อยกดปุ่มอันดับ");$("h-voters").scrollIntoView({block:"start"});return}
+ if(S.draft[r]===id){S.draft[r]=null}else{for(var i=0;i<3;i++)if(S.draft[i]===id)S.draft[i]=null;S.draft[r]=id}render()}
+function send(){if(!S.cur||!validPicks(S.draft))return;var k=S.cur;S.votes[k]=S.draft.slice();S.last=k;S.cur=null;S.draft=[null,null,null];save();
+ var left=VOTERS.filter(function(v){return !S.votes[v.k]}).map(function(v){return v.n});
+ msg(left.length?"บันทึกแล้ว กดปุ่มเขียวด้านล่างเพื่อส่งเข้า LINE · ยังไม่มีคะแนนในเครื่องนี้: "+left.join(" "):"ครบทุกคนแล้ว เลื่อนลงไปกดประกาศผล");render();
+ (left.length?$("h-voters"):$("h-res")).scrollIntoView({block:"start"})}
+function share(text,where){var url=location.origin+location.pathname;var full=text+"\n"+url;
+ function done(m){$(where).textContent=m}
+ if(navigator.share){navigator.share({text:full}).then(function(){done("เปิดหน้าต่างแชร์แล้ว")}).catch(function(){copy()})}else copy();
+ function copy(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(function(){done("คัดลอกข้อความแล้ว เปิด LINE แล้ววางได้เลย")}).catch(function(){done("แชร์ไม่สำเร็จ ลองกดอีกครั้ง")})}else done("เครื่องนี้แชร์อัตโนมัติไม่ได้ ถ่ายภาพหน้าจอส่งแทน")}}
+function mineText(){var p=S.votes[S.last];return"โหวตที่เที่ยววันฝน 17 ธ.ค.\n"+vName(S.last)+"เลือก\n1) "+optName(p[0])+" (3 คะแนน)\n2) "+optName(p[1])+" (2 คะแนน)\n3) "+optName(p[2])+" (1 คะแนน)"}
+function allText(){var t=totals(),n=nVoted();var s="ผลโหวตที่เที่ยววันฝน 17 ธ.ค. (โหวตแล้ว "+n+" จาก 4 คน)\nที่ชนะ: "+t[0].n+" "+t[0].pts+" คะแนน\n";t.forEach(function(x,i){if(x.pts>0)s+=(i+1)+") "+x.n+" "+x.pts+" คะแนน\n"});return s.trim()}
+function resetAll(){S.votes={};S.cur=null;S.draft=[null,null,null];S.revealed=false;S.last=null;save();msg("ล้างคะแนนแล้ว กดรูปตัวเองเพื่อเริ่มใหม่");$("ask").hidden=true;render()}
+build();load();
+VOTERS.forEach(function(v){$("v-"+v.k).addEventListener("click",function(){pick(v.k)})});
+OPTS.forEach(function(o){[0,1,2].forEach(function(r){$("r-"+o.id+"-"+r).addEventListener("click",function(){rank(o.id,r)})})});
+$("send").addEventListener("click",send);
+$("shareMine").addEventListener("click",function(){if(S.last&&S.votes[S.last])share(mineText(),"vmsg")});
+$("shareAll").addEventListener("click",function(){share(allText(),"smsg")});
+$("reveal").addEventListener("click",function(){S.revealed=true;save();render();$("h-res").scrollIntoView({block:"start"})});
+$("reset").addEventListener("click",function(){$("ask").hidden=false});
+$("no").addEventListener("click",function(){$("ask").hidden=true});
+$("yes").addEventListener("click",resetAll);
+render();
+})();
+</script>
+</body>
+</html>
