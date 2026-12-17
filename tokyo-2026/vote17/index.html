@@ -91,6 +91,15 @@ a{color:var(--rain)}
 .plan{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .plan li{display:grid;grid-template-columns:3.6em 1fr;gap:10px}
 .plan time{font-family:var(--disp);font-weight:700;font-variant-numeric:tabular-nums;color:var(--rain)}
+.imp{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:16px;padding:12px}
+.imp textarea{font:inherit;color:inherit;border:2px solid var(--line);border-radius:12px;padding:8px;width:100%;background:#fff;resize:vertical}
+.pod{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pod li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border-radius:20px;padding:12px 14px;background:var(--soft)}
+.pod li b{font-family:var(--disp);font-size:1.15rem;line-height:1.25}
+.pod .rk{font-family:var(--disp);font-weight:700;font-size:1.5rem;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--leaf)}
+.pod .pt{font-family:var(--disp);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pod li.p0{background:var(--sun)}.pod li.p0 b{font-size:1.45rem}.pod li.p0 .rk{background:var(--pop)}
+.pod li.p1 .rk{background:var(--rain)}
 .ghost{background:none;border:2px solid var(--line);border-radius:14px;padding:8px 12px;align-self:flex-start}
 .ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2.5px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -119,8 +128,8 @@ a{color:var(--rain)}
     <div class="medal m2"><b>2 คะแนน</b><span>อันดับ 2</span></div>
     <div class="medal m3"><b>1 คะแนน</b><span>อันดับ 3</span></div>
   </div>
-  <ol class="how"><li>กดรูปตัวเอง</li><li>กดปุ่มอันดับ 1 2 3 บนที่ที่ชอบ</li><li>กดส่งคะแนน แล้วกดปุ่มเขียวส่งเข้า LINE กลุ่ม</li></ol>
-  <p class="note">คะแนนเก็บอยู่ในมือถือของแต่ละคน ไม่ได้รวมกันเองข้ามเครื่อง คนรวมคะแนนกรอกของทุกคนในเครื่องเดียวตามที่ส่งมาใน LINE แล้วกดประกาศผล หรือจะโหวตเครื่องเดียวแล้วส่งต่อกันก็ได้</p>
+  <ol class="how"><li>กดรูปตัวเอง</li><li>กดปุ่มอันดับ 1 2 3 บนที่ที่ชอบ</li><li>กดส่งคะแนน แล้วกดปุ่มเขียวส่ง "รหัสลับ" เข้า LINE กลุ่ม</li></ol>
+  <p class="note"><b>โหวตลับ:</b> ส่งแล้วหน้าจอจะไม่โชว์ว่าใครเลือกอะไร ข้อความที่ส่งเข้า LINE มีแต่รหัสลับ คนรวมคะแนนเอารหัสของทุกคนไปวางในช่อง "รับคะแนนจากรหัสลับ" ด้านล่าง พอครบ 4 คนจึงกดเฉลยได้ หรือจะโหวตเครื่องเดียวแล้วส่งต่อกันก็ได้</p>
 </section>
 
 <section class="sec" aria-labelledby="h-voters">
@@ -136,19 +145,21 @@ a{color:var(--rain)}
 </section>
 
 <section class="res" aria-labelledby="h-res">
-  <h2 id="h-res">ผลโหวต</h2>
+  <h2 id="h-res">เฉลยผลโหวต</h2>
   <p id="count" role="status">โหวตแล้ว 0 จาก 4 คน</p>
-  <button class="big" id="reveal" disabled>ประกาศผล</button>
+  <div class="imp">
+    <label for="code"><b>รับคะแนนจากรหัสลับ</b> (วางข้อความจาก LINE ได้ทั้งข้อความ)</label>
+    <textarea id="code" rows="2" autocomplete="off" placeholder="V17...."></textarea>
+    <button class="ghost" id="addCode">รับคะแนนจากรหัสนี้</button>
+    <p id="cmsg" class="note" role="status"></p>
+  </div>
+  <button class="big" id="reveal" disabled>เฉลย 3 อันดับแรก</button>
   <div id="out" hidden>
-    <div class="win"><small id="wlabel">ที่ชนะ</small><b id="wname"></b><span id="wsub"></span></div>
-    <h3 style="margin-top:14px">คะแนนรวม</h3>
-    <ol class="bars" id="bars"></ol>
-    <h3 style="margin-top:14px">ใครเลือกอะไร</h3>
-    <div style="overflow-x:auto"><table class="who"><thead><tr><th>คน</th><th>อันดับ 1</th><th>อันดับ 2</th><th>อันดับ 3</th></tr></thead><tbody id="who"></tbody></table></div>
+    <ol class="pod" id="pod"></ol>
     <h3 style="margin-top:14px">แผนวันนี้ถ้าไปที่ชนะ</h3>
     <ol class="plan" id="plan"></ol>
     <p class="note" style="margin-top:8px">เวลาขับรถเป็นค่าประมาณ ฝนอาจทำให้ช้าลง 20–30 นาที · ถ้าคะแนนเท่ากัน ตัดสินด้วยจำนวนอันดับ 1 แล้วตามด้วยคะแนนแนะนำ</p>
-    <button class="line" id="shareAll" style="margin-top:12px;width:100%">ส่งผลรวมเข้า LINE</button>
+    <button class="line" id="shareAll" style="margin-top:12px;width:100%">ส่งผล 3 อันดับเข้า LINE</button>
   </div>
   <p id="smsg" class="note" role="status"></p>
   <button class="ghost" id="reset">ล้างคะแนน เริ่มโหวตใหม่</button>
@@ -198,35 +209,37 @@ function render(){
  VOTERS.forEach(function(v){var b=$("v-"+v.k);b.setAttribute("aria-pressed",S.cur===v.k?"true":"false");var done=!!S.votes[v.k];b.classList.toggle("done",done);b.querySelector("i").textContent=S.cur===v.k?"กำลังโหวต":(done?"โหวตแล้ว":"ยังไม่โหวต")});
  OPTS.forEach(function(o){var card=$("o-"+o.id);card.classList.remove("r0","r1","r2");for(var r=0;r<3;r++){var on=!!S.cur&&S.draft[r]===o.id;$("r-"+o.id+"-"+r).setAttribute("aria-pressed",on?"true":"false");if(on)card.classList.add("r"+r)}});
  $("bar").hidden=!S.cur;$("bar2").hidden=!!S.cur||!S.last||!S.votes[S.last];
- if(S.last&&S.votes[S.last])$("shareMine").textContent="ส่งผลโหวตของ"+vName(S.last)+"เข้า LINE";
+ if(S.last&&S.votes[S.last])$("shareMine").textContent="ส่งรหัสลับของ"+vName(S.last)+"เข้า LINE";
  for(var r=0;r<3;r++)$("s"+r).textContent=S.draft[r]?optName(S.draft[r]):"ยังไม่เลือก";
  var full=S.draft[0]&&S.draft[1]&&S.draft[2];$("send").disabled=!full;
  if(S.cur)$("send").textContent=full?"ส่งคะแนนของ"+vName(S.cur):"เลือกให้ครบ 3 อันดับ";
- var n=nVoted();$("count").textContent="โหวตแล้ว "+n+" จาก 4 คน (ในเครื่องนี้)";
- $("reveal").disabled=n===0;$("reveal").textContent=S.revealed?"อัปเดตผล":(n===4?"ประกาศผล":"ประกาศผล (โหวตแล้ว "+n+" คน)");
- $("out").hidden=!(S.revealed&&n>0);
- if(S.revealed&&n>0)renderOut(n)}
-function renderOut(n){var t=totals(),max=Math.max(1,t[0].pts),win=t[0];
- var tie=t[1].pts===win.pts&&t[1].first===win.first;
- $("wlabel").textContent=n===4?"ที่ชนะ":"นำอยู่ตอนนี้ (โหวตแล้ว "+n+" จาก 4 คน)";
- $("wname").textContent=win.n;$("wsub").textContent=win.pts+" คะแนน · ได้อันดับ 1 จาก "+win.first+" คน"+(tie?" · คะแนนเท่ากับอันดับถัดไป ตัดสินด้วยคะแนนแนะนำ":"");
- var bars=$("bars");bars.textContent="";t.forEach(function(x,i){if(x.pts===0&&i>4)return;var li=el("li",i===0?"first":"");li.appendChild(el("span","nm",(i+1)+". "+x.n));li.appendChild(el("span","pt",x.pts+" คะแนน"));var tr=el("span","tr"),fl=el("span","fl");fl.style.width=Math.round(x.pts/max*100)+"%";tr.appendChild(fl);li.appendChild(tr);bars.appendChild(li)});
- var who=$("who");who.textContent="";VOTERS.forEach(function(v){var p=S.votes[v.k],tr=el("tr");tr.appendChild(el("td","",v.n));for(var r=0;r<3;r++)tr.appendChild(el("td","",p?optName(p[r]):"ยังไม่โหวต"));who.appendChild(tr)});
- var plan=$("plan");plan.textContent="";planFor(win.id).forEach(function(s){var li=el("li");li.appendChild(el("time","",s[0]));li.appendChild(el("span","",s[1]));plan.appendChild(li)})}
+ var n=nVoted(),names=VOTERS.filter(function(v){return S.votes[v.k]}).map(function(v){return v.n});$("count").textContent="มีคะแนนในเครื่องนี้ "+n+" จาก 4 คน"+(n?": "+names.join(" "):"");
+ if(n<4)S.revealed=false;
+ $("reveal").disabled=n<4;$("reveal").textContent=n<4?"เฉลยได้เมื่อครบ 4 คน (ตอนนี้ "+n+" คน)":"เฉลย 3 อันดับแรก";
+ $("out").hidden=!S.revealed;
+ if(S.revealed)renderOut()}
+function renderOut(){var t=totals(),pod=$("pod");pod.textContent="";
+ t.slice(0,3).forEach(function(x,i){var li=el("li","p"+i);li.appendChild(el("span","rk",String(i+1)));li.appendChild(el("b","",x.n));li.appendChild(el("span","pt",x.pts+" คะแนน"));pod.appendChild(li)});
+ var plan=$("plan");plan.textContent="";planFor(t[0].id).forEach(function(q){var li=el("li");li.appendChild(el("time","",q[0]));li.appendChild(el("span","",q[1]));plan.appendChild(li)})}
+function enc(k,p){var raw=k+":"+p.join(""),o="";for(var i=raw.length-1;i>=0;i--)o+=String.fromCharCode(raw.charCodeAt(i)+7);return"V17."+btoa(o).replace(/=+$/,"")}
+function dec(code){try{var b=code.replace(/^V17\./,"");while(b.length%4)b+="=";var o=atob(b),raw="";for(var i=o.length-1;i>=0;i--)raw+=String.fromCharCode(o.charCodeAt(i)-7);var m=raw.split(":");if(m.length!==2||!vName(m[0]))return null;var p=m[1].split("");return validPicks(p)?{k:m[0],p:p}:null}catch(e){return null}}
+function addCode(){var txt=$("code").value||"",found=txt.match(/V17\.[A-Za-z0-9+\/]+/g),ok=[];if(!found){$("cmsg").textContent="ไม่พบรหัสลับในข้อความ รหัสขึ้นต้นด้วย V17.";return}
+ found.forEach(function(c){var v=dec(c);if(v){S.votes[v.k]=v.p;ok.push(vName(v.k))}});
+ if(ok.length){save();$("code").value="";$("cmsg").textContent="รับคะแนนของ "+ok.join(" ")+" แล้ว"}else $("cmsg").textContent="รหัสไม่ถูกต้อง ลองคัดลอกใหม่ทั้งข้อความ";render()}
 function msg(t){$("vmsg").textContent=t}
-function pick(k){S.cur=k;S.draft=S.votes[k]?S.votes[k].slice():[null,null,null];msg(vName(k)+"เลือกได้เลย กดปุ่มอันดับบนที่ที่ชอบ");render()}
+function pick(k){S.cur=k;S.draft=[null,null,null];msg(S.votes[k]?vName(k)+"โหวตไว้แล้ว ถ้าส่งใหม่จะแทนที่ของเดิม":vName(k)+"เลือกได้เลย กดปุ่มอันดับบนที่ที่ชอบ");render()}
 function rank(id,r){if(!S.cur){msg("กดรูปตัวเองก่อน แล้วค่อยกดปุ่มอันดับ");$("h-voters").scrollIntoView({block:"start"});return}
  if(S.draft[r]===id){S.draft[r]=null}else{for(var i=0;i<3;i++)if(S.draft[i]===id)S.draft[i]=null;S.draft[r]=id}render()}
 function send(){if(!S.cur||!validPicks(S.draft))return;var k=S.cur;S.votes[k]=S.draft.slice();S.last=k;S.cur=null;S.draft=[null,null,null];save();
  var left=VOTERS.filter(function(v){return !S.votes[v.k]}).map(function(v){return v.n});
- msg(left.length?"บันทึกแล้ว กดปุ่มเขียวด้านล่างเพื่อส่งเข้า LINE · ยังไม่มีคะแนนในเครื่องนี้: "+left.join(" "):"ครบทุกคนแล้ว เลื่อนลงไปกดประกาศผล");render();
+ msg(left.length?"บันทึกแบบลับแล้ว กดปุ่มเขียวเพื่อส่งรหัสลับเข้า LINE · ยังไม่มีคะแนนในเครื่องนี้: "+left.join(" "):"ครบทุกคนแล้ว เลื่อนลงไปกดเฉลย");render();
  (left.length?$("h-voters"):$("h-res")).scrollIntoView({block:"start"})}
 function share(text,where){var url=location.origin+location.pathname;var full=text+"\n"+url;
  function done(m){$(where).textContent=m}
  if(navigator.share){navigator.share({text:full}).then(function(){done("เปิดหน้าต่างแชร์แล้ว")}).catch(function(){copy()})}else copy();
  function copy(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(function(){done("คัดลอกข้อความแล้ว เปิด LINE แล้ววางได้เลย")}).catch(function(){done("แชร์ไม่สำเร็จ ลองกดอีกครั้ง")})}else done("เครื่องนี้แชร์อัตโนมัติไม่ได้ ถ่ายภาพหน้าจอส่งแทน")}}
-function mineText(){var p=S.votes[S.last];return"โหวตที่เที่ยววันฝน 17 ธ.ค.\n"+vName(S.last)+"เลือก\n1) "+optName(p[0])+" (3 คะแนน)\n2) "+optName(p[1])+" (2 คะแนน)\n3) "+optName(p[2])+" (1 คะแนน)"}
-function allText(){var t=totals(),n=nVoted();var s="ผลโหวตที่เที่ยววันฝน 17 ธ.ค. (โหวตแล้ว "+n+" จาก 4 คน)\nที่ชนะ: "+t[0].n+" "+t[0].pts+" คะแนน\n";t.forEach(function(x,i){if(x.pts>0)s+=(i+1)+") "+x.n+" "+x.pts+" คะแนน\n"});return s.trim()}
+function mineText(){return"โหวตที่เที่ยววันฝน 17 ธ.ค.\n"+vName(S.last)+"โหวตแล้ว (เก็บเป็นความลับ)\nรหัสลับ: "+enc(S.last,S.votes[S.last])}
+function allText(){var t=totals();var s="เฉลยผลโหวตที่เที่ยววันฝน 17 ธ.ค.\n";t.slice(0,3).forEach(function(x,i){s+="อันดับ "+(i+1)+": "+x.n+" "+x.pts+" คะแนน\n"});return s.trim()}
 function resetAll(){S.votes={};S.cur=null;S.draft=[null,null,null];S.revealed=false;S.last=null;save();msg("ล้างคะแนนแล้ว กดรูปตัวเองเพื่อเริ่มใหม่");$("ask").hidden=true;render()}
 build();load();
 VOTERS.forEach(function(v){$("v-"+v.k).addEventListener("click",function(){pick(v.k)})});
@@ -234,7 +247,8 @@ OPTS.forEach(function(o){[0,1,2].forEach(function(r){$("r-"+o.id+"-"+r).addEvent
 $("send").addEventListener("click",send);
 $("shareMine").addEventListener("click",function(){if(S.last&&S.votes[S.last])share(mineText(),"vmsg")});
 $("shareAll").addEventListener("click",function(){share(allText(),"smsg")});
-$("reveal").addEventListener("click",function(){S.revealed=true;save();render();$("h-res").scrollIntoView({block:"start"})});
+$("reveal").addEventListener("click",function(){if(nVoted()<4)return;S.revealed=true;save();render();$("h-res").scrollIntoView({block:"start"})});
+$("addCode").addEventListener("click",addCode);
 $("reset").addEventListener("click",function(){$("ask").hidden=false});
 $("no").addEventListener("click",function(){$("ask").hidden=true});
 $("yes").addEventListener("click",resetAll);
