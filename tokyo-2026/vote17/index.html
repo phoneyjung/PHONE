@@ -138,14 +138,14 @@ a{color:var(--rain)}
     <div class="medal m2"><b>2 คะแนน</b><span>อันดับ 2</span></div>
     <div class="medal m3"><b>1 คะแนน</b><span>อันดับ 3</span></div>
   </div>
-  <ol class="how"><li>กดรูปตัวเอง</li><li>กดปุ่มอันดับ 1 2 3 บนที่ที่ชอบ</li><li>กดส่งคะแนน ทุกเครื่องจะขึ้นเครื่องหมายถูกให้เอง</li></ol>
-  <p class="note"><b>โหวตลับ:</b> โหวตจากเครื่องของตัวเองได้เลย ทุกเครื่องเห็นตรงกันว่าใครโหวตแล้ว แต่ไม่โชว์ว่าใครเลือกอะไร ครบ 4 คนแล้วใครกดเฉลยก็ได้ ทุกเครื่องจะเห็นผลพร้อมกัน</p>
+  <ol class="how"><li>กดรูปตัวเอง</li><li>กดปุ่มอันดับ 1 2 3 บนที่ที่ชอบ</li><li>กดส่งคะแนน แล้วส่งเครื่องให้คนถัดไป</li></ol>
+  <p class="note"><b>โหวตลับ:</b> ส่งแล้วหน้าจอจะไม่โชว์ว่าใครเลือกอะไร ใช้เครื่องเดียวส่งต่อกันจนครบ 4 คนแล้วกดเฉลย คนที่โหวตจากเครื่องอื่นให้ส่งรหัสลับมาวางในกล่องเฉลย</p>
 </section>
 
 <section class="sec" aria-labelledby="h-voters">
   <h2 id="h-voters">ใครกำลังโหวต</h2>
   <div class="vgrid"><button class="voter" id="v-kid" data-v="kid" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="16" cy="30" r="10" fill="#5B3A29"/><circle cx="64" cy="30" r="10" fill="#5B3A29"/><circle cx="40" cy="44" r="26" fill="#F6D3B3"/><path d="M14 40a26 24 0 0 1 52 0q-12-14-26-12q-14-2-26 12z" fill="#5B3A29"/><circle cx="31" cy="46" r="3" fill="#14324A"/><circle cx="49" cy="46" r="3" fill="#14324A"/><circle cx="25" cy="54" r="4" fill="#F4A6A0"/><circle cx="55" cy="54" r="4" fill="#F4A6A0"/><path d="M33 56q7 7 14 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="22" r="4" fill="#F2B705"/><circle cx="64" cy="22" r="4" fill="#F2B705"/></svg><b>ลูก</b><i>ยังไม่โหวต</i></button><button class="voter" id="v-mom" data-v="mom" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M11 44a29 31 0 0 1 58 0v32H11z" fill="#B98A5E"/><circle cx="40" cy="42" r="24" fill="#F3CDAA"/><path d="M16 41a24 23 0 0 1 48 0q-6-11-20-11q-6 9-28 11z" fill="#B98A5E"/><path d="M13 50q-3 14 1 26M67 50q3 14-1 26" fill="none" stroke="#9C7048" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="45" r="2.8" fill="#14324A"/><circle cx="48" cy="45" r="2.8" fill="#14324A"/><circle cx="27" cy="53" r="3.5" fill="#F4A6A0"/><circle cx="53" cy="53" r="3.5" fill="#F4A6A0"/><path d="M34 55q6 5 12 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/></svg><b>แม่</b><i>ยังไม่โหวต</i></button><button class="voter" id="v-aunt" data-v="aunt" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 44a26 27 0 0 1 52 0v7H14z" fill="#1F1F26"/><circle cx="40" cy="43" r="24" fill="#F0C8A2"/><path d="M16 42a24 24 0 0 1 48 0q-3-10-12-12q-18 2-36 12z" fill="#1F1F26"/><circle cx="32" cy="46" r="2.8" fill="#14324A"/><circle cx="48" cy="46" r="2.8" fill="#14324A"/><circle cx="27" cy="54" r="3.5" fill="#F4A6A0"/><circle cx="53" cy="54" r="3.5" fill="#F4A6A0"/><path d="M34 56q6 5 12 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/></svg><b>น้า</b><i>ยังไม่โหวต</i></button><button class="voter" id="v-dad" data-v="dad" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="45" r="25" fill="#EFC49C"/><path d="M15 41l1-13l6 5l3-14l7 9l5-14l6 13l6-12l4 13l6-7l1 11l5-3v12q-6-9-25-10q-19 1-25 10z" fill="#22252B" stroke="#22252B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="31" cy="47" r="2.8" fill="#14324A"/><circle cx="49" cy="47" r="2.8" fill="#14324A"/><path d="M26 41q5-3 9 0M45 41q4-3 9 0" fill="none" stroke="#22252B" stroke-width="2" stroke-linecap="round"/><path d="M33 58q7 6 14 0" fill="none" stroke="#14324A" stroke-width="2.5" stroke-linecap="round"/></svg><b>พ่อ</b><i>ยังไม่โหวต</i></button></div>
-  <p id="net" class="net" role="status">กำลังเชื่อมต่อ…</p>
+  <p id="net" class="net" role="status" hidden>กำลังเชื่อมต่อ…</p>
   <p id="vmsg" role="status">กดรูปตัวเองก่อน แล้วค่อยกดปุ่มอันดับ</p>
 </section>
 
@@ -158,9 +158,9 @@ a{color:var(--rain)}
 <section class="res" aria-labelledby="h-res">
   <h2 id="h-res">เฉลยผลโหวต</h2>
   <p id="count" role="status">โหวตแล้ว 0 จาก 4 คน</p>
-  <details class="fb"><summary>ถ้าเครื่องไหนออนไลน์ไม่ได้ ใช้รหัสลับแทน</summary>
+  <details class="fb" open><summary>คนที่โหวตจากเครื่องอื่น: วางรหัสลับที่นี่</summary>
   <div class="imp">
-    <label for="code">วางรหัสลับของคนที่โหวตจากเครื่องที่ออนไลน์ไม่ได้</label>
+    <label for="code">วางข้อความที่มีรหัสลับ (ขึ้นต้นด้วย V17.) ได้ทั้งข้อความ</label>
     <textarea id="code" rows="2" autocomplete="off" placeholder="V17...."></textarea>
     <button class="ghost" id="addCode">รับคะแนนจากรหัสนี้</button>
     <p id="cmsg" class="note" role="status"></p>
@@ -194,7 +194,7 @@ var OPTS=[{"id": "H", "n": "Tokyo Sea Life Park", "m": 9, "z": "T", "where": "Ka
 var VOTERS=[{"k": "kid", "n": "ลูก"}, {"k": "mom", "n": "แม่"}, {"k": "aunt", "n": "น้า"}, {"k": "dad", "n": "พ่อ"}];
 var ZONES=[["T","ใกล้โรงแรมและทางผ่านโตเกียว","เที่ยวก่อน แล้วค่อยขับไปฟูจิ"],["W","ระหว่างทางไปฟูจิ","แวะกลางทาง"],["K","ที่คาวากุจิโกะ","ขับไปก่อน แล้วเที่ยวที่นั่น"]];
 var W=[3,2,1],KEY="vote17pub",NT="https://ntfy.sh/",TOPIC="pv17-4cv1mr0ii7o1hejr";
-var Q=[],SINCE=null,SEEN={},ES=null,RT=null,BACK=6000,BUSY=false,ONLINE=false;
+var SYNC=false,Q=[],SINCE=null,SEEN={},ES=null,RT=null,BACK=6000,BUSY=false,ONLINE=false;
 var S={votes:{},cur:null,draft:[null,null,null],revealed:false,last:null};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -227,7 +227,7 @@ function render(){
  for(var r=0;r<3;r++)$("s"+r).textContent=S.draft[r]?optName(S.draft[r]):"ยังไม่เลือก";
  var full=S.draft[0]&&S.draft[1]&&S.draft[2];$("send").disabled=!full;
  if(S.cur)$("send").textContent=full?"ส่งคะแนนของ"+vName(S.cur):"เลือกให้ครบ 3 อันดับ";
- var n=nVoted(),names=VOTERS.filter(function(v){return S.votes[v.k]}).map(function(v){return v.n});$("count").textContent="โหวตแล้ว "+n+" จาก 4 คน"+(n?": "+names.join(" "):"");
+ var n=nVoted(),names=VOTERS.filter(function(v){return S.votes[v.k]}).map(function(v){return v.n});$("count").textContent="มีคะแนนในเครื่องนี้ "+n+" จาก 4 คน"+(n?": "+names.join(" "):"");
  if(n<4)S.revealed=false;
  $("reveal").disabled=n<4;$("reveal").textContent=n<4?"เฉลยได้เมื่อครบ 4 คน (ตอนนี้ "+n+" คน)":"เฉลย 3 อันดับแรก";
  $("out").hidden=!S.revealed;
@@ -242,7 +242,7 @@ function addCode(){var txt=$("code").value||"",found=txt.match(/V17\.[A-Za-z0-9+
  if(ok.length){save();$("code").value="";$("cmsg").textContent="รับคะแนนของ "+ok.join(" ")+" แล้ว"}else $("cmsg").textContent="รหัสไม่ถูกต้อง ลองคัดลอกใหม่ทั้งข้อความ";render()}
 function setNet(on){ONLINE=on;var e=$("net");e.className="net "+(on?"on":"off");e.textContent=on?"ออนไลน์ ทุกเครื่องเห็นตรงกัน":"ออฟไลน์ กำลังต่อใหม่ โหวตในเครื่องนี้ไว้ก่อนได้ จะส่งให้เองเมื่อกลับมาออนไลน์"}
 function queue(x){if(x.t==="x")Q=[];else if(x.t==="v")Q=Q.filter(function(y){return !(y.t==="v"&&y.k===x.k)});else Q=Q.filter(function(y){return y.t!=="r"});Q.push(x);save();flush()}
-function flush(){if(BUSY||!Q.length||!window.fetch)return;BUSY=true;var x=Q[0],body=x.t==="v"?x.c:(x.t==="x"?"V17X":"V17R");
+function flush(){if(!SYNC||BUSY||!Q.length||!window.fetch)return;BUSY=true;var x=Q[0],body=x.t==="v"?x.c:(x.t==="x"?"V17X":"V17R");
  fetch(NT+TOPIC,{method:"POST",body:body}).then(function(r){if(!r.ok)throw new Error("http");return r.text()}).then(function(){BUSY=false;if(Q[0]===x)Q.shift();save();flush()}).catch(function(){BUSY=false;setTimeout(flush,8000)})}
 function apply(m){
  if(m==="V17X"){S.votes={};S.revealed=false;S.last=null}
@@ -250,7 +250,7 @@ function apply(m){
  else if(/^V17\.[A-Za-z0-9+\/]+$/.test(m)){var v=dec(m);if(!v)return;S.votes[v.k]=v.p}
  else return;
  save();render()}
-function connect(){if(!window.EventSource){setNet(false);return}clearTimeout(RT);try{if(ES)ES.close()}catch(e){}
+function connect(){if(!SYNC){$("net").hidden=true;return}if(!window.EventSource){setNet(false);return}clearTimeout(RT);try{if(ES)ES.close()}catch(e){}
  var es=ES=new EventSource(NT+TOPIC+"/sse?since="+encodeURIComponent(SINCE||"12h"));
  es.onopen=function(){BACK=6000;setNet(true);flush()};
  es.onmessage=function(e){var d;try{d=JSON.parse(e.data)}catch(x){return}if(!d||d.event!=="message"||!d.id||SEEN[d.id])return;SEEN[d.id]=1;SINCE=d.id;apply(String(d.message||""));save()};
@@ -261,7 +261,7 @@ function rank(id,r){if(!S.cur){msg("กดรูปตัวเองก่อ�
  if(S.draft[r]===id){S.draft[r]=null}else{for(var i=0;i<3;i++)if(S.draft[i]===id)S.draft[i]=null;S.draft[r]=id}render()}
 function send(){if(!S.cur||!validPicks(S.draft))return;var k=S.cur;S.votes[k]=S.draft.slice();S.last=k;S.cur=null;S.draft=[null,null,null];save();queue({t:"v",k:k,c:enc(k,S.votes[k])});
  var left=VOTERS.filter(function(v){return !S.votes[v.k]}).map(function(v){return v.n});
- msg(left.length?"ส่งคะแนนแบบลับแล้ว · ยังไม่โหวต: "+left.join(" "):"ครบทุกคนแล้ว เลื่อนลงไปกดเฉลย");render();
+ msg(left.length?"บันทึกแบบลับแล้ว ส่งเครื่องให้คนถัดไปได้เลย · ยังไม่มีคะแนนในเครื่องนี้: "+left.join(" "):"ครบทุกคนแล้ว เลื่อนลงไปกดเฉลย");render();
  (left.length?$("h-voters"):$("h-res")).scrollIntoView({block:"start"})}
 function share(text,where){var url=location.origin+location.pathname;var full=text+"\n"+url;
  function done(m){$(where).textContent=m}
@@ -271,6 +271,10 @@ function mineText(){return"โหวตที่เที่ยววันฝ�
 function allText(){var t=totals();var s="เฉลยผลโหวตที่เที่ยววันฝน 17 ธ.ค.\n";t.slice(0,3).forEach(function(x,i){s+="อันดับ "+(i+1)+": "+x.n+" "+x.pts+" คะแนน\n"});return s.trim()}
 function resetAll(){S.votes={};S.cur=null;S.draft=[null,null,null];S.revealed=false;S.last=null;save();queue({t:"x"});msg("ล้างคะแนนแล้ว กดรูปตัวเองเพื่อเริ่มใหม่");$("ask").hidden=true;render()}
 build();load();
+(function(){var h="";try{h=decodeURIComponent(location.hash||"")}catch(e){}var f=h.match(/V17\.[A-Za-z0-9+\/]+/g),ok=[];if(!f)return;
+ f.forEach(function(c){var v=dec(c);if(v){S.votes[v.k]=v.p;ok.push(vName(v.k))}});
+ if(ok.length){save();$("vmsg").textContent="รับคะแนนของ "+ok.join(" ")+" จากลิงก์แล้ว"}
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}})();
 VOTERS.forEach(function(v){$("v-"+v.k).addEventListener("click",function(){pick(v.k)})});
 OPTS.forEach(function(o){[0,1,2].forEach(function(r){$("r-"+o.id+"-"+r).addEventListener("click",function(){rank(o.id,r)})})});
 $("send").addEventListener("click",send);
