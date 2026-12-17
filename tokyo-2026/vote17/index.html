@@ -131,8 +131,8 @@ a{color:var(--rain)}
     <div class="medal m2"><b>2 คะแนน</b><span>อันดับ 2</span></div>
     <div class="medal m3"><b>1 คะแนน</b><span>อันดับ 3</span></div>
   </div>
-  <ol class="how"><li>กดรูปตัวเอง</li><li>กดปุ่มอันดับ 1 2 3 บนที่ที่ชอบ</li><li>กดส่งคะแนน แล้วกดปุ่มเขียวส่ง "รหัสลับ" เข้า LINE กลุ่ม</li></ol>
-  <p class="note"><b>โหวตลับ:</b> ส่งแล้วหน้าจอจะไม่โชว์ว่าใครเลือกอะไร ข้อความที่ส่งเข้า LINE มีแต่รหัสลับ คนรวมคะแนนเอารหัสของทุกคนไปวางในช่อง "รับคะแนนจากรหัสลับ" ด้านล่าง พอครบ 4 คนจึงกดเฉลยได้ หรือจะโหวตเครื่องเดียวแล้วส่งต่อกันก็ได้</p>
+  <ol class="how"><li>กดรูปตัวเอง</li><li>กดปุ่มอันดับ 1 2 3 บนที่ที่ชอบ</li><li>กดส่งคะแนน แล้วส่งเครื่องให้คนถัดไป</li></ol>
+  <p class="note"><b>โหวตลับ:</b> ส่งแล้วหน้าจอจะไม่โชว์ว่าใครเลือกอะไร ใช้เครื่องเดียวส่งต่อกันจนครบ 4 คน แล้วกดเฉลย ไม่ต้องส่งอะไรเข้า LINE</p>
 </section>
 
 <section class="sec" aria-labelledby="h-voters">
@@ -151,10 +151,11 @@ a{color:var(--rain)}
   <h2 id="h-res">เฉลยผลโหวต</h2>
   <p id="count" role="status">โหวตแล้ว 0 จาก 4 คน</p>
   <div class="imp">
-    <label for="code"><b>รับคะแนนจากรหัสลับ</b> (วางข้อความจาก LINE ได้ทั้งข้อความ)</label>
+    <label for="code"><b>ถ้าโหวตคนละเครื่อง</b> (ไม่บังคับ) วางรหัสลับของคนที่โหวตจากเครื่องอื่นที่นี่</label>
     <textarea id="code" rows="2" autocomplete="off" placeholder="V17...."></textarea>
     <button class="ghost" id="addCode">รับคะแนนจากรหัสนี้</button>
     <p id="cmsg" class="note" role="status"></p>
+    <div id="bar2" hidden><button class="ghost" id="shareMine">ส่งรหัสลับ</button><p id="mmsg" class="note" role="status"></p></div>
   </div>
   <button class="big" id="reveal" disabled>เฉลย 3 อันดับแรก</button>
   <div id="out" hidden>
@@ -174,9 +175,6 @@ a{color:var(--rain)}
     <div class="slots"><span><b>อันดับ 1</b><i id="s0">ยังไม่เลือก</i></span><span><b>อันดับ 2</b><i id="s1">ยังไม่เลือก</i></span><span><b>อันดับ 3</b><i id="s2">ยังไม่เลือก</i></span></div>
     <button id="send" disabled>ส่งคะแนน</button>
   </div>
-</div>
-<div class="bar" id="bar2" hidden>
-  <div class="in"><button class="line" id="shareMine">ส่งผลโหวตของฉันเข้า LINE</button></div>
 </div>
 </main>
 <script>
@@ -212,7 +210,7 @@ function render(){
  VOTERS.forEach(function(v){var b=$("v-"+v.k);b.setAttribute("aria-pressed",S.cur===v.k?"true":"false");var done=!!S.votes[v.k];b.classList.toggle("done",done);b.querySelector("i").textContent=S.cur===v.k?"กำลังโหวต":(done?"โหวตแล้ว":"ยังไม่โหวต")});
  OPTS.forEach(function(o){var card=$("o-"+o.id);card.classList.remove("r0","r1","r2");for(var r=0;r<3;r++){var on=!!S.cur&&S.draft[r]===o.id;$("r-"+o.id+"-"+r).setAttribute("aria-pressed",on?"true":"false");if(on)card.classList.add("r"+r)}});
  $("bar").hidden=!S.cur;$("bar2").hidden=!!S.cur||!S.last||!S.votes[S.last];
- if(S.last&&S.votes[S.last])$("shareMine").textContent="ส่งรหัสลับของ"+vName(S.last)+"เข้า LINE";
+ if(S.last&&S.votes[S.last])$("shareMine").textContent="ส่งรหัสลับของ"+vName(S.last)+"ไปเครื่องอื่น";
  for(var r=0;r<3;r++)$("s"+r).textContent=S.draft[r]?optName(S.draft[r]):"ยังไม่เลือก";
  var full=S.draft[0]&&S.draft[1]&&S.draft[2];$("send").disabled=!full;
  if(S.cur)$("send").textContent=full?"ส่งคะแนนของ"+vName(S.cur):"เลือกให้ครบ 3 อันดับ";
@@ -235,7 +233,7 @@ function rank(id,r){if(!S.cur){msg("กดรูปตัวเองก่อ�
  if(S.draft[r]===id){S.draft[r]=null}else{for(var i=0;i<3;i++)if(S.draft[i]===id)S.draft[i]=null;S.draft[r]=id}render()}
 function send(){if(!S.cur||!validPicks(S.draft))return;var k=S.cur;S.votes[k]=S.draft.slice();S.last=k;S.cur=null;S.draft=[null,null,null];save();
  var left=VOTERS.filter(function(v){return !S.votes[v.k]}).map(function(v){return v.n});
- msg(left.length?"บันทึกแบบลับแล้ว กดปุ่มเขียวเพื่อส่งรหัสลับเข้า LINE · ยังไม่มีคะแนนในเครื่องนี้: "+left.join(" "):"ครบทุกคนแล้ว เลื่อนลงไปกดเฉลย");render();
+ msg(left.length?"บันทึกแบบลับแล้ว ส่งเครื่องให้คนถัดไปได้เลย · ยังไม่โหวต: "+left.join(" "):"ครบทุกคนแล้ว เลื่อนลงไปกดเฉลย");render();
  (left.length?$("h-voters"):$("h-res")).scrollIntoView({block:"start"})}
 function share(text,where){var url=location.origin+location.pathname;var full=text+"\n"+url;
  function done(m){$(where).textContent=m}
@@ -248,7 +246,7 @@ build();load();
 VOTERS.forEach(function(v){$("v-"+v.k).addEventListener("click",function(){pick(v.k)})});
 OPTS.forEach(function(o){[0,1,2].forEach(function(r){$("r-"+o.id+"-"+r).addEventListener("click",function(){rank(o.id,r)})})});
 $("send").addEventListener("click",send);
-$("shareMine").addEventListener("click",function(){if(S.last&&S.votes[S.last])share(mineText(),"vmsg")});
+$("shareMine").addEventListener("click",function(){if(S.last&&S.votes[S.last])share(mineText(),"mmsg")});
 $("shareAll").addEventListener("click",function(){share(allText(),"smsg")});
 $("reveal").addEventListener("click",function(){if(nVoted()<4)return;S.revealed=true;save();render();$("h-res").scrollIntoView({block:"start"})});
 $("addCode").addEventListener("click",addCode);
