@@ -106,6 +106,8 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
 .mapbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
 .mapbtns .btn{font-size:14px;padding:6px 4px}
 .mapbtns .btn{background:#fff;border:2px solid var(--ink)}
+.imgbtn{background:var(--pinksoft);border:2px solid var(--pink);margin-top:10px}
+.maphint b{color:var(--ink)}
 .maphint{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
 .dirs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
 .dir{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;min-height:52px}
@@ -156,6 +158,8 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
     <div class="mapbox"><div id="map" role="img" aria-label="แผนที่ร้านสะดวกซื้อ 6 ร้านรอบที่พัก ด้านบนคือทิศเหนือ"></div><div class="north" aria-hidden="true"><i>▲</i>เหนือ</div></div>
     <div class="mapbtns"><button class="btn" type="button" id="loc">📍 ฉันอยู่ไหน</button><button class="btn" type="button" id="near">🔍 ร้านใกล้</button><button class="btn" type="button" id="fit">🗺️ ครบ 6 ร้าน</button></div>
     <p class="maphint">ด้านบนของแผนที่คือทิศเหนือเสมอ · 🏠 คือที่พัก · วงประคือระยะเส้นตรง 150 ม. และ 400 ม. จากที่พัก · แตะหมุดเพื่อดูชื่อร้านและนำทาง · กด "ร้านใกล้" เพื่อซูมดูร้านที่ 1 และ 2 ข้างที่พัก</p>
+    <p class="maphint"><b>จุดสังเกต:</b> ถนนใหญ่ที่มีทางด่วนยกระดับอยู่ข้างบนคือถนน Showa-dori ที่พักอยู่ริมถนนนี้ · ร้านที่ 1 และ 2 อยู่ริมถนนเดียวกัน ฝั่งเดียวกับที่พัก ไม่ต้องข้ามถนนใหญ่ · ร้านที่ 5 และ 6 อยู่ที่สี่แยก Iriya ทางทิศเหนือ</p>
+    <a class="btn imgbtn" href="map.jpg" target="_blank" rel="noopener">🖼️ เปิดแผนที่แบบรูปภาพ (บันทึกหรือส่งต่อได้)</a>
     <ol class="dirs" id="dirs" aria-label="ทิศของแต่ละร้านเมื่อมองจากที่พัก"></ol>
     <p class="maphint">ลูกศรชี้ทิศจากที่พักไปร้าน โดยให้ด้านบนเป็นทิศเหนือเหมือนแผนที่ ถ้าไม่แน่ใจว่าหันหน้าไปทางไหน กด "ฉันอยู่ไหน" แล้วดูว่าจุดสีฟ้าขยับไปทางไหนตอนเดิน</p>
   </section>
