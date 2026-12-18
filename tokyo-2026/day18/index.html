@@ -168,7 +168,7 @@ h2{font-size:22px;color:var(--navy);margin:30px 0 6px;scroll-margin-top:62px}
 <h2 id="steps">รายละเอียดแต่ละที่</h2>
 <div id="list"></div>
 
-<p class="note">เวลาเปิดของ Starbucks มาจาก Google · วันเปิด รอบโชว์ และราคาของหมู่บ้านนินจามาจากเว็บทางการ · ข้อมูลรถบัส KABA และไฟประดับ Sagamiko มาจากประกาศของผู้ให้บริการและเว็บท่องเที่ยว เช็กเมื่อ 17–18 ธ.ค. · เวลาขับรถเป็นค่าประมาณ เปิด Google Maps ยืนยันก่อนออกแต่ละช่วง</p>
+<p class="note">เวลาเปิดของ Starbucks มาจาก Google · วันเปิด รอบโชว์ และราคาของหมู่บ้านนินจามาจากเว็บทางการ · เมนูและราคาของร้าน Kosaku มาจากเว็บทางการของร้าน · ข้อมูลรถบัส KABA และไฟประดับ Sagamiko มาจากประกาศของผู้ให้บริการและเว็บท่องเที่ยว เช็กเมื่อ 17–18 ธ.ค. · เวลาขับรถเป็นค่าประมาณ เปิด Google Maps ยืนยันก่อนออกแต่ละช่วง</p>
 </div>
 
 <script>
@@ -316,27 +316,40 @@ var S=[
   q:"Yamanakako no Kaba Amphibious Bus",
   pid:"ChIJUZFykPhvGWARmu84i2KlLW0",
   nav:"https://www.google.com/maps/dir/?api=1&destination=35.4068798,138.8758017&destination_place_id=ChIJUZFykPhvGWARmu84i2KlLW0&travelmode=driving"},
- {t:"17:00",
+ {t:"15:55",
+  kind:"drive",
+  n:"Koshu Hoto Kosaku",
+  sub:"สาขา Lake Yamanaka · มื้อกลางวันรอบบ่าย",
+  leg:"ขับราว 4 นาที",
+  stay:"50 นาที",
+  g:[["plate",OR,"โฮโตหม้อร้อน"],["house",WD,"นั่งพื้นเสื่อ"],["psign",BL,"จอดฟรี"]],
+  hl:"ร้านโฮโตเจ้าดังของยามานาชิ เส้นแบนหนาต้มในซุปมิโสะกับฟักทองและผัก เสิร์ฟทั้งหม้อ ตักแบ่งกันได้",
+  dol:["เปิด 11:00–20:00 ไม่ปิดพักบ่าย ไม่รับจอง","โฮโตฟักทอง かぼちゃほうとう 1,450 เยน เป็นจานขายดีที่สุด","โฮโตหมู 豚肉ほうとう 1,850 เยน · โฮโตเห็ด 茸ほうとう 2,100 เยน · ข้าวหน้าเทมปุระกุ้ง 海老天重 1,500 เยน","แม่กับน้าไม่กินเนื้อวัว เลี่ยง 辛口カルビほうとう","หม้อใหญ่ 4 คนสั่ง 3 หม้อกับข้าว 1 ที่ก็พอ ต้มสดรอ 15–20 นาที"],
+  dolh:"สั่งอะไรดี",
+  q:"Koshu Hoto Kosaku Lake Yamanaka",
+  pid:"ChIJibxEp2xlGWAR0OfkRQROpB0",
+  nav:"https://www.google.com/maps/dir/?api=1&destination=35.4139099,138.8603363&destination_place_id=ChIJibxEp2xlGWAR0OfkRQROpB0&travelmode=driving"},
+ {t:"17:55",
   kind:"drive",
   tk:["ซื้อบัตรที่หน้าประตู ช่วงไฟประดับเปิด 16:00–20:30","เข้าได้ถึง 30 นาทีก่อนปิด"],
   n:"Sagamiko Illumillion",
-  sub:"สวนสนุก Sagamiko MORI MORI · ออกจาก Yamanakako 15:50",
+  sub:"สวนสนุก Sagamiko MORI MORI · ออกจากร้าน 16:45",
   leg:"ขับราว 70 นาที",
-  stay:"ถึง 18:45",
-  g:[["firework",YL,"ไฟราว 6 ล้านดวง"],["lantern",RD,"อุโมงค์ไฟ ทุ่งไฟ"],["plate",OR,"มื้อเย็นในสวน"]],
+  stay:"ถึง 19:15",
+  g:[["firework",YL,"ไฟราว 6 ล้านดวง"],["lantern",RD,"อุโมงค์ไฟ ทุ่งไฟ"],["mug",OR,"ของว่างในสวน"]],
   hl:"งานไฟประดับบนเนินเขาริมทะเลสาบ Sagami เดินชมได้ทั้งเนิน และขึ้นชิงช้าสวรรค์มองจากด้านบนได้",
   dol:["อยู่กลางแจ้งทั้งหมด ค่ำ ๆ ราว 3°C ใส่ชุดกันหนาวให้ครบก่อนลงรถ","ที่จอดรถเสียเงิน","ถนนจากทางลงทางด่วนเข้าสวนแคบเป็นช่วง ๆ ขับช้า ๆ"],
   dolh:"ข้อควรรู้",
   q:"Sagamiko MORI MORI",
   pid:"ChIJyXPU3aoQGWARXZ9YlTwZ_SQ",
   nav:"https://www.google.com/maps/dir/?api=1&destination=35.604876,139.201065&destination_place_id=ChIJyXPU3aoQGWARXZ9YlTwZ_SQ&travelmode=driving"},
- {t:"18:45",
+ {t:"19:15",
   kind:"drive",
   n:"ขับเข้าโตเกียว",
   sub:"ทางด่วน Chuo ไปที่พักที่ Ueno",
   leg:"ขับราว 1 ชม. 45 นาที",
-  stay:"ถึงราว 20:30",
-  g:[["car",BL,"ทางด่วน Chuo"],["suitcase",RD,"เช็กอินที่ Ueno"],["pillow",PK,"นอน 22:00"]],
+  stay:"ถึงราว 21:00",
+  g:[["car",BL,"ทางด่วน Chuo"],["suitcase",RD,"เช็กอินที่ Ueno"],["pillow",PK,"ถึงแล้วเข้านอนเลย"]],
   hl:"เย็นวันศุกร์ขาเข้าโตเกียวอาจช้ากว่าปกติ ถ้าลูกหลับในรถ ให้เตรียมของที่ต้องใช้คืนนี้ไว้ในกระเป๋าใบเดียว",
   dol:["พรุ่งนี้มีโปรแกรมช่วงเช้า คืนนี้เข้านอนไม่เกิน 22:00"],
   dolh:"ข้อควรรู้"}
