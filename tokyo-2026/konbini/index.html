@@ -70,6 +70,13 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
 .coord{font-size:12.5px;color:var(--muted);margin-top:7px;font-variant-numeric:tabular-nums}
 .coord a{text-decoration:underline;text-underline-offset:2px}
 
+.shop{scroll-margin-top:118px}
+.shop.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,60%{box-shadow:0 0 0 5px var(--c)}100%{box-shadow:0 0 0 0 transparent}}
+.btn.back{width:100%;margin-top:9px;background:var(--cs);min-height:42px;font-size:14.5px}
+.tomap{position:fixed;left:12px;bottom:14px;z-index:30;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2);min-height:42px}
+@media (prefers-reduced-motion:reduce){.shop.flash{animation:none;box-shadow:0 0 0 4px var(--c)}}
+
 /* หมวดของแนะนำ */
 .cat{margin-top:16px}
 .cat h3{font-size:17px;display:flex;align-items:center;gap:7px}
@@ -225,7 +232,7 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
         <g><circle cx="150" cy="440" r="23" fill="#fff" stroke="#FF8FA3" stroke-width="5"/><text x="150" y="449" text-anchor="middle" font-size="25">🏠</text><text x="150" y="482" text-anchor="middle" class="pl">ที่พัก</text></g>
         <g id="pins"></g>
       </svg>
-      <p class="maphint">ด้านบนคือทิศเหนือ · ภาพจำลองวาดให้ดูง่าย ตำแหน่งร้านวางตามพิกัดจริง ถนนเล็กไม่ได้วาด · เส้นประชี้ทิศจากที่พักไปร้าน ไม่ใช่เส้นทางเดิน</p>
+      <p class="maphint">แตะหมุดเลขแล้วหน้าจอจะเลื่อนไปที่ร้านนั้น · ด้านบนคือทิศเหนือ · ภาพจำลองวาดให้ดูง่าย ตำแหน่งร้านวางตามพิกัดจริง ถนนเล็กไม่ได้วาด · เส้นประชี้ทิศจากที่พักไปร้าน ไม่ใช่เส้นทางเดิน</p>
     </div>
 
     <div id="real" class="hide">
@@ -302,6 +309,7 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
   <p class="foot">ของแนะนำเช็กจากข่าวและประกาศของแต่ละเชนเมื่อ 18 ธ.ค. 2026 · ป้าย "ถูกปากคนไทย" คัดจากลักษณะรสชาติ (เผ็ด เค็ม กระเทียม ของทอด) ไม่ใช่ผลสำรวจ · ยังไม่ได้เห็นชั้นวางของสาขาเหล่านี้จริง ของบางอย่างอาจหมดหรือไม่มีในบางสาขา · ราคาเป็นราคาโดยประมาณ · เวลาเดินของร้านที่ 1–4 ประมาณจากระยะทางบนแผนที่ · ปุ่ม "รูป" เปิดผลค้นหารูปสินค้าใน Google</p>
 </div>
 
+<button class="tomap hide" id="tomap" type="button" data-back="1">🗺️ กลับแผนที่</button>
 <button class="count hide" id="count" type="button"></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -456,11 +464,11 @@ CHAINS.forEach(function(ch){
   h+='<p class="tagline">'+ch.line+'</p>';
   ch.shops.forEach(function(s){
     var co=s.lat+", "+s.lng;
-    h+='<article class="shop"><h3><span class="num">'+s.n+'</span><span>'+esc(s.name)+'</span></h3>';
+    h+='<article class="shop" id="shop-'+s.n+'"><h3><span class="num">'+s.n+'</span><span>'+esc(s.name)+'</span></h3>';
     h+='<div class="meta">เดิน <b>'+esc(s.walk)+'</b> · '+esc(s.dist)+'</div>';
     h+='<div class="feats">'+s.feats.map(function(f){return '<span class="feat">'+esc(f)+'</span>'}).join("")+'</div>';
     h+='<div class="btns"><a class="btn go" href="'+nav(s)+'" target="_blank" rel="noopener">🚶 นำทางเดิน</a><button class="btn cp" type="button" data-co="'+co+'">📋 คัดลอกพิกัด</button></div>';
-    h+='<div class="coord">พิกัด '+co+' · <a href="'+place(s)+'" target="_blank" rel="noopener">ดูรูปหน้าร้านใน Google Maps</a></div></article>';
+    h+='<div class="coord">พิกัด '+co+' · <a href="'+place(s)+'" target="_blank" rel="noopener">ดูรูปหน้าร้านใน Google Maps</a></div><button class="btn back" type="button" data-back="1">🗺️ กลับไปแผนที่</button></article>';
   });
   CATS.forEach(function(c0){
     var c=(ch.cats&&ch.cats[c0[0]])?[c0[0]].concat(ch.cats[c0[0]]):c0;
@@ -517,8 +525,17 @@ function select(i){
    +'<a class="btn sec" href="#'+x.ch.id+'">🛒 ของแนะนำ</a><button class="btn cp" type="button" data-co="'+co+'">📋 คัดลอกพิกัด</button></div>';
 }
 var pinsEl=document.getElementById("pins");
-pinsEl.addEventListener("click",function(e){var g=e.target.closest(".pin");if(g)select(+g.getAttribute("data-i"))});
-pinsEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var g=e.target.closest(".pin");if(g){e.preventDefault();select(+g.getAttribute("data-i"))}}});
+/* ไกลเกิน 2 จอให้กระโดดทันที จะได้ไม่ต้องรอเลื่อนยาว */
+function jumpTo(el){var far=Math.abs(el.getBoundingClientRect().top)>window.innerHeight*2;try{el.scrollIntoView({block:"start",behavior:far?"instant":"smooth"})}catch(e){el.scrollIntoView(true)}}
+function goShop(i){var el=document.getElementById("shop-"+SHOPS[i].s.n);if(!el)return;
+  var f=document.querySelector('#filter [data-f="all"]');if(f&&!f.classList.contains("on"))f.click();
+  setTimeout(function(){jumpTo(el);el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")},180)}
+pinsEl.addEventListener("click",function(e){var g=e.target.closest(".pin");if(g){var i=+g.getAttribute("data-i");select(i);goShop(i)}});
+pinsEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var g=e.target.closest(".pin");if(g){e.preventDefault();var i=+g.getAttribute("data-i");select(i);goShop(i)}}});
+document.addEventListener("click",function(e){if(e.target.closest("[data-back]")){jumpTo(document.getElementById("mapsec"))}});
+(function(){var tm=document.getElementById("tomap"),ms=document.getElementById("mapsec");
+  if("IntersectionObserver" in window){new IntersectionObserver(function(en){tm.classList.toggle("hide",en[0].isIntersecting)},{threshold:0.15}).observe(document.getElementById("town"))}
+  else{tm.classList.remove("hide")}})();
 select(0);
 
 var map=null,marks=[],bounds=null,me=null,meAcc=null;
