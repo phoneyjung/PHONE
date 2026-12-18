@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
 <style>
 :root{--bg:#FFF8EF;--card:#FFFFFF;--line:#F1E4D3;--ink:#3B2F2A;--muted:#7A6A60;
 --pink:#FF8FA3;--pinksoft:#FFE9EE;--warn:#C7361F;--warnsoft:#FDE8E2;--ok:#2E7D5B;
@@ -90,6 +91,32 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
 .beef b{color:var(--warn)}
 .hide{display:none!important}
 
+/* แผนที่ */
+.mapsec{margin-top:20px;scroll-margin-top:112px}
+.mapsec h2{font-size:21px}
+.mapbox{position:relative;margin-top:10px;border-radius:22px;overflow:hidden;border:2.5px solid #F3C9D2;background:#F4EFE6}
+#map{height:340px;width:100%;z-index:1}
+.leaflet-container{font-family:'IBM Plex Sans Thai Looped',sans-serif}
+.north{position:absolute;right:10px;top:10px;z-index:500;background:#fff;border-radius:14px;padding:5px 10px 4px;font-family:'Mali',sans-serif;font-size:13px;font-weight:700;text-align:center;line-height:1.15;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
+.north i{display:block;font-style:normal;color:var(--warn);font-size:17px;line-height:1}
+.mk{width:32px;height:32px;border-radius:50%;color:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;font:700 16px 'Mali',sans-serif}
+.mk.home{width:30px;height:30px;background:#fff;border-color:var(--pink);font-size:15px}
+.pop b{font-family:'Mali',sans-serif;font-size:15px}
+.pop a{display:inline-block;margin-top:6px;background:var(--ink);color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;text-decoration:none;font-size:14px}
+.mapbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.mapbtns .btn{font-size:14px;padding:6px 4px}
+.mapbtns .btn{background:#fff;border:2px solid var(--ink)}
+.maphint{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
+.dirs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.dir{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;min-height:52px}
+.dir .mk{flex:0 0 auto;box-shadow:none;border:0;width:30px;height:30px}
+.dir .dn{flex:1;min-width:0;font-size:14.5px;line-height:1.35}
+.dir .dn b{display:block;font-size:15px}
+.dir .dn span{color:var(--muted)}
+.arrow{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#FFF1C9;display:grid;place-items:center}
+.arrow svg{width:24px;height:24px}
+.sch text{font-family:'Mali',sans-serif;font-weight:700}
+
 /* คู่มือ */
 .guide{margin-top:30px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;scroll-margin-top:112px}
 .guide h2{font-size:20px}
@@ -121,6 +148,17 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
     <b>🌙 รีบ ๆ คืนนี้</b>
     <p>ออกจากตึกแล้วเดินไม่ถึง 100 เมตร มี <a href="#seven">7-Eleven (ร้านที่ 1)</a> กับ <a href="#lawson">LAWSON (ร้านที่ 2)</a> ไปสองร้านนี้ก็ได้ของครบ</p>
   </div>
+</div>
+
+<div class="wrap">
+  <section class="mapsec" id="mapsec">
+    <h2>🗺️ แผนที่ร้านรอบที่พัก</h2>
+    <div class="mapbox"><div id="map" role="img" aria-label="แผนที่ร้านสะดวกซื้อ 6 ร้านรอบที่พัก ด้านบนคือทิศเหนือ"></div><div class="north" aria-hidden="true"><i>▲</i>เหนือ</div></div>
+    <div class="mapbtns"><button class="btn" type="button" id="loc">📍 ฉันอยู่ไหน</button><button class="btn" type="button" id="near">🔍 ร้านใกล้</button><button class="btn" type="button" id="fit">🗺️ ครบ 6 ร้าน</button></div>
+    <p class="maphint">ด้านบนของแผนที่คือทิศเหนือเสมอ · 🏠 คือที่พัก · วงประคือระยะเส้นตรง 150 ม. และ 400 ม. จากที่พัก · แตะหมุดเพื่อดูชื่อร้านและนำทาง · กด "ร้านใกล้" เพื่อซูมดูร้านที่ 1 และ 2 ข้างที่พัก</p>
+    <ol class="dirs" id="dirs" aria-label="ทิศของแต่ละร้านเมื่อมองจากที่พัก"></ol>
+    <p class="maphint">ลูกศรชี้ทิศจากที่พักไปร้าน โดยให้ด้านบนเป็นทิศเหนือเหมือนแผนที่ ถ้าไม่แน่ใจว่าหันหน้าไปทางไหน กด "ฉันอยู่ไหน" แล้วดูว่าจุดสีฟ้าขยับไปทางไหนตอนเดิน</p>
+  </section>
 </div>
 
 <nav class="bar" aria-label="ทางลัด">
@@ -166,6 +204,7 @@ h1,h2,h3{font-family:'Mali','IBM Plex Sans Thai Looped',sans-serif;line-height:1
 <button class="count hide" id="count" type="button"></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 var HOME={lat:35.7168468,lng:139.7817969};
 var CATS=[["meal","🍱","มื้อหลัก"],["snack","🍡","ของกินเล่น"],["goods","🧴","ของใช้"]];
@@ -279,7 +318,7 @@ var got={};
 try{got=JSON.parse(localStorage.getItem("kb-got")||"{}")||{}}catch(e){got={}}
 function save(){try{localStorage.setItem("kb-got",JSON.stringify(got))}catch(e){}}
 
-var h="",jump="";
+var h="",jump='<a class="chip" href="#mapsec">🗺️ แผนที่</a>';
 CHAINS.forEach(function(ch){
   jump+='<a class="chip" href="#'+ch.id+'" style="--c:'+ch.c+'"><span class="dot"></span>'+esc(ch.name)+'</a>';
   h+='<section class="chain" id="'+ch.id+'" style="--c:'+ch.c+';--cs:'+ch.cs+'">';
@@ -312,6 +351,71 @@ CHAINS.forEach(function(ch){
 jump+='<a class="chip" href="#read">🔎 อ่านฉลาก</a><a class="chip" href="#say">💬 คำที่ใช้</a>';
 document.getElementById("main").innerHTML=h;
 document.getElementById("jump").innerHTML=jump;
+
+/* ---------- แผนที่ ---------- */
+var SHOPS=[];CHAINS.forEach(function(ch){ch.shops.forEach(function(s){SHOPS.push({s:s,ch:ch})})});
+SHOPS.sort(function(a,b){return a.s.n-b.s.n});
+var DIRN=["ทิศเหนือ","ทิศตะวันออกเฉียงเหนือ","ทิศตะวันออก","ทิศตะวันออกเฉียงใต้","ทิศใต้","ทิศตะวันตกเฉียงใต้","ทิศตะวันตก","ทิศตะวันตกเฉียงเหนือ"];
+function meters(s){var dN=(s.lat-HOME.lat)*111320,dE=(s.lng-HOME.lng)*111320*Math.cos(HOME.lat*Math.PI/180);return{dN:dN,dE:dE}}
+function bearing(s){var m=meters(s);return (Math.atan2(m.dE,m.dN)*180/Math.PI+360)%360}
+var dh="";
+SHOPS.forEach(function(x,i){var b=bearing(x.s);
+  dh+='<li><button class="dir" type="button" data-i="'+i+'"><span class="mk" style="background:'+x.ch.c+'">'+x.s.n+'</span><span class="dn"><b>'+esc(x.s.name)+'</b><span>'+DIRN[Math.round(b/45)%8]+'ของที่พัก · เดิน '+esc(x.s.walk)+'</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate('+b.toFixed(0)+'deg)"><path d="M12 2l7 10h-4.5v10h-5V12H5z" fill="#C7361F"/></svg></span></button></li>';
+});
+document.getElementById("dirs").innerHTML=dh;
+
+var map=null,marks=[],bounds=null,me=null,meAcc=null;
+function popup(x){return '<div class="pop"><b>'+x.s.n+'. '+esc(x.s.name)+'</b><br>เดิน '+esc(x.s.walk)+' · '+esc(x.s.dist)+'<br><a href="'+nav(x.s)+'" target="_blank" rel="noopener">🚶 นำทางเดิน</a></div>'}
+function fitAll(){if(map&&bounds){map.invalidateSize();map.fitBounds(bounds,{padding:[34,34],maxZoom:18})}}
+function initMap(){
+  var el=document.getElementById("map");
+  map=L.map(el,{zoomControl:true,attributionControl:true,zoomSnap:.25}).setView([HOME.lat,HOME.lng],16);
+  var loaded=false,errs=0,alt=false;
+  var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  osm.on("tileload",function(){loaded=true});
+  osm.on("tileerror",function(){if(++errs>=3&&!loaded&&!alt){alt=true;map.removeLayer(osm);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles &copy; Esri"}).addTo(map)}});
+  L.control.scale({imperial:false,position:"bottomleft"}).addTo(map);
+  [150,400].forEach(function(r){L.circle([HOME.lat,HOME.lng],{radius:r,color:"#FF8FA3",weight:2,dashArray:"6 7",fill:false,interactive:false}).addTo(map)});
+  var pts=[[HOME.lat,HOME.lng]];
+  L.marker([HOME.lat,HOME.lng],{icon:L.divIcon({className:"",html:'<div class="mk home">🏠</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:-500}).addTo(map).bindPopup('<div class="pop"><b>ที่พัก</b><br>จุดเริ่มเดิน</div>');
+  SHOPS.forEach(function(x){
+    var m=L.marker([x.s.lat,x.s.lng],{icon:L.divIcon({className:"",html:'<div class="mk" style="background:'+x.ch.c+'">'+x.s.n+'</div>',iconSize:[32,32],iconAnchor:[16,16]})}).addTo(map).bindPopup(popup(x));
+    marks.push(m);pts.push([x.s.lat,x.s.lng]);
+  });
+  bounds=L.latLngBounds(pts);fitAll();
+  if("ResizeObserver" in window){var lw=el.clientWidth;new ResizeObserver(function(){var w=el.clientWidth;if(w>60&&Math.abs(w-lw)>2){lw=w;fitAll()}}).observe(el)}
+  map.on("locationfound",function(e){
+    if(me){map.removeLayer(me);map.removeLayer(meAcc)}
+    meAcc=L.circle(e.latlng,{radius:Math.min(e.accuracy,120),color:"#1F7FD1",weight:1,fillOpacity:.12,interactive:false}).addTo(map);
+    me=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:3,fillColor:"#1F7FD1",fillOpacity:1}).addTo(map).bindPopup("คุณอยู่ตรงนี้");
+    var far=e.latlng.distanceTo([HOME.lat,HOME.lng]);
+    if(far<1500){map.fitBounds(L.latLngBounds(pts.concat([[e.latlng.lat,e.latlng.lng]])),{padding:[34,34],maxZoom:18});toast("จุดสีฟ้าคือตำแหน่งของคุณ")}
+    else{toast("ตอนนี้คุณอยู่ห่างจากที่พักราว "+(far/1000).toFixed(1)+" กม.")}
+  });
+  map.on("locationerror",function(){toast("หาตำแหน่งไม่ได้ ให้อนุญาตตำแหน่งในเบราว์เซอร์ก่อน")});
+}
+/* ถ้าโหลดตัวแผนที่ไม่ได้เลย วาดผังจากพิกัดจริงแทน (ด้านบนคือทิศเหนือ) */
+function schematic(){
+  var S=.36,cx=150,cy=305,o='<svg class="sch" viewBox="0 0 360 340" width="100%" height="340" role="img" aria-label="ผังตำแหน่งร้าน ด้านบนคือทิศเหนือ">';
+  [150,400].forEach(function(r){o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*S)+'" fill="none" stroke="#FF8FA3" stroke-width="2" stroke-dasharray="6 7"/><text x="'+(cx-r*S+6)+'" y="'+(cy-4)+'" font-size="11" fill="#B4536A">'+r+' ม.</text>'});
+  SHOPS.forEach(function(x){var m=meters(x.s),X=cx+m.dE*S,Y=cy-m.dN*S;o+='<circle cx="'+X+'" cy="'+Y+'" r="13" fill="'+x.ch.c+'" stroke="#fff" stroke-width="3"/><text x="'+X+'" y="'+(Y+5)+'" font-size="14" fill="#fff" text-anchor="middle">'+x.s.n+'</text>'});
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#fff" stroke="#FF8FA3" stroke-width="3"/><text x="'+cx+'" y="'+(cy+6)+'" font-size="16" text-anchor="middle">🏠</text></svg>';
+  document.getElementById("map").innerHTML=o;
+}
+if(window.L){initMap()}else{var ls=document.createElement("script");ls.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";ls.onload=initMap;ls.onerror=schematic;document.head.appendChild(ls)}
+document.getElementById("fit").addEventListener("click",function(){if(map){map.closePopup();fitAll()}});
+document.getElementById("near").addEventListener("click",function(){if(!map)return;map.closePopup();
+  map.fitBounds(L.latLngBounds([[HOME.lat,HOME.lng]].concat(SHOPS.slice(0,2).map(function(x){return [x.s.lat,x.s.lng]}))),{padding:[60,60],maxZoom:19})});
+document.getElementById("loc").addEventListener("click",function(){
+  if(!map){toast("แผนที่จริงโหลดไม่ขึ้น ใช้ปุ่มนำทางของแต่ละร้านแทน");return}
+  if(!navigator.geolocation){toast("เบราว์เซอร์นี้หาตำแหน่งไม่ได้");return}
+  toast("กำลังหาตำแหน่ง…");map.locate({setView:false,enableHighAccuracy:true,timeout:12000});
+});
+document.getElementById("dirs").addEventListener("click",function(e){
+  var b=e.target.closest(".dir");if(!b||!map)return;var m=marks[+b.getAttribute("data-i")];
+  document.getElementById("mapsec").scrollIntoView();map.setView(m.getLatLng(),Math.max(map.getZoom(),17));m.openPopup();
+});
 
 var fl=document.getElementById("filter");
 fl.innerHTML='<button class="chip on" type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>'+CATS.map(function(c){return '<button class="chip" type="button" data-f="'+c[0]+'" aria-pressed="false">'+c[1]+' '+c[2]+'</button>'}).join("");
