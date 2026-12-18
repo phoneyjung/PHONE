@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ปอมปอมพาเที่ยว · ศุกร์ 18 ธ.ค.</title>
+<meta name="description" content="ไกด์เสียงประจำรถ 5 ช่วง กดฟังระหว่างเดินทาง ฟูจิ → Sagamiko → Ueno">
+<meta property="og:title" content="ปอมปอมพาเที่ยว · ศุกร์ 18 ธ.ค.">
+<meta property="og:description" content="ไกด์เสียง 5 ช่วง กดฟังในรถระหว่างเดินทาง">
+<style>
+:root{--ink:#17324A;--mute:#5C7488;--bg:#FFF6E9;--card:#fff;--line:#F0DDC2;--pop:#E8743B;--leaf:#2E9B74}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:18px;line-height:1.75}
+main{max-width:640px;margin:0 auto;padding:18px 16px 220px}
+h1{font-size:1.7rem;line-height:1.25;margin:6px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.who{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 14px;margin-bottom:14px}
+.who svg{width:64px;height:64px;flex:none}
+.who p{margin:0;font-size:.98rem}
+.seg{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;margin:0 0 14px}
+.seg.on{border-color:var(--leaf);background:#F1FBF6}
+.seg h2{font-size:1.15rem;margin:0 0 2px;line-height:1.35}
+.seg .when{color:#B4501F;font-weight:700;font-size:.9rem;margin:0 0 8px}
+.seg .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg .len{color:var(--mute);font-size:.9rem}
+.seg details{margin-top:10px}
+.seg summary{cursor:pointer;color:var(--mute);font-size:.95rem;min-height:44px;display:flex;align-items:center}
+.seg details p{margin:4px 0 0;font-size:.98rem}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer;color:#fff;background:#C2551F}
+button.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar button{flex:1 1 40%}
+.bar audio{flex:1 1 100%;width:100%;height:44px}
+#st{flex:1 1 100%;margin:0;font-size:.92rem;color:var(--mute)}
+.note{font-size:.88rem;color:var(--mute)}
+a{color:#1F5E8C}
+</style>
+</head>
+<body>
+<main>
+<h1>ปอมปอมพาเที่ยว</h1>
+<p class="sub">ศุกร์ 18 ธ.ค. · ฟูจิ → Sagamiko → Ueno</p>
+<div class="who">
+<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="26" fill="#FFE2B8"/><circle cx="18" cy="22" r="11" fill="#fff" stroke="#F0DDC2" stroke-width="2"/><circle cx="62" cy="22" r="11" fill="#fff" stroke="#F0DDC2" stroke-width="2"/><path d="M22 30q18-16 36 0" fill="none" stroke="#E8743B" stroke-width="6" stroke-linecap="round"/><circle cx="31" cy="44" r="3" fill="#17324A"/><circle cx="49" cy="44" r="3" fill="#17324A"/><circle cx="25" cy="52" r="4" fill="#F6A99B"/><circle cx="55" cy="52" r="4" fill="#F6A99B"/><path d="M33 54q7 6 14 0" fill="none" stroke="#17324A" stroke-width="2.5" stroke-linecap="round"/></svg>
+<p><b>สวัสดีครับ ผมปอมปอม</b> ไกด์ประจำรถ กด "ฟังช่วงนี้" ตอนขึ้นรถแต่ละช่วง แล้วเปิดเสียงมือถือให้ดังพอได้ยินทั้งคัน คนขับไม่ต้องกดเองนะครับ</p>
+</div>
+<div id="segs"></div>
+<p class="note">เสียงพูดสร้างด้วย ElevenLabs เป็นเสียงสังเคราะห์ อาจออกเสียงชื่อสถานที่เพี้ยนบ้าง · ถ้ากดแล้วไม่มีเสียง ให้เช็กระดับเสียงสื่อของมือถือ · แต่ละช่วงใช้เน็ตราว 0.3 MB · <a href="../day18/">ดูแผนของวันนี้</a></p>
+</main>
+<div class="bar"><div class="in">
+<p id="st" role="status">เลือกช่วงที่จะฟังได้เลยครับ</p>
+<audio id="au" controls preload="none"></audio>
+<button id="all">▶ เล่นทุกช่วง</button>
+<button id="stop" class="ghost">■ หยุด</button>
+</div></div>
+<script>
+var S=[{"h": "ช่วงที่ 1 · ไปเจดีย์ Chureito", "w": "ฟังตอนออกจาก Starbucks", "t": "สวัสดีครับทุกคน! ผมปอมปอม ไกด์ประจำรถคันนี้ครับ วันนี้ฟ้าเปิดสุด ๆ เลย มองไปที่ภูเขาไฟฟูจิสิครับ สูงสามพันเจ็ดร้อยเจ็ดสิบหกเมตร ยืนต้อนรับเราอยู่ตรงนั้นเลย รู้ไหมครับว่าที่ที่เรากำลังจะขึ้นไปคือที่ไหน? เจดีย์ชูเรโตะครับ เจดีย์สีแดงห้าชั้นบนเนินเขา สร้างขึ้นเพื่อรำลึกถึงผู้ที่จากไปในสงคราม และขอให้โลกสงบสุข แต่ก่อนจะได้รูปสวย ๆ ต้องผ่านด่านก่อนนะครับ บันไดเกือบสี่ร้อยขั้น! ไม่ต้องรีบครับ เดินไปคุยไป พักได้ตลอดทาง เช้านี้อากาศเย็น บันไดช่วงที่อยู่ในร่มอาจลื่น จูงมือกันไว้นะครับ ถึงข้างบนแล้ว หันหลังกลับมา ฟูจิจะอยู่หลังเจดีย์พอดีเลยครับ", "f": "a1.mp3", "d": 41}, {"h": "ช่วงที่ 2 · ไปหมู่บ้านนินจา", "w": "ฟังตอนลงจากเจดีย์ ขึ้นรถแล้ว", "t": "เก่งมากครับทุกคน! พิชิตบันไดสำเร็จแล้ว ขาเป็นยังไงบ้างครับ ตอนนี้เรากำลังเข้าสู่หมู่บ้านโอชิโนะครับ ชื่อนี้มีความลับซ่อนอยู่นะ ตัวอักษรญี่ปุ่นตัวแรกของคำว่าโอชิโนะ คือตัวเดียวกับคำว่า ชิโนบิ ซึ่งแปลว่า นินจา ครับ! นินจาสมัยก่อนเป็นสายลับ เดินเงียบจนไม่มีใครได้ยิน ซ่อนตัวเก่ง และพกดาวกระจายไว้ป้องกันตัว ที่หมู่บ้านนินจา มีบ้านกลที่ต้องหาประตูลับเอง มีสนามฝึกปีนป่าย และมีโชว์นินจาตัวจริงครับ ภารกิจแรกตอนไปถึง ซื้อบัตร แล้วเลือกรอบโชว์บ่ายโมงตรงทันทีนะครับ ที่นั่งมีจำกัด จากนั้นค่อยไปเล่น แล้วกินข้าวกลางวันกันในหมู่บ้านเลย พร้อมฝึกเป็นนินจากันหรือยังครับ!", "f": "a2.mp3", "d": 42}, {"h": "ช่วงที่ 3 · ไปขึ้นรถบัสลงน้ำ KABA", "w": "ฟังตอนออกจากหมู่บ้านนินจา ราว 14:20", "t": "นินจาน้อยกลับขึ้นรถเรียบร้อย! โชว์เมื่อกี้ชอบท่าไหนที่สุดครับ ต่อไปเราจะไปทะเลสาบยามานากะครับ เป็นทะเลสาบที่ใหญ่ที่สุด และอยู่สูงที่สุด ในบรรดาทะเลสาบทั้งห้ารอบภูเขาไฟฟูจิ ที่นี่มีหงส์สีขาวว่ายน้ำอยู่ริมฝั่งด้วยนะครับ ลองมองหาดู และไฮไลต์ของเราคือ รถบัสคาบะ! คำว่า คาบะ ในภาษาญี่ปุ่นแปลว่า ฮิปโป ครับ เพราะรถคันนี้ทำได้เหมือนฮิปโปเลย คือวิ่งบนบกก็ได้ ลงน้ำก็ได้! ตอนรถวิ่งไปถึงริมทะเลสาบ ทุกคนจะนับถอยหลังพร้อมกัน สาม สอง หนึ่ง ตู้ม! น้ำกระจายเต็มหน้าต่างเลยครับ เราจองรอบบ่ายสามโมงสิบห้าไว้แล้วนะครับ ถึงแล้วไปเช็กอินที่เคาน์เตอร์ก่อนบ่ายสามโมง เตรียมกล้องให้พร้อม ฟูจิจากกลางทะเลสาบสวยมากครับ", "f": "a3.mp3", "d": 46}, {"h": "ช่วงที่ 4 · ไปดูไฟที่ Sagamiko", "w": "ฟังตอนลงจากรถบัส ออกเดินทางราว 15:50", "t": "เป็นยังไงบ้างครับ ได้นั่งรถที่ว่ายน้ำได้แล้ว! ตอนนี้เราบอกลาภูเขาไฟฟูจิกันแล้วนะครับ หันไปโบกมือลาหน่อยเร็ว ขอบคุณที่วันนี้เปิดฟ้าให้เราเห็นทั้งวันเลยครับ จากนี้เราจะขึ้นทางด่วนชูโอ มุ่งหน้ากลับโตเกียว ใช้เวลาราวหนึ่งชั่วโมง ใครง่วงงีบได้เลยครับ แต่ก่อนถึงโตเกียว เรามีแวะอีกที่หนึ่งครับ ทะเลสาบซากามิ เป็นทะเลสาบที่คนสร้างขึ้นจากเขื่อน และบนเนินเขาริมทะเลสาบ มีสวนสนุกที่พอฟ้ามืด จะเปิดไฟหลายล้านดวงพร้อมกันทั้งภูเขา มีอุโมงค์ไฟ ทุ่งไฟ และชิงช้าสวรรค์ให้ขึ้นไปมองจากข้างบนด้วยครับ! ข้างนอกจะหนาวมากนะครับ ก่อนลงรถ ใส่เสื้อกันหนาว หมวก และถุงมือให้ครบ แล้วเราจะกินมื้อเย็นกันที่นั่นเลยครับ", "f": "a4.mp3", "d": 43}, {"h": "ช่วงที่ 5 · กลับเข้าโตเกียว", "w": "ฟังตอนออกจาก Sagamiko ราว 18:45", "t": "ไฟสวยไหมครับทุกคน วันนี้เราเที่ยวกันเต็มวันจริง ๆ ลองนึกย้อนดูนะครับ เช้านี้เราขึ้นบันไดเกือบสี่ร้อยขั้นไปดูเจดีย์แดงกับฟูจิ ตอนเที่ยงเราเป็นนินจา ตอนบ่ายเรานั่งรถที่ว่ายน้ำได้ และตอนค่ำเราเดินอยู่กลางไฟหลายล้านดวง วันเดียวนะครับเนี่ย ตอนนี้เรากำลังกลับเข้าโตเกียว ไปที่พักย่านอุเอโนะ ใช้เวลาอีกราวชั่วโมงครึ่ง คนขับเหนื่อยมาทั้งวันแล้ว ช่วยกันชวนคุยเบา ๆ หรือเปิดเพลงเป็นเพื่อนนะครับ ส่วนใครที่ตาเริ่มปิดแล้ว หลับได้เลยครับ ถึงแล้วปอมปอมจะปลุกเอง ขอบคุณที่ให้ปอมปอมเที่ยวด้วยทั้งวันนะครับ พรุ่งนี้มีเรื่องสนุกรออยู่อีก ราตรีสวัสดิ์ครับ", "f": "a5.mp3", "d": 39}];
+var $=function(i){return document.getElementById(i)},au=$("au"),cur=-1,chain=false;
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function build(){var h="";S.forEach(function(s,i){h+='<section class="seg" id="s'+i+'"><h2>'+esc(s.h)+'</h2><p class="when">'+esc(s.w)+'</p><div class="row"><button data-i="'+i+'">▶ ฟังช่วงนี้</button><span class="len">ยาว '+s.d+' วินาที</span></div><details><summary>อ่านบทพูด ▾</summary><p>'+esc(s.t)+'</p></details></section>'});
+ $("segs").innerHTML=h;
+ [].forEach.call(document.querySelectorAll("#segs button"),function(b){b.addEventListener("click",function(){chain=false;play(+b.getAttribute("data-i"))})})}
+function mark(i){cur=i;[].forEach.call(document.querySelectorAll(".seg"),function(e,j){e.className="seg"+(j===i?" on":"")})}
+function play(i){mark(i);$("st").textContent="กำลังโหลด: "+S[i].h;au.src=S[i].f;var p=au.play();if(p&&p.catch)p.catch(function(){$("st").textContent="เล่นอัตโนมัติไม่ได้ กดปุ่มเล่นที่แถบเสียงด้านล่างครับ"})}
+au.addEventListener("playing",function(){if(cur>=0)$("st").textContent="กำลังเล่า: "+S[cur].h});
+au.addEventListener("ended",function(){if(chain&&cur<S.length-1){play(cur+1);var e=$("s"+cur);if(e&&e.scrollIntoView)e.scrollIntoView({block:"center",behavior:"smooth"})}else{$("st").textContent="จบ"+(cur>=0?" "+S[cur].h:"")+"แล้วครับ";mark(-1);chain=false}});
+au.addEventListener("error",function(){if(au.getAttribute("src"))$("st").textContent="โหลดเสียงไม่ได้ เช็กสัญญาณเน็ตแล้วกดใหม่ครับ"});
+$("all").addEventListener("click",function(){chain=true;play(cur>=0?cur:0)});
+$("stop").addEventListener("click",function(){chain=false;au.pause();$("st").textContent="หยุดแล้วครับ";mark(-1)});
+build();
+</script>
+</body>
+</html>
